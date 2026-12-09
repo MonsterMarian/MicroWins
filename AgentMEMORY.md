@@ -1,5 +1,5 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-09 10:47
+Aktualizováno: 2026-12-09 11:14
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
@@ -26,6 +26,6 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
-- 2026-12-09 10:47 — „oprav všude, kde jde napsat obří string/číslo, s před/po screenshoty“ → 20 scénářů v mobilním Chromu, opravy přetečení a stropy čísel; 468 testů, tsc OK.
+- 2026-12-09 10:47 — „oprav všude, kde jde napsat obří string/číslo, s před/po screenshoty“ → 20 scénářů v mobilním Chromu, opravy přetečení a stropy čísel; 468 testů, tsc OK, balík OTA 2026.12.09.10.13.
 - 2026-11-04 14:01 — „otestuj MW a mpL v prohlížeči, najdi bug v projektech“ → 10 oprav, 463 testů, klikač 4 100+ kroků bez pádu, balík OTA; poslední regresní běh ukončil systém pro nedostatek paměti.
 - 2026-11-04 12:29 — „updejtni MD soubory“ → NOTES a README opravené; 462 testů prošlo, žádný balík (jen dokumentace).

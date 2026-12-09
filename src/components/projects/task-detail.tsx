@@ -48,7 +48,7 @@ import {
 } from "@/lib/projects";
 import type { ProgressSource } from "@/lib/types";
 import { tapFeedback, winFeedback } from "@/lib/native";
-import { cn, formatNumber, formatTenth, parseWhole, plural } from "@/lib/utils";
+import { cn, formatCompact, formatNumber, formatTenth, parseWhole, plural } from "@/lib/utils";
 
 export function TaskDetail({ taskId }: { taskId: string }) {
   const {
@@ -159,8 +159,8 @@ export function TaskDetail({ taskId }: { taskId: string }) {
           >
             <Minus />
           </Button>
-          <span className="tabular w-12 text-center text-xs text-muted-foreground">
-            {formatNumber(task.step)}
+          <span className="tabular min-w-12 px-1 text-center text-xs text-muted-foreground">
+            {formatCompact(task.step)}
           </span>
           <Button
             variant="ghost"
@@ -265,7 +265,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
                     done ? "text-progress" : "text-progress-muted-foreground",
                   )}
                 />
-                <p className="tabular text-sm text-muted-foreground">
+                <p className="tabular line-clamp-2 text-center text-sm text-muted-foreground">
                   {source === "own"
                     ? ownText
                     : source === "subtasks"
@@ -572,7 +572,7 @@ function PartHeader({ label, value, percent }: { label: string; value: string; p
       <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
         {label}
       </span>
-      <span className="tabular ml-auto text-xs text-muted-foreground">
+      <span className="tabular ml-auto min-w-0 text-right text-xs text-muted-foreground">
         {value} · <span className="font-medium text-foreground">{displayPercent(percent)} %</span>
       </span>
     </div>

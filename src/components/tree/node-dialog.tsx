@@ -12,7 +12,7 @@ import { formatDate } from "@/lib/date";
 import { formatMetricLabel, hasPlaceholder, onceEntry } from "@/lib/domain";
 import { DEFAULT_FOLDER_ICON } from "@/lib/icons";
 import type { Aggregation, NodeKind, TreeNode } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, UNIT_MAX_LENGTH } from "@/lib/utils";
 
 /** Rychlá volba u složky - zbytek katalogu je v okně s výběrem. */
 const QUICK_FOLDER_ICONS = [
@@ -215,6 +215,7 @@ export function NodeDialog({
                   id="node-unit"
                   value={unit}
                   onChange={(e) => setUnit(e.target.value)}
+                  maxLength={UNIT_MAX_LENGTH}
                   placeholder="H, km, ks"
                   autoComplete="off"
                 />

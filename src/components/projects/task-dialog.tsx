@@ -10,7 +10,7 @@ import { useStore } from "@/components/providers/store-provider";
 import { hasOwnProgress } from "@/lib/project-actions";
 import { milestonesOfProject, taskById } from "@/lib/projects";
 import type { Task } from "@/lib/types";
-import { cn, formatNumber, parseWhole } from "@/lib/utils";
+import { cn, formatNumber, parseWhole, UNIT_MAX_LENGTH } from "@/lib/utils";
 
 const QUICK_ICONS = ["lucide:CheckCircle2", "lucide:Target", "lucide:Zap", "💪", "🏃", "🧠", "🎯"];
 
@@ -180,6 +180,7 @@ export function TaskDialog({
               id="task-unit"
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
+              maxLength={UNIT_MAX_LENGTH}
               placeholder="ks"
               autoComplete="off"
             />

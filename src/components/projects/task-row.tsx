@@ -17,7 +17,7 @@ import {
   taskDeltaToday,
 } from "@/lib/projects";
 import type { Task } from "@/lib/types";
-import { cn, formatNumber, formatTenth, plural } from "@/lib/utils";
+import { cn, formatCompact, formatTenth, plural } from "@/lib/utils";
 
 /**
  * Řádek úkolu v seznamu. Schválně nic nepřepíná: dřív tu vlevo bylo
@@ -44,7 +44,7 @@ export function TaskRow({
      nic nedodají, takže zbyde samotný stav u ikony. */
   const binary = isBinaryTask(state, task);
   const source = progressSourceOf(state, task);
-  const ownLabel = `${formatNumber(task.current)} / ${formatNumber(task.target)}${task.unit ? ` ${task.unit}` : ""}`;
+  const ownLabel = `${formatCompact(task.current)} / ${formatCompact(task.target)}${task.unit ? ` ${task.unit}` : ""}`;
   const subtasksLabel = `${children.filter((c) => isTaskDone(state, c)).length} / ${children.length} ${plural(
     children.length,
     "podúkol",
@@ -84,7 +84,7 @@ export function TaskRow({
           <span className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
             {/* Řádek říká totéž co detail: čísla, podúkoly, nebo obojí. */}
             {binary ? null : (
-              <span className="tabular">
+              <span className="tabular line-clamp-2">
                 {source === "own"
                   ? ownLabel
                   : source === "subtasks"

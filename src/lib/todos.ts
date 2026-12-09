@@ -192,6 +192,8 @@ export function formatDue(
   else if (diff === -1) label = "včera";
   else if (diff > 1 && diff < 7) label = DAY_SHORT[day.getDay()];
   else label = `${day.getDate()}. ${day.getMonth() + 1}.`;
+  // Jiný rok se musí poznat - "za 365 dní" by jinak vypadalo jako dnešek.
+  if (Math.abs(diff) >= 7 && day.getFullYear() !== now.getFullYear()) label += ` ${day.getFullYear()}`;
 
   return dueTime ? `${label} ${stripLeadingZero(dueTime)}` : label;
 }

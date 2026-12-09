@@ -47,7 +47,7 @@ import {
   summarizeMetric,
 } from "@/lib/domain";
 import type { TreeNode } from "@/lib/types";
-import { cn, formatNumber, plural } from "@/lib/utils";
+import { cn, formatCompact, plural } from "@/lib/utils";
 import { usePrefs } from "@/components/providers/use-prefs";
 import { todayISO } from "@/lib/date";
 
@@ -279,8 +279,10 @@ function Crumb({
       type="button"
       onClick={onClick}
       aria-current={active ? "page" : undefined}
+      title={label}
       className={cn(
-        "shrink-0 rounded px-1.5 py-0.5 transition-colors",
+        // Cesta se odscrolluje, ale jedna dlouhá složka ji nesmí natáhnout přes celou lištu.
+        "max-w-40 shrink-0 truncate rounded px-1.5 py-0.5 transition-colors",
         active
           ? "font-medium text-foreground"
           : "text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -613,15 +615,18 @@ function MetricBadges({ node }: { node: TreeNode }) {
   const summary = summarizeMetric(state, node, today);
 
   return (
-    <span className="flex shrink-0 items-center gap-1.5">
-      <Badge variant="outline" className="tabular">
-        rekord {summary.record.value > 0 ? formatNumber(summary.record.value) : "—"}
-        {summary.record.value > 0 && node.unit ? ` ${node.unit}` : ""}
+    <span className="flex min-w-0 flex-wrap items-center gap-1.5 sm:shrink-0">
+      <Badge variant="outline" className="tabular max-w-full">
+        {/* Pilulka zůstane na jednom řádku - dlouhá jednotka skončí "…", celá je v detailu. */}
+        <span className="min-w-0 truncate">
+          rekord {summary.record.value > 0 ? formatCompact(summary.record.value) : "—"}
+          {summary.record.value > 0 && node.unit ? ` ${node.unit}` : ""}
+        </span>
       </Badge>
       {summary.todayTotal > 0 ? (
         <Badge variant={summary.hasMicrowinToday ? "win" : "default"} className="tabular">
           {summary.hasMicrowinToday ? <Trophy /> : null}
-          dnes {formatNumber(summary.todayTotal)}
+          dnes {formatCompact(summary.todayTotal)}
         </Badge>
       ) : null}
     </span>

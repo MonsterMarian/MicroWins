@@ -19,6 +19,19 @@ export function formatNumber(n: number): string {
   return new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 4 }).format(rounded);
 }
 
+/**
+ * Do úzkých míst (řádek úkolu, kroužek, štítek rekordu): od milionu zkráceně
+ * "12,5 mil.". Ořezává se dolů, aby 1 999 999 nevypadalo jako hotové 2 mil.
+ */
+export function formatCompact(n: number): string {
+  if (Math.abs(n) < 1_000_000) return formatNumber(n);
+  return new Intl.NumberFormat("cs-CZ", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+    roundingMode: "trunc",
+  }).format(n);
+}
+
 /** Jedno desetinné místo - pro přírůstky a tempo ("+3,3 %", "2,8 % / den"). */
 export function formatTenth(n: number): string {
   return new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 1 }).format(
@@ -26,11 +39,23 @@ export function formatTenth(n: number): string {
   );
 }
 
-/** Přijímá "2.5" i české "2,5". Prázdný vstup -> NaN. */
+/**
+ * Největší číslo, které appka od uživatele přijme. Miliarda bohatě stačí na
+ * kroky, stránky i korunu a ještě se vejde do řádku úkolu i do kroužku statistik.
+ */
+export const NUMBER_MAX = 999_999_999;
+/** Tolik znaků pustí číselné pole - celé číslo do NUMBER_MAX. */
+export const NUMBER_MAX_DIGITS = 9;
+/** Jednotka ("km", "stran", "hodin čtení") stojí hned za číslem - delší by v řádku nedávala smysl. */
+export const UNIT_MAX_LENGTH = 24;
+
+/** Přijímá "2.5" i české "2,5". Prázdný vstup -> NaN. Víc než NUMBER_MAX se srazí na strop. */
 export function parseNumber(input: string): number {
   const cleaned = input.trim().replace(",", ".");
   if (!cleaned) return NaN;
-  return Number(cleaned);
+  const value = Number(cleaned);
+  // "1e20" má jen 4 znaky, takže samotná délka pole strop neudrží.
+  return Number.isFinite(value) ? Math.min(NUMBER_MAX, Math.max(-NUMBER_MAX, value)) : value;
 }
 
 /**

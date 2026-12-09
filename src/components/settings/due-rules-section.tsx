@@ -12,7 +12,9 @@ import {
   describeDueRule,
   DUE_RULE_KINDS,
   DUE_RULE_LABEL_MAX,
+  DUE_RULE_DAYS_MAX,
   DUE_RULE_MAX,
+  DUE_RULE_MINUTES_MAX,
   isValidRuleTime,
   resolveDueRule,
   type DueRule,
@@ -199,6 +201,7 @@ function RuleDialog({
               id="rule-minutes"
               value={draft.minutes}
               min={1}
+              max={DUE_RULE_MINUTES_MAX}
               onCommit={(minutes) => set({ minutes })}
             />
           </Field>
@@ -209,6 +212,7 @@ function RuleDialog({
                 <WholeInput
                   id="rule-days"
                   value={draft.days}
+                  max={DUE_RULE_DAYS_MAX}
                   onCommit={(days) => set({ days })}
                 />
               </Field>

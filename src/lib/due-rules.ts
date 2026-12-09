@@ -44,6 +44,9 @@ export const DUE_RULE_KINDS: { id: DueRuleKind; label: string; hint: string }[] 
 ];
 
 export const DUE_RULE_MAX = 8;
+/** Nejdál, kam tlačítko termín posune: týden v minutách, rok ve dnech. */
+export const DUE_RULE_MINUTES_MAX = 7 * 24 * 60;
+export const DUE_RULE_DAYS_MAX = 365;
 export const DUE_RULE_LABEL_MAX = 24;
 
 /**
@@ -81,8 +84,8 @@ export function parseDueRule(raw: unknown, index: number): DueRule | null {
     id: typeof record.id === "string" && record.id ? record.id : `rule_${index}`,
     label,
     kind,
-    minutes: clamp(record.minutes as number, 1, 7 * 24 * 60, 60),
-    days: clamp(record.days as number, 0, 365, 0),
+    minutes: clamp(record.minutes as number, 1, DUE_RULE_MINUTES_MAX, 60),
+    days: clamp(record.days as number, 0, DUE_RULE_DAYS_MAX, 0),
     weekday: clamp(record.weekday as number, 0, 6, 6),
     time:
       typeof record.time === "string" && isValidRuleTime(record.time) ? record.time : null,

@@ -63,10 +63,11 @@ export function TodayPanel() {
               className="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-md bg-win-muted/60 px-3 py-2"
             >
               <Trophy className="size-4 shrink-0 text-win" />
-              <span className="text-sm font-medium">{item.text}</span>
+              {/* Přehled dne: dlouhý win ukáže dva řádky, celý je ve stromu. */}
+              <span className="line-clamp-2 min-w-0 text-sm font-medium">{item.text}</span>
               <span className="text-xs text-muted-foreground">{winDetail(item)}</span>
               {item.path ? (
-                <span className="ml-auto text-xs text-muted-foreground">{item.path}</span>
+                <span className="ml-auto min-w-0 truncate text-xs text-muted-foreground">{item.path}</span>
               ) : null}
             </li>
           ))}

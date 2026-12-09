@@ -57,9 +57,9 @@ export function Ring({
             style={{ transition: "stroke-dasharray 400ms ease" }}
           />
         </svg>
-        <div className="absolute inset-0 grid place-items-center text-center">{children}</div>
+        <div className="absolute inset-0 grid place-items-center px-3 text-center">{children}</div>
       </div>
-      {label ? <span className="text-xs text-muted-foreground">{label}</span> : null}
+      {label ? <span className="line-clamp-2 text-center text-xs text-muted-foreground">{label}</span> : null}
     </div>
   );
 }

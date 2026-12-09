@@ -1,10 +1,18 @@
 import * as React from "react";
-import { cn, parseWhole } from "@/lib/utils";
+import { cn, NUMBER_MAX, NUMBER_MAX_DIGITS, parseWhole } from "@/lib/utils";
+
+/** Číselné pole pustí jen tolik znaků, kolik má největší povolené číslo (desetinné o pár víc na čárku). */
+function numericMaxLength(inputMode: React.HTMLAttributes<HTMLInputElement>["inputMode"]) {
+  if (inputMode === "numeric") return NUMBER_MAX_DIGITS;
+  if (inputMode === "decimal") return NUMBER_MAX_DIGITS + 5;
+  return undefined;
+}
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => (
     <input
       ref={ref}
+      maxLength={numericMaxLength(props.inputMode)}
       className={cn(
         "flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors",
         "placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -25,12 +33,15 @@ Input.displayName = "Input";
 export function WholeInput({
   value,
   min = 0,
+  max = NUMBER_MAX,
   onCommit,
   onBlur,
   ...props
-}: Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "min" | "onChange"> & {
+}: Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "min" | "max" | "onChange"> & {
   value: number;
   min?: number;
+  /** Víc pole nepustí: napsané číslo se srazí na strop a ten se v poli i ukáže. */
+  max?: number;
   onCommit: (value: number) => void;
 }) {
   const [draft, setDraft] = React.useState<string | null>(null);
@@ -40,8 +51,13 @@ export function WholeInput({
       {...props}
       value={draft ?? String(value)}
       onChange={(e) => {
-        setDraft(e.target.value);
         const next = parseWhole(e.target.value);
+        if (Number.isFinite(next) && next > max) {
+          setDraft(String(max));
+          onCommit(max);
+          return;
+        }
+        setDraft(e.target.value);
         if (Number.isFinite(next) && next >= min) onCommit(next);
       }}
       onBlur={(e) => {

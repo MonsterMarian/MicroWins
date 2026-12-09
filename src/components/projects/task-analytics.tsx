@@ -19,7 +19,7 @@ import {
   taskProgressSeries,
   taskStats,
 } from "@/lib/projects";
-import { cn, formatNumber, formatTenth, plural } from "@/lib/utils";
+import { cn, formatCompact, formatTenth, plural } from "@/lib/utils";
 
 /**
  * Statistiky jednoho úkolu - stejná obrazovka jako u projektu, jen počítaná
@@ -104,7 +104,7 @@ export function TaskAnalytics({ taskId }: { taskId: string }) {
             </Ring>
           ) : (
             <Ring value={stats.percent} label={task.unit ? `Hotovo (${task.unit})` : "Hotovo"}>
-              <Fraction done={formatNumber(task.current)} total={formatNumber(task.target)} />
+              <Fraction done={formatCompact(task.current)} total={formatCompact(task.target)} />
             </Ring>
           )}
         </CardContent>

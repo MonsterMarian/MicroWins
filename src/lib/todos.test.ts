@@ -285,6 +285,9 @@ describe("termín", () => {
     // Vzdálený termín už den v týdnu neřekne, ten se nedá představit.
     const daleko = setTodoDue(state, state.todos[0].id, "2026-12-24").todos[0];
     expect(formatTodoDue(daleko, NOON)).toBe("24. 12.");
+    // Za rok vyjde stejné datum - bez roku by vypadalo jako letošní.
+    const zaRok = setTodoDue(state, state.todos[0].id, `${NOON.getFullYear() + 1}-12-24`).todos[0];
+    expect(formatTodoDue(zaRok, NOON)).toBe(`24. 12. ${NOON.getFullYear() + 1}`);
     expect(formatTodoDue(state.todos[0], NOON)).toBe("");
   });
 

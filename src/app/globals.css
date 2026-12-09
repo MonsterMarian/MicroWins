@@ -180,6 +180,9 @@
     /* Modrý záblesk pod prstem prozradí web na první dotek. */
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+    /* Dlouhé slovo nebo číslo bez mezer (vložený odkaz, "aaaa…") se zalomí
+       a nevyjede z obrazovky. Na truncate/line-clamp to nesahá. */
+    overflow-wrap: anywhere;
   }
 
   /* Text se v appce neoznačuje - kromě míst, kde ho uživatel chce zkopírovat. */

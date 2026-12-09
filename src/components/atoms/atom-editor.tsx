@@ -8,7 +8,7 @@ import { Field, Input, Textarea } from "@/components/ui/input";
 import { useStore } from "@/components/providers/store-provider";
 import { displayPercent, subtasksOf, taskPercent, trackerOf } from "@/lib/projects";
 import type { Task, TaskTracker } from "@/lib/types";
-import { cn, plural } from "@/lib/utils";
+import { cn, NUMBER_MAX, plural } from "@/lib/utils";
 
 /**
  * Úprava buňky mapy atomů: nadpis, co je v nadpisu a popis.
@@ -184,7 +184,7 @@ function EditorForm({
                     inputMode="numeric"
                     min={0}
                     value={String(current)}
-                    onChange={(e) => setCurrent(Number(e.target.value))}
+                    onChange={(e) => setCurrent(Math.min(NUMBER_MAX, Number(e.target.value)))}
                     aria-label="Hotovo"
                     className="h-8 w-16 text-center"
                   />
@@ -202,7 +202,7 @@ function EditorForm({
                     inputMode="numeric"
                     min={1}
                     value={String(target)}
-                    onChange={(e) => setTarget(Number(e.target.value))}
+                    onChange={(e) => setTarget(Math.min(NUMBER_MAX, Number(e.target.value)))}
                     aria-label="Celkem"
                     className="h-8 w-16 text-center"
                   />

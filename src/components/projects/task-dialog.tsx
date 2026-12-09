@@ -10,7 +10,7 @@ import { useStore } from "@/components/providers/store-provider";
 import { hasOwnProgress } from "@/lib/project-actions";
 import { milestonesOfProject, taskById } from "@/lib/projects";
 import type { Task } from "@/lib/types";
-import { cn, formatNumber, parseWhole, UNIT_MAX_LENGTH } from "@/lib/utils";
+import { cn, formatNumber, parseWhole, UNIT_MAX_LENGTH, WEIGHT_MAX } from "@/lib/utils";
 
 const QUICK_ICONS = ["lucide:CheckCircle2", "lucide:Target", "lucide:Zap", "💪", "🏃", "🧠", "🎯"];
 
@@ -82,7 +82,7 @@ export function TaskDialog({
     const currentNum = Number.isFinite(parseWhole(current)) ? parseWhole(current) : 0;
     const stepNum = Number.isFinite(parseWhole(step)) && parseWhole(step) > 0 ? parseWhole(step) : 1;
     const weightNum =
-      Number.isFinite(parseWhole(weight)) && parseWhole(weight) >= 0 ? parseWhole(weight) : 1;
+      Number.isFinite(parseWhole(weight)) && parseWhole(weight) >= 0 ? Math.min(WEIGHT_MAX, parseWhole(weight)) : 1;
 
     if (task) {
       updateTask(task.id, {
@@ -201,6 +201,7 @@ export function TaskDialog({
               id="task-weight"
               value={weight}
               inputMode="numeric"
+              maxLength={String(WEIGHT_MAX).length}
               onChange={(e) => setWeight(e.target.value)}
             />
           </Field>

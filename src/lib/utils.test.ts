@@ -27,6 +27,7 @@ describe("formatCompact", () => {
   it("od milionu zkracuje a ořezává dolů", () => {
     expect(plain(formatCompact(12_500_000))).toBe("12,5 mil.");
     expect(plain(formatCompact(1_999_999))).toBe("1,9 mil.");
-    expect(plain(formatCompact(NUMBER_MAX))).toBe("999,9 mil.");
+    expect(plain(formatCompact(999_999_999))).toBe("999,9 mil.");
+    expect(plain(formatCompact(NUMBER_MAX))).toBe("999,9 mld.");
   });
 });

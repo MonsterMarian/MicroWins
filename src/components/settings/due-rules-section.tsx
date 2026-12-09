@@ -69,7 +69,8 @@ export function DueRulesSection() {
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">{rule.label}</span>
-                <span className="block truncate text-xs text-muted-foreground">
+                {/* Dva řádky: konec s datem je to podstatné, useknout ho nejde. */}
+                <span className="line-clamp-2 text-xs text-muted-foreground">
                   {describeDueRule(rule)} · teď by vyšlo na {formatDue(at.date, at.time, now)}
                 </span>
               </span>

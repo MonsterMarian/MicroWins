@@ -13,7 +13,7 @@ import {
   Shrink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { AutoTextarea } from "@/components/timebox/auto-textarea";
 import { lockBodyScroll } from "@/components/ui/scroll-lock";
 import { ProgressBar } from "@/components/ui/progress";
 import { useStore } from "@/components/providers/store-provider";
@@ -789,7 +789,9 @@ function AddNode({
       className="absolute flex flex-col justify-center rounded-xl border border-dashed bg-card/60 p-1.5"
       style={{ left: node.x, top: node.y, width: NODE_WIDTH }}
     >
-      <Input
+      {/* Pole roste s textem jako hotová buňka - jednořádkové by delší kus
+          odsunulo za okraj a vidět by byl jen jeho konec. */}
+      <AutoTextarea
         autoFocus
         value={draft}
         placeholder="Menší kus…"
@@ -806,7 +808,7 @@ function AddNode({
           }
         }}
         aria-label={parent ? `Nový kus pod ${parent.name}` : "Nový kus"}
-        className="h-8 px-2 text-[13px]"
+        className="w-full break-words rounded-md border border-input bg-background px-2 py-1.5 text-[13px] leading-snug focus-visible:ring-2 focus-visible:ring-ring"
       />
     </div>
   );

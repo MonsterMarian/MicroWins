@@ -40,12 +40,15 @@ export function formatTenth(n: number): string {
 }
 
 /**
- * Největší číslo, které appka od uživatele přijme. Miliarda bohatě stačí na
- * kroky, stránky i korunu a ještě se vejde do řádku úkolu i do kroužku statistik.
+ * Největší číslo, které appka od uživatele přijme. Kdo sleduje peníze, potřebuje
+ * miliony i miliardy; víc než 999 miliard nedává smysl a "1e20" už je jen překlep.
+ * V úzkých místech se ukáže zkráceně ("999,9 mld."), viz formatCompact.
  */
-export const NUMBER_MAX = 999_999_999;
+export const NUMBER_MAX = 999_999_999_999;
 /** Tolik znaků pustí číselné pole - celé číslo do NUMBER_MAX. */
-export const NUMBER_MAX_DIGITS = 9;
+export const NUMBER_MAX_DIGITS = 12;
+/** Váha úkolu: 100× víc než běžný úkol stačí - s větší by ostatní úkoly v procentech zmizely. */
+export const WEIGHT_MAX = 100;
 /** Jednotka ("km", "stran", "hodin čtení") stojí hned za číslem - delší by v řádku nedávala smysl. */
 export const UNIT_MAX_LENGTH = 24;
 

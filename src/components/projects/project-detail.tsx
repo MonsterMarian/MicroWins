@@ -109,59 +109,66 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <header className="flex items-center gap-2">
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Zpět na projekty"
-          onClick={() => goUp("/?tab=projects")}
-        >
-          <ArrowLeft />
-        </Button>
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-lg">
-          <EntityIcon icon={project.icon} size="lg" />
-        </span>
-        <h1 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight">
-          {project.name}
-        </h1>
-        <Link
-          href={`/projects/stats?id=${project.id}`}
-          className={buttonVariants({ variant: "ghost", size: "icon" })}
-          aria-label="Statistiky projektu"
-          title="Statistiky projektu"
-        >
-          <ChartLine />
-        </Link>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Milníky"
-          title="Milníky"
-          onClick={() => setMilestonesOpen(true)}
-        >
-          <Flag />
-        </Button>
-        <Button variant="ghost" size="icon" aria-label="Upravit" onClick={() => setEditOpen(true)}>
-          <Pencil />
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={project.archivedAt ? "Vrátit z archivu" : "Archivovat"}
-          title={project.archivedAt ? "Vrátit z archivu" : "Archivovat"}
-          onClick={() => setConfirmArchive(true)}
-        >
-          <Archive />
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Smazat"
-          className="hover:text-destructive"
-          onClick={() => setConfirmDelete(true)}
-        >
-          <Trash2 />
-        </Button>
+      {/* Pět akcí by název v jednom řádku zmáčklo na pár písmen - proto má
+          název vlastní řádek pod lištou a zalomí se nejvýš do dvou řádků. */}
+      <header className="flex flex-col gap-2">
+        <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Zpět na projekty"
+            onClick={() => goUp("/?tab=projects")}
+          >
+            <ArrowLeft />
+          </Button>
+          <span className="flex-1" />
+          <Link
+            href={`/projects/stats?id=${project.id}`}
+            className={buttonVariants({ variant: "ghost", size: "icon" })}
+            aria-label="Statistiky projektu"
+            title="Statistiky projektu"
+          >
+            <ChartLine />
+          </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Milníky"
+            title="Milníky"
+            onClick={() => setMilestonesOpen(true)}
+          >
+            <Flag />
+          </Button>
+          <Button variant="ghost" size="icon" aria-label="Upravit" onClick={() => setEditOpen(true)}>
+            <Pencil />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={project.archivedAt ? "Vrátit z archivu" : "Archivovat"}
+            title={project.archivedAt ? "Vrátit z archivu" : "Archivovat"}
+            onClick={() => setConfirmArchive(true)}
+          >
+            <Archive />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Smazat"
+            className="hover:text-destructive"
+            onClick={() => setConfirmDelete(true)}
+          >
+            <Trash2 />
+          </Button>
+        </div>
+        <div className="flex items-center gap-3 px-1">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-lg">
+            <EntityIcon icon={project.icon} size="lg" />
+          </span>
+          <h1 className="line-clamp-2 min-w-0 flex-1 break-words text-xl font-semibold leading-tight tracking-tight">
+            {project.name}
+          </h1>
+        </div>
       </header>
 
       <Card>

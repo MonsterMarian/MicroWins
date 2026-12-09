@@ -3,7 +3,9 @@ import {
   blankDueRule,
   DEFAULT_DUE_RULES,
   describeDueRule,
+  DUE_RULE_DAYS_MAX,
   DUE_RULE_MAX,
+  DUE_RULE_MINUTES_MAX,
   parseDueRules,
   resolveDueRule,
   type DueRule,
@@ -113,6 +115,10 @@ describe("nejbližší den v týdnu", () => {
 describe("popis pravidla", () => {
   it("řekne česky, co tlačítko udělá", () => {
     expect(describeDueRule(rule({ kind: "offset", minutes: 90 }))).toBe("za 1 h 30 min od teď");
+    expect(describeDueRule(rule({ kind: "offset", minutes: 3 * 1440 + 61 }))).toBe("za 3 dny 1 h 1 min od teď");
+    // Intl dělí tisíce nezlomitelnou mezerou - test ji srovná na obyčejnou.
+    expect(describeDueRule(rule({ kind: "offset", minutes: DUE_RULE_MINUTES_MAX })).replace(/\s/g, " ")).toBe("za 29 220 dní od teď");
+    expect(describeDueRule(rule({ days: DUE_RULE_DAYS_MAX, time: "08:00" })).replace(/\s/g, " ")).toBe("za 29 220 dní v 8:00");
     expect(describeDueRule(rule({ days: 0, time: "18:00" }))).toBe("dnes v 18:00");
     expect(describeDueRule(rule({ days: 1, time: "09:00" }))).toBe("zítra v 9:00");
     expect(describeDueRule(rule({ kind: "weekday", weekday: 6, time: "08:00" }))).toBe(

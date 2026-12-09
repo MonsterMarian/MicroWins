@@ -48,7 +48,7 @@ import {
 } from "@/lib/projects";
 import type { ProgressSource } from "@/lib/types";
 import { tapFeedback, winFeedback } from "@/lib/native";
-import { cn, formatCompact, formatNumber, formatTenth, parseWhole, plural } from "@/lib/utils";
+import { cn, formatCompact, formatNumber, formatTenth, parseWhole, plural, WEIGHT_MAX } from "@/lib/utils";
 
 export function TaskDetail({ taskId }: { taskId: string }) {
   const {
@@ -416,6 +416,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
               <div className="flex items-center gap-2">
                 <WholeInput
                   value={task.weight}
+                  max={WEIGHT_MAX}
                   onCommit={(weight) => updateTask(task.id, { weight })}
                   className="h-8 w-16 text-xs"
                   aria-label="Jak moc se počítá do projektu"

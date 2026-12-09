@@ -5,8 +5,8 @@ import { Check, Flag, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field, Input } from "@/components/ui/input";
+import { AutoTextarea } from "@/components/timebox/auto-textarea";
 import { useStore } from "@/components/providers/store-provider";
-import { formatDate } from "@/lib/date";
 import { milestonesOfProject } from "@/lib/projects";
 import { cn, plural } from "@/lib/utils";
 
@@ -77,7 +77,7 @@ export function MilestonesDialog({
               const checked = m.doneAt !== null;
               const tasks = state.tasks.filter((t) => t.milestoneId === m.id).length;
               return (
-                <li key={m.id} className="flex items-center gap-2 rounded-lg border p-2.5">
+                <li key={m.id} className="flex items-start gap-2 rounded-lg border p-2.5">
                   <button
                     type="button"
                     role="checkbox"
@@ -85,7 +85,7 @@ export function MilestonesDialog({
                     aria-label={`Milník ${m.name}`}
                     onClick={() => toggleMilestoneDone(m.id)}
                     className={cn(
-                      "grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors",
+                      "mt-1 grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors",
                       checked
                         ? "border-progress bg-progress text-progress-foreground"
                         : "border-border hover:border-progress/60",
@@ -94,39 +94,46 @@ export function MilestonesDialog({
                     {checked ? <Check className="size-4" /> : null}
                   </button>
 
-                  <div className="min-w-0 flex-1">
-                    <Input
+                  {/* Název má celou šířku a roste s textem; datum a koš jsou pod ním,
+                      vedle názvu by ho zmáčkly na pár písmen. */}
+                  <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                    <AutoTextarea
                       value={m.name}
-                      onChange={(e) => updateMilestone(m.id, { name: e.target.value })}
+                      onChange={(e) => updateMilestone(m.id, { name: e.target.value.replace(/\n/g, " ") })}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          e.currentTarget.blur();
+                        }
+                      }}
                       aria-label="Název milníku"
                       className={cn(
-                        "h-8 border-0 bg-transparent px-1 text-sm shadow-none",
+                        "w-full rounded-md px-1 py-1 text-sm focus-visible:ring-2 focus-visible:ring-ring",
                         checked && "text-muted-foreground line-through",
                       )}
                     />
-                    <p className="px-1 text-xs text-muted-foreground">
-                      {m.date ? formatDate(m.date) : "bez data"} · {tasks}{" "}
-                      {plural(tasks, "úkol", "úkoly", "úkolů")}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        type="date"
+                        value={m.date ?? ""}
+                        onChange={(e) => updateMilestone(m.id, { date: e.target.value || null })}
+                        aria-label="Datum milníku"
+                        className="h-8 w-36 shrink-0 text-xs"
+                      />
+                      <span className="min-w-0 flex-1 text-xs text-muted-foreground">
+                        {tasks} {plural(tasks, "úkol", "úkoly", "úkolů")}
+                      </span>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label="Smazat milník"
+                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                        onClick={() => deleteMilestone(m.id)}
+                      >
+                        <Trash2 />
+                      </Button>
+                    </div>
                   </div>
-
-                  <Input
-                    type="date"
-                    value={m.date ?? ""}
-                    onChange={(e) => updateMilestone(m.id, { date: e.target.value || null })}
-                    aria-label="Datum milníku"
-                    className="h-8 w-36 shrink-0 text-xs"
-                  />
-
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label="Smazat milník"
-                    className="shrink-0 text-muted-foreground hover:text-destructive"
-                    onClick={() => deleteMilestone(m.id)}
-                  >
-                    <Trash2 />
-                  </Button>
                 </li>
               );
             })}

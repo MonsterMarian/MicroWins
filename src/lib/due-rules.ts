@@ -1,5 +1,6 @@
 import { DAY_NAMES, toISODate } from "./date";
 import type { ISODate } from "./types";
+import { formatNumber, plural } from "./utils";
 
 /**
  * Rychlé termíny - tlačítka „Za hodinu", „Zítra ráno", „Nejbližší sobota".
@@ -44,9 +45,9 @@ export const DUE_RULE_KINDS: { id: DueRuleKind; label: string; hint: string }[] 
 ];
 
 export const DUE_RULE_MAX = 8;
-/** Nejdál, kam tlačítko termín posune: týden v minutách, rok ve dnech. */
-export const DUE_RULE_MINUTES_MAX = 7 * 24 * 60;
-export const DUE_RULE_DAYS_MAX = 365;
+/** Nejdál, kam tlačítko termín posune: 80 let (i v minutách) - dál nikdo plánovat nepotřebuje. */
+export const DUE_RULE_DAYS_MAX = Math.round(80 * 365.25);
+export const DUE_RULE_MINUTES_MAX = DUE_RULE_DAYS_MAX * 24 * 60;
 export const DUE_RULE_LABEL_MAX = 24;
 
 /**
@@ -156,16 +157,22 @@ export function resolveDueRule(rule: DueRule, now: Date = new Date()): ResolvedD
 /** Popis pravidla do nastavení: "nejbližší sobota v 8:00". */
 export function describeDueRule(rule: DueRule): string {
   if (rule.kind === "offset") {
-    const h = Math.floor(rule.minutes / 60);
+    // Od jednoho dne se počítá ve dnech - "za 701 280 h" nikdo nepřečte.
+    const d = Math.floor(rule.minutes / 1440);
+    const h = Math.floor((rule.minutes % 1440) / 60);
     const m = rule.minutes % 60;
-    const length = h === 0 ? `${m} min` : m === 0 ? `${h} h` : `${h} h ${m} min`;
-    return `za ${length} od teď`;
+    const parts = [
+      d ? `${formatNumber(d)} ${plural(d, "den", "dny", "dní")}` : "",
+      h ? `${h} h` : "",
+      m ? `${m} min` : "",
+    ].filter(Boolean);
+    return `za ${parts.join(" ")} od teď`;
   }
   const at = rule.time ? ` v ${stripZero(rule.time)}` : ", bez hodiny";
   if (rule.kind === "weekday") return `nejbližší ${DAY_NAMES[rule.weekday]}${at}`;
   if (rule.days === 0) return `dnes${at}`;
   if (rule.days === 1) return `zítra${at}`;
-  return `za ${rule.days} dní${at}`;
+  return `za ${formatNumber(rule.days)} ${plural(rule.days, "den", "dny", "dní")}${at}`;
 }
 
 function stripZero(time: string): string {

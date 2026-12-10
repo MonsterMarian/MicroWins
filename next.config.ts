@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  // Web na slashunderscore.com/mw/app staví s MW_BASE_PATH=/mw/app (skript v repu slashunderscore); APK bez něj.
+  ...(process.env.MW_BASE_PATH ? { basePath: process.env.MW_BASE_PATH } : {}),
 };
 
 export default nextConfig;

@@ -1,5 +1,5 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-10 09:41
+Aktualizováno: 2026-12-10 12:01
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
@@ -24,11 +24,13 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - Formuláře se při stažení změn nově nevynulují; ověřené jen čtením kódu, ne proti serveru.
 
 ## Rozhodnutí a poznámky
+- Web appky běží i na https://slashunderscore.com/mw/app/ : `next.config.ts` bere `basePath` z `MW_BASE_PATH` (jen pro tenhle build; APK a OTA ho nemají). Staví a kopíruje ho `node scripts/build-mw-app.ts` v repu slashunderscore (odloží a vrátí zdejší `out/`). Je to snímek: po změně, kterou má web dostat, spustit skript znovu a pushnout slashunderscore.
 - Limity rozhodl uživatel selským rozumem (2026-12-09): peníze potřebují miliardy, termín dál než 80 let nikdo nepotřebuje. Jednotka 24, ToDo 200, blok 120 zůstávají.
 - Snímky PŘED/PO jsou mimo repo v `../dlouhe-texty/` (`dlouhe-texty-pred-po.md`, `kolo-2-limity-a-navrhy.md`).
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-10 12:01 — (ze session slashunderscore) „celou appku na webu /mw“ → `basePath` z `MW_BASE_PATH` v `next.config.ts`; APK beze změny.
 - 2026-12-09 14:36 — „necentrované číslo, Menší kus roztažený, limity selským rozumem, návrhy, vynechaná pole, nový doc“ → centrování bylo v kódu, ve starém dokumentu zastaralý snímek (vyměněn); limity, hlavička projektu, dialog Milníky, Menší kus; 468 testů, tsc OK, OTA 2026.12.09.13.35
 - 2026-12-09 10:47 — „oprav všude, kde jde napsat obří string/číslo, s před/po screenshoty“ → 20 scénářů v mobilním Chromu, opravy přetečení a stropy čísel; 468 testů, tsc OK, balík OTA 2026.12.09.10.13.
 - 2026-11-04 14:01 — „otestuj MW a mpL v prohlížeči, najdi bug v projektech“ → 10 oprav, 463 testů, klikač 4 100+ kroků bez pádu, balík OTA; poslední regresní běh ukončil systém pro nedostatek paměti.

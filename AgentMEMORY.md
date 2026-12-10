@@ -1,14 +1,15 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-09 14:36
+Aktualizováno: 2026-12-10 09:41
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
 
 ## Stav a jak spustit
-- `npx vitest run` (468 testů), `npm run dev`; APK a OTA viz `ANDROID.md`.
+- `npx vitest run` (470 testů), `npm run dev`; APK a OTA viz `ANDROID.md`.
 - Repo https://github.com/MonsterMarian/MicroWins, větev `main`, píše do ní i někdo jiný: před pushem pull.
 
 ## Hotovo
+- 2026-12-10 — Desetinná čísla v úkolech (červená poznámka „přidávat o 0,5“): cíl, hodnota a krok se ukládají na 4 desetinná místa (`taskAmount` v utils, i při načtení ve `storage.ts`), váha zůstává celá. Pole Hotovo/krok/cíl mají `inputMode=decimal`, posuvník jede po kroku pod 1. Ověřeno v izolovaném Chromu PŘED/PO.
 - 2026-12-09 (kolo 2) — Limity podle uživatele: čísla do 999 999 999 999 (`NUMBER_MAX`, 12 číslic; kompaktně „999,9 mld.“), váha úkolu max 100 (`WEIGHT_MAX`), rychlé termíny max 80 let (29 220 dní / 42 076 800 min) a popis se přepočte na dny s mezerou v tisících. Hlavička detailu projektu: název na vlastním řádku pod ikonami (dřív „Nej…“). Dialog Milníky: název na celou šířku, roste (`AutoTextarea`), datum a koš pod ním. Pole „Menší kus“ v atomech roste s textem.
 - 2026-12-09 — Dlouhé texty a obří čísla už nevylézají z obrazovky: `overflow-wrap:anywhere` na `body`, strop čísel 999 999 999 (`NUMBER_MAX` v `parseNumber`, `maxLength` číselných polí, `WholeInput max`), jednotka max 24 znaků, kompaktní čísla (`formatCompact`: „999,9 mil.“) v řádku úkolu, stepperu, kruhu statistik a odznacích stromu; line-clamp/truncate u jednotky, výhry dne a drobečků. Pravidla termínů: minuty/dny mají strop (dřív „NaN“), datum v jiném roce ukazuje rok.
 - 2026-11-04 — Průchod appkou v Chromu, opravené bugy: fokus v dialozích (Popis se psal do Nadpisu atomu), Váha a krok nešly přepsat (1 → 15), váha 0 se dialogem měnila na 1, „+-13,7 %“ v přehledu, Zpět po smazání úkolu, převěšení kusu pod úkol s postupem, zámek rolování po Zpět, Enter v Zadat hodnotu, přejetí mezi sekcemi skutečným dotykem.
@@ -32,3 +33,4 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - 2026-12-09 10:47 — „oprav všude, kde jde napsat obří string/číslo, s před/po screenshoty“ → 20 scénářů v mobilním Chromu, opravy přetečení a stropy čísel; 468 testů, tsc OK, balík OTA 2026.12.09.10.13.
 - 2026-11-04 14:01 — „otestuj MW a mpL v prohlížeči, najdi bug v projektech“ → 10 oprav, 463 testů, klikač 4 100+ kroků bez pádu, balík OTA; poslední regresní běh ukončil systém pro nedostatek paměti.
 - 2026-11-04 12:29 — „updejtni MD soubory“ → NOTES a README opravené; 462 testů prošlo, žádný balík (jen dokumentace).
+- 2026-12-10 09:41 — červená poznámka MW: přidávat po 0,5 → desetinné cíl/hodnota/krok, OTA 2026.12.10.08.40.

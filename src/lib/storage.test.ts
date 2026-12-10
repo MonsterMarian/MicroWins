@@ -128,6 +128,17 @@ describe("buňky mapy atomů v uloženém stavu", () => {
     expect("tracker" in bad).toBe(false);
     expect("mapOffset" in bad).toBe(false);
   });
+
+  it("desetinné hodnoty úkolu načtení přežijí, váha a nulový krok se srovnají", () => {
+    const raw = JSON.stringify({
+      ...JSON.parse(stored),
+      tasks: [task("d", { target: 2.5, current: 1.5, step: 0.5, weight: 1.5 }), task("z", { step: 0 })],
+    });
+    const [d, z] = parseState(raw)!.tasks;
+
+    expect([d.target, d.current, d.step, d.weight]).toEqual([2.5, 1.5, 0.5, 2]);
+    expect(z.step).toBe(1);
+  });
 });
 
 describe("zdroj postupu úkolu", () => {

@@ -52,6 +52,24 @@ export const WEIGHT_MAX = 100;
 /** Jednotka ("km", "stran", "hodin čtení") stojí hned za číslem - delší by v řádku nedávala smysl. */
 export const UNIT_MAX_LENGTH = 24;
 
+/** Číslo do pole k úpravě: česká čárka, bez mezer mezi tisíci (ty by parseNumber nevzal). */
+export function formatPlain(n: number): string {
+  return String(n).replace(".", ",");
+}
+
+/** Nejmenší kladná hodnota úkolu po zaokrouhlení na 4 místa (krok musí být > 0). */
+export const AMOUNT_MIN = 0.0001;
+
+/**
+ * Cíl, hodnota a krok úkolu smí být desetinné (po 0,5 km, 2,5 h). Zaokrouhlí se na
+ * 4 místa, ať sčítání kroků nevyrobí 0,30000000000000004. Pod `min` nebo nesmysl -> `fallback`.
+ */
+export function taskAmount(value: unknown, min: number, fallback = min): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  const rounded = Math.round(value * 1e4) / 1e4;
+  return rounded >= min ? rounded : fallback;
+}
+
 /** Přijímá "2.5" i české "2,5". Prázdný vstup -> NaN. Víc než NUMBER_MAX se srazí na strop. */
 export function parseNumber(input: string): number {
   const cleaned = input.trim().replace(",", ".");
@@ -62,7 +80,7 @@ export function parseNumber(input: string): number {
 }
 
 /**
- * Totéž pro hodnoty úkolů, které jedou v celých číslech. Napsané "2,5"
+ * Totéž pro celá čísla (váha, dny a minuty termínů). Napsané "2,5"
  * se nezahodí, jen se zaokrouhlí - zahozený vstup vypadá jako rozbité pole.
  */
 export function parseWhole(input: string): number {

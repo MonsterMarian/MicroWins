@@ -3,6 +3,7 @@ import { KIND_ORDER } from "./domain";
 import { DAY_MINUTES, MIN_DURATION } from "./timeblocks";
 import { normalizeSheet } from "./timebox";
 import { isValidTime } from "./todos";
+import { AMOUNT_MIN, taskAmount } from "./utils";
 import {
   EMPTY_STATE,
   STATE_VERSION,
@@ -25,14 +26,13 @@ function whole(value: unknown, min: number): number {
 }
 
 /**
- * Hodnoty úkolů jedou v celých číslech. Starší data ale desetinná obsahovat
- * můžou - posuvník kdysi jezdil po desetinách a v seznamu z toho bylo
- * "13,6 / 20". Srovná se to při načtení, uloží se srovnané.
+ * Cíl, hodnota a krok smí být desetinné (zaokrouhlené na 4 místa), váha jen celá.
+ * Nesmysly z cizího nebo starého JSON se srovnají při načtení, uloží se srovnané.
  */
 function normalizeTask(task: Task): Task {
-  const target = whole(task.target, 1);
-  const current = Math.min(whole(task.current, 0), target);
-  const step = whole(task.step, 1);
+  const target = taskAmount(task.target, 1);
+  const current = Math.min(taskAmount(task.current, 0), target);
+  const step = taskAmount(task.step, AMOUNT_MIN, 1);
   /* 0 je platná váha - takový úkol se do procent nepočítá. Chybějící váha ale
      znamená "běžný úkol": cizí nebo starý JSON bez `weight` by s nulou tiše
      přestal hýbat procenty projektu. */

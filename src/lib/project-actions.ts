@@ -21,7 +21,7 @@ import type {
   Task,
   TaskSnapshot,
 } from "./types";
-import { createId } from "./utils";
+import { AMOUNT_MIN, createId, taskAmount } from "./utils";
 
 /** CRUD nad projekty a úkoly. Každá změna hodnoty rovnou zapíše denní otisk. */
 
@@ -219,11 +219,8 @@ function lastTaskSnapshot(
 // --- úkoly ------------------------------------------------------------------
 
 /**
- * Úkoly počítají v celých číslech: půlka kliku ani 0,3 přečtené stránky
- * nedávají smysl a v seznamu z toho vznikaly nečitelné hodnoty typu
- * "13,6 / 20". Desetinné číslo se proto zaokrouhlí hned při zápisu.
- *
- * `min` je spodní mez (u cíle, kroku i váhy 1, u hotové hodnoty 0).
+ * Váha jede v celých číslech ("2× víc než běžný úkol"). Cíl, hodnota a krok
+ * smí být desetinné, viz `taskAmount`. `min` je spodní mez váhy (0).
  */
 function whole(value: number | undefined, min: number, fallback = min): number {
   if (value === undefined || !Number.isFinite(value)) return fallback;
@@ -303,8 +300,8 @@ export function createTask(
   const siblings = state.tasks.filter(
     (t) => t.projectId === projectId && t.parentId === (input.parentId ?? null),
   );
-  const target = whole(input.target, 1);
-  const current = Math.min(Math.max(whole(input.current, 0, 0), 0), target);
+  const target = taskAmount(input.target, 1);
+  const current = Math.min(taskAmount(input.current, 0), target);
   const task: Task = {
     id: createId("tsk"),
     projectId,
@@ -314,7 +311,7 @@ export function createTask(
     target,
     current,
     unit: input.unit?.trim() || undefined,
-    step: whole(input.step, 1),
+    step: taskAmount(input.step, AMOUNT_MIN, 1),
     weight: whole(input.weight, 0, 1),
     dueDate: input.dueDate ?? null,
     milestoneId: input.milestoneId ?? null,
@@ -367,9 +364,9 @@ export function updateTask(
   }
 
   const merged: Task = { ...task, ...patch };
-  merged.target = whole(merged.target, 1);
-  merged.current = Math.min(Math.max(whole(merged.current, 0, 0), 0), merged.target);
-  merged.step = whole(merged.step, 1);
+  merged.target = taskAmount(merged.target, 1);
+  merged.current = Math.min(taskAmount(merged.current, 0), merged.target);
+  merged.step = taskAmount(merged.step, AMOUNT_MIN, 1);
   // Váha smí být 0 - takový úkol se do průměru nepočítá.
   merged.weight = whole(merged.weight, 0, 1);
 

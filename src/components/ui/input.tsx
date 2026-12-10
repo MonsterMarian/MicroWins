@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn, NUMBER_MAX, NUMBER_MAX_DIGITS, parseWhole } from "@/lib/utils";
+import { cn, formatPlain, NUMBER_MAX, NUMBER_MAX_DIGITS, parseNumber, parseWhole } from "@/lib/utils";
 
 /** Číselné pole pustí jen tolik znaků, kolik má největší povolené číslo (desetinné o pár víc na čárku). */
 function numericMaxLength(inputMode: React.HTMLAttributes<HTMLInputElement>["inputMode"]) {
@@ -26,7 +26,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
 Input.displayName = "Input";
 
 /**
- * Pole na celé číslo, které se ukládá rovnou při psaní. Rozepsaný text si drží
+ * Pole na číslo (celé, s `decimal` i desetinné), které se ukládá rovnou při psaní. Rozepsaný text si drží
  * samo: kdyby ukazovalo jen uloženou hodnotu, nešlo by ho vymazat a z 1 by
  * přepsáním na 5 vzniklo 15.
  */
@@ -34,6 +34,7 @@ export function WholeInput({
   value,
   min = 0,
   max = NUMBER_MAX,
+  decimal = false,
   onCommit,
   onBlur,
   ...props
@@ -42,16 +43,18 @@ export function WholeInput({
   min?: number;
   /** Víc pole nepustí: napsané číslo se srazí na strop a ten se v poli i ukáže. */
   max?: number;
+  /** Pustí i desetinné číslo ("0,5"). */
+  decimal?: boolean;
   onCommit: (value: number) => void;
 }) {
   const [draft, setDraft] = React.useState<string | null>(null);
   return (
     <Input
-      inputMode="numeric"
+      inputMode={decimal ? "decimal" : "numeric"}
       {...props}
-      value={draft ?? String(value)}
+      value={draft ?? (decimal ? formatPlain(value) : String(value))}
       onChange={(e) => {
-        const next = parseWhole(e.target.value);
+        const next = (decimal ? parseNumber : parseWhole)(e.target.value);
         if (Number.isFinite(next) && next > max) {
           setDraft(String(max));
           onCommit(max);

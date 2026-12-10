@@ -51,7 +51,7 @@ Věci, které ze zadání jednoznačně nevyplývaly a musely se dořešit:
 | **Doménová logika je oddělená od úložiště** | Zadání bylo o pravidlech a UI, proto appka začínala nad `localStorage`. Díky oddělení šlo později přidat účet a databázi bez přepisování pravidel (viz 5.1). |
 | **Dva akcenty místo jednoho** | Jantar = microwin/rekord, zelená = postup projektu. Sémanticky odlišné věci; jinak platí neutrální paleta. |
 | **Zelená na pět způsobů** | Vybrat odstín od stolu nešlo, tak jich je pět (Smaragd / Nefrit / Neon / Limetka / Šalvěj) a přepínají se v Nastavení. Sedí na `data-accent` na `<html>`, takže se to obejde bez přebarvování komponent. Jantar u microwinů se nemění. |
-| **Úkoly počítají v celých číslech** | „13,6 / 20" nikdo nečte a posuvník po desetinách takové hodnoty vyráběl sám. Cíl, hodnota, krok i váha se zaokrouhlují při zápisu a stará data se srovnají při načtení. |
+| **Cíl, hodnota a krok úkolu smí být desetinné, váha jen celá** | Uživatel chce přidávat po 0,5 (2026-12-10, dřív se vše zaokrouhlovalo na celá). Hodnoty se ukládají na 4 desetinná místa, ať sčítání kroků nevyrábí 0,30000000000000004. Posuvník jede po kroku, je-li menší než 1, jinak po celých. Cíl aspoň 1, krok větší než 0. |
 | **Cíl 1 = zaškrtávátko** | Pruh a „1 / 1 · 100 %" u úkolu, který se dá jen odškrtnout, zabíraly řádek a nic neříkaly. Úkol s cílem 1 a bez podúkolů se proto kreslí jako checkbox — v seznamu i v detailu. |
 | **Rozkliknutá záložka žije v adrese** | Návrat z detailu projektu končil vždycky na Přehledu, protože historie o záložce nic nevěděla. Teď je v `?tab=` a `router.back()` ji vrátí. |
 | **Vlastní SVG grafy** | Žádná závislost navíc, plná kontrola nad světlým i tmavým režimem. |

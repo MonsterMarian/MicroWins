@@ -48,7 +48,7 @@ import {
 } from "@/lib/projects";
 import type { ProgressSource } from "@/lib/types";
 import { tapFeedback, winFeedback } from "@/lib/native";
-import { cn, formatCompact, formatNumber, formatTenth, parseWhole, plural, WEIGHT_MAX } from "@/lib/utils";
+import { AMOUNT_MIN, cn, formatCompact, formatNumber, formatTenth, formatPlain, parseNumber, plural, WEIGHT_MAX } from "@/lib/utils";
 
 export function TaskDetail({ taskId }: { taskId: string }) {
   const {
@@ -77,7 +77,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
   React.useEffect(() => {
     if (task) {
       setDescription(task.description);
-      setManual(String(task.current));
+      setManual(formatPlain(task.current));
     }
   }, [task?.id, task?.description, task?.current]);
 
@@ -124,7 +124,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
   const childrenPercent = subtasksPercent(state, task);
 
   const commitManual = () => {
-    const v = parseWhole(manual);
+    const v = parseNumber(manual);
     if (Number.isFinite(v)) setTaskCurrent(task.id, v);
   };
 
@@ -143,7 +143,8 @@ export function TaskDetail({ taskId }: { taskId: string }) {
       <Slider
         value={task.current}
         max={task.target}
-        step={1}
+        // krok pod 1 (po 0,5) jede i posuvníkem, jinak po celých
+        step={Math.min(1, task.step)}
         aria-label="Postup úkolu"
         onChange={(v) => setTaskCurrent(task.id, v)}
       />
@@ -154,7 +155,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
             variant="ghost"
             size="icon"
             className="size-11 rounded-lg transition-transform active:scale-90"
-            aria-label={`Ubrat ${task.step}`}
+            aria-label={`Ubrat ${formatNumber(task.step)}`}
             onClick={() => bump(-task.step)}
           >
             <Minus />
@@ -166,7 +167,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
             variant="ghost"
             size="icon"
             className="size-11 rounded-lg transition-transform active:scale-90"
-            aria-label={`Přidat ${task.step}`}
+            aria-label={`Přidat ${formatNumber(task.step)}`}
             onClick={() => bump(task.step)}
           >
             <Plus />
@@ -495,7 +496,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
         open={stepOpen}
         onOpenChange={setStepOpen}
         title="Zadat hodnotu"
-        description="Přesné číslo bez posuvníku. Úkoly počítají v celých číslech."
+        description="Přesné číslo bez posuvníku. Jde i desetinné, třeba 2,5."
         footer={
           <Button onClick={() => setStepOpen(false)}>Hotovo</Button>
         }
@@ -512,16 +513,17 @@ export function TaskDetail({ taskId }: { taskId: string }) {
             <Input
               id="task-manual"
               value={manual}
-              inputMode="numeric"
+              inputMode="decimal"
               onChange={(e) => setManual(e.target.value)}
               onBlur={commitManual}
             />
           </Field>
-          <Field label="O kolik skočí + a −" htmlFor="task-step-inline" hint="1 = po jednom">
+          <Field label="O kolik skočí + a −" htmlFor="task-step-inline" hint="1 = po jednom, 0,5 = po půlce">
             <WholeInput
               id="task-step-inline"
               value={task.step}
-              min={1}
+              min={AMOUNT_MIN}
+              decimal
               onCommit={(step) => updateTask(task.id, { step })}
             />
           </Field>

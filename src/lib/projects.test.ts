@@ -376,28 +376,38 @@ describe("seznam projektů", () => {
   });
 });
 
-describe("celá čísla v úkolech", () => {
-  it("zakládání zaokrouhlí cíl, hodnotu, krok i váhu", () => {
+describe("desetinná čísla v úkolech", () => {
+  it("cíl, hodnota a krok smí být desetinné, váha se zaokrouhlí", () => {
     const { state, projectId } = withProject();
     const r = createTask(
       state,
       projectId,
-      { name: "a", target: 20.6, current: 13.6, step: 2.4, weight: 1.5 },
+      { name: "a", target: 20.6, current: 13.6, step: 0.5, weight: 1.5 },
       TODAY,
     );
 
-    expect(r.task.target).toBe(21);
-    expect(r.task.current).toBe(14);
-    expect(r.task.step).toBe(2);
+    expect(r.task.target).toBe(20.6);
+    expect(r.task.current).toBe(13.6);
+    expect(r.task.step).toBe(0.5);
     expect(r.task.weight).toBe(2);
   });
 
-  it("posuvník ani ruční zápis desetinnou hodnotu neuloží", () => {
+  it("krok 0,1 desetkrát dá přesně 1 (žádné 0,9999999999999999)", () => {
     const { state, projectId } = withProject();
-    const r = createTask(state, projectId, { name: "a", target: 20 }, TODAY);
-    const after = setTaskCurrent(r.state, r.task.id, 13.6, TODAY);
+    const r = createTask(state, projectId, { name: "a", target: 5, step: 0.1 }, TODAY);
+    let s = r.state;
+    for (let i = 0; i < 10; i++) s = adjustTask(s, r.task.id, 0.1, TODAY);
 
-    expect(tasksOfProject(after, projectId)[0].current).toBe(14);
+    expect(tasksOfProject(s, projectId)[0].current).toBe(1);
+  });
+
+  it("krok 0 nebo záporný spadne na 1", () => {
+    const { state, projectId } = withProject();
+    const r = createTask(state, projectId, { name: "a", target: 5, step: 0 }, TODAY);
+    const after = updateTask(r.state, r.task.id, { step: -2 }, TODAY);
+
+    expect(r.task.step).toBe(1);
+    expect(tasksOfProject(after, projectId)[0].step).toBe(1);
   });
 
   it("cíl pod jedničku nebo nesmysl spadne na 1", () => {

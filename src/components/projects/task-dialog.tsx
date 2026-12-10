@@ -10,7 +10,7 @@ import { useStore } from "@/components/providers/store-provider";
 import { hasOwnProgress } from "@/lib/project-actions";
 import { milestonesOfProject, taskById } from "@/lib/projects";
 import type { Task } from "@/lib/types";
-import { cn, formatNumber, parseWhole, UNIT_MAX_LENGTH, WEIGHT_MAX } from "@/lib/utils";
+import { cn, formatNumber, formatPlain, parseNumber, parseWhole, UNIT_MAX_LENGTH, WEIGHT_MAX } from "@/lib/utils";
 
 const QUICK_ICONS = ["lucide:CheckCircle2", "lucide:Target", "lucide:Zap", "💪", "🏃", "🧠", "🎯"];
 
@@ -48,10 +48,10 @@ export function TaskDialog({
     if (!open) return;
     setName(task?.name ?? "");
     setIcon(task?.icon ?? "lucide:CheckCircle2");
-    setTarget(String(task?.target ?? 1));
-    setCurrent(String(task?.current ?? 0));
+    setTarget(formatPlain(task?.target ?? 1));
+    setCurrent(formatPlain(task?.current ?? 0));
     setUnit(task?.unit ?? "");
-    setStep(String(task?.step ?? 1));
+    setStep(formatPlain(task?.step ?? 1));
     setWeight(String(task?.weight ?? 1));
     setDueDate(task?.dueDate ?? "");
     setMilestoneId(task?.milestoneId ?? "");
@@ -73,14 +73,14 @@ export function TaskDialog({
       setError("Název úkolu nesmí být prázdný.");
       return;
     }
-    // Úkoly jedou v celých číslech, viz `whole()` v project-actions.
-    const targetNum = parseWhole(target);
-    if (!Number.isFinite(targetNum) || targetNum <= 0) {
-      setError("Cíl musí být celé číslo větší než 0.");
+    // Cíl, hodnota a krok smí být desetinné, váha jen celá - viz `taskAmount` v utils.
+    const targetNum = parseNumber(target);
+    if (!Number.isFinite(targetNum) || targetNum < 1) {
+      setError("Cíl musí být aspoň 1.");
       return;
     }
-    const currentNum = Number.isFinite(parseWhole(current)) ? parseWhole(current) : 0;
-    const stepNum = Number.isFinite(parseWhole(step)) && parseWhole(step) > 0 ? parseWhole(step) : 1;
+    const currentNum = Number.isFinite(parseNumber(current)) ? parseNumber(current) : 0;
+    const stepNum = Number.isFinite(parseNumber(step)) && parseNumber(step) > 0 ? parseNumber(step) : 1;
     const weightNum =
       Number.isFinite(parseWhole(weight)) && parseWhole(weight) >= 0 ? Math.min(WEIGHT_MAX, parseWhole(weight)) : 1;
 
@@ -160,7 +160,7 @@ export function TaskDialog({
             <Input
               id="task-target"
               value={target}
-              inputMode="numeric"
+              inputMode="decimal"
               onChange={(e) => {
                 setTarget(e.target.value);
                 setError(null);
@@ -171,7 +171,7 @@ export function TaskDialog({
             <Input
               id="task-current"
               value={current}
-              inputMode="numeric"
+              inputMode="decimal"
               onChange={(e) => setCurrent(e.target.value)}
             />
           </Field>
@@ -188,11 +188,11 @@ export function TaskDialog({
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <Field label="O kolik skočí + a −" htmlFor="task-step" hint="1 = po jednom">
+          <Field label="O kolik skočí + a −" htmlFor="task-step" hint="1 = po jednom, 0,5 = po půlce">
             <Input
               id="task-step"
               value={step}
-              inputMode="numeric"
+              inputMode="decimal"
               onChange={(e) => setStep(e.target.value)}
             />
           </Field>

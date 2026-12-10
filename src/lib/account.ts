@@ -43,8 +43,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const SUPABASE_URL: string = "https://mgxbvayypbrrbdzurgcj.supabase.co";
 export const SUPABASE_KEY: string = "sb_publishable_ejAce0IsaPlrg8CyrzsePQ_LrDDn4ll";
 
-/** Kde si Supabase drží přihlášení (tokeny). */
-export const AUTH_STORAGE_KEY = "microwins:auth";
+/**
+ * Kde si Supabase drží přihlášení (tokeny). Web na slashunderscore.com/mw/app ho staví s výchozím klíčem
+ * Supabase (`NEXT_PUBLIC_MW_AUTH_KEY`), aby sdílel jednu session s /bn a /mw; dva klíče by se při rotaci
+ * refresh tokenu navzájem odhlásily.
+ */
+export const AUTH_STORAGE_KEY = process.env.NEXT_PUBLIC_MW_AUTH_KEY || "microwins:auth";
 
 /**
  * Kdo je v appce přihlášený - zvlášť od tokenů Supabase. Tokeny můžou

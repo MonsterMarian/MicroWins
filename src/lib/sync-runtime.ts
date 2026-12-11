@@ -35,7 +35,8 @@ import { createId } from "./utils";
  * a stav pro obrazovku. Pravidla samotná žijí v `sync-engine.ts`.
  *
  * Kdy se synchronizuje: po přihlášení, po startu appky, pár sekund po každé
- * změně, po návratu do appky a každé dvě minuty, dokud je vidět. Bez účtu
+ * změně, po návratu do appky a každé dvě minuty, dokud je vidět. Bez
+ * signálu a s neodeslanými změnami se zkouší každých 5 s. Bez účtu
  * se nedělá nic - deník se nepíše a knihovna Supabase se ani nenačte.
  */
 
@@ -48,6 +49,7 @@ const PAGE = 1000;
 const AFTER_CHANGE_MS = 2_000;
 const INTERVAL_MS = 120_000;
 const FOCUS_THROTTLE_MS = 20_000;
+const OFFLINE_RETRY_MS = 5_000;
 
 // --- úložiště ---------------------------------------------------------------
 
@@ -401,6 +403,9 @@ export async function syncNow(): Promise<void> {
     if (again) {
       again = false;
       schedule(0);
+    } else if (status.phase === "offline" && engine.pending() > 0) {
+      // Událost `online` ve WebView chodí nespolehlivě a "Wi-Fi bez internetu" ji nespustí vůbec.
+      schedule(OFFLINE_RETRY_MS);
     }
   }
 }

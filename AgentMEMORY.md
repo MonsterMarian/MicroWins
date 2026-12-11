@@ -1,5 +1,5 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-10 12:07
+Aktualizováno: 2026-12-11 14:05
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
@@ -30,6 +30,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-11 14:05 — „ať se offline změny odešlou hned, jak jsem online“ → `syncNow` při fázi offline a neodeslaných změnách zkouší znovu každých 5 s (`online` ve WebView nespolehlivé); 470 testů, tsc OK, OTA 2026.12.11.13.59. V telefonu NEOVĚŘENO.
 - 2026-12-10 12:07 — „/mw/app chce přihlášení, i když jsem přihlášený“ → klíč session z `NEXT_PUBLIC_MW_AUTH_KEY` (jen web build); 470 testů, tsc OK.
 - 2026-12-10 12:01 — (ze session slashunderscore) „celou appku na webu /mw“ → `basePath` z `MW_BASE_PATH` v `next.config.ts`; APK beze změny.
 - 2026-12-09 14:36 — „necentrované číslo, Menší kus roztažený, limity selským rozumem, návrhy, vynechaná pole, nový doc“ → centrování bylo v kódu, ve starém dokumentu zastaralý snímek (vyměněn); limity, hlavička projektu, dialog Milníky, Menší kus; 468 testů, tsc OK, OTA 2026.12.09.13.35

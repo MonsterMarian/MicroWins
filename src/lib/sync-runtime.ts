@@ -34,10 +34,10 @@ import { createId } from "./utils";
  * Synchronizace - skutečné napojení: Supabase, localStorage, StoreProvider
  * a stav pro obrazovku. Pravidla samotná žijí v `sync-engine.ts`.
  *
- * Kdy se synchronizuje: po přihlášení, po startu appky, pár sekund po každé
- * změně, po návratu do appky a každé dvě minuty, dokud je vidět. Bez
- * signálu a s neodeslanými změnami se zkouší každých 5 s. Bez účtu
- * se nedělá nic - deník se nepíše a knihovna Supabase se ani nenačte.
+ * Kdy se synchronizuje: po přihlášení, po startu appky, hned po každé změně,
+ * při odchodu z appky s neodeslanou změnou, po návratu do ní a každých 5 s,
+ * dokud je vidět nebo něco čeká na odeslání. Bez účtu se nedělá nic - deník
+ * se nepíše a knihovna Supabase se ani nenačte.
  */
 
 const META_KEY = "microwins:sync";
@@ -46,10 +46,9 @@ const DEVICE_KEY = "microwins:device";
 const OLD_PRE_ACCOUNT_KEY = "microwins:pre-account";
 
 const PAGE = 1000;
-const AFTER_CHANGE_MS = 2_000;
-const INTERVAL_MS = 120_000;
-const FOCUS_THROTTLE_MS = 20_000;
-const OFFLINE_RETRY_MS = 5_000;
+const AFTER_CHANGE_MS = 500;
+/** shortcut: ptá se místo toho, aby server sám volal; na Supabase Realtime přejít, až bude appku mít otevřenou naráz hodně lidí. */
+const POLL_MS = 5_000;
 
 // --- úložiště ---------------------------------------------------------------
 
@@ -260,7 +259,9 @@ const engine = new SyncEngine({
   replaceState: (next) => bridge!.replace(next),
   now: () => new Date(),
   deviceId,
-  onProgress: (progress) => publish({ progress: progress ?? undefined }),
+  onProgress: (progress) => {
+    if (!quiet) publish({ progress: progress ?? undefined });
+  },
   extraRecords: settingsRecords,
   readExtra: readSetting,
   applyExtra: applySettings,
@@ -371,11 +372,13 @@ async function sessionReady(): Promise<boolean> {
 }
 
 let running = false;
+/** Běží pravidelný dotaz - obrazovka ukáže až výsledek, ne průběh. */
+let quiet = false;
 let again = false;
 let timer: number | null = null;
 
 /** Jedno kolo synchronizace. Když už jedno běží, pustí se další hned po něm. */
-export async function syncNow(): Promise<void> {
+export async function syncNow({ poll = false } = {}): Promise<void> {
   const user = signedInUser();
   if (!bridge || !user) return;
   if (engine.owner() !== user) {
@@ -386,11 +389,12 @@ export async function syncNow(): Promise<void> {
     return;
   }
   if (running) {
-    again = true;
+    if (!poll) again = true;
     return;
   }
   running = true;
-  publish({ phase: "syncing", message: undefined });
+  quiet = poll;
+  if (!quiet) publish({ phase: "syncing", message: undefined });
   try {
     if (!(await sessionReady())) return;
     await engine.sync();
@@ -400,12 +404,10 @@ export async function syncNow(): Promise<void> {
     publish(failed(e));
   } finally {
     running = false;
+    quiet = false;
     if (again) {
       again = false;
       schedule(0);
-    } else if (status.phase === "offline" && engine.pending() > 0) {
-      // Událost `online` ve WebView chodí nespolehlivě a "Wi-Fi bez internetu" ji nespustí vůbec.
-      schedule(OFFLINE_RETRY_MS);
     }
   }
 }
@@ -541,19 +543,14 @@ function watch(): void {
   subscribeAccount(onAccount);
   onAccount();
 
-  let lastFocus = 0;
-  const wake = () => {
-    if (document.visibilityState !== "visible") return;
-    if (Date.now() - lastFocus < FOCUS_THROTTLE_MS) return;
-    lastFocus = Date.now();
-    void syncNow();
-  };
-  window.addEventListener("focus", wake);
+  const worthSyncing = () => document.visibilityState === "visible" || engine.pending() > 0;
   window.addEventListener("online", () => void syncNow());
-  document.addEventListener("visibilitychange", wake);
+  document.addEventListener("visibilitychange", () => {
+    if (worthSyncing()) void syncNow();
+  });
   window.setInterval(() => {
-    if (document.visibilityState === "visible") void syncNow();
-  }, INTERVAL_MS);
+    if (worthSyncing()) void syncNow({ poll: true });
+  }, POLL_MS);
 }
 
 /** StoreProvider se připojí po načtení dat - dřív není co synchronizovat. */

@@ -12,17 +12,19 @@ import { isNative } from "./native";
  *
  * Průběh:
  *   start appky -> nasadí se balík stažený minule -> na pozadí se zkontroluje,
- *   jestli není novější -> stáhne se a nasadí až při dalším startu
+ *   jestli není novější -> stáhne se a nasadí při dalším startu
+ *   nebo po aspoň minutě mimo appku
  *
- * Nasazuje se schválně až při dalším startu, ne hned: přepnutí za běhu by
+ * Nenasazuje se hned: přepnutí za běhu by
  * uživateli zmizela obrazovka pod rukama. Data zůstávají, localStorage patří
  * k adrese `localhost`, kterou výměna souborů nemění.
  */
 
-const URL_KEY = "microwins:ota:url";
 const CURRENT_KEY = "microwins:ota:current";
 const PENDING_KEY = "microwins:ota:pending";
 const BOOTING_KEY = "microwins:ota:booting";
+/** Balík, který appku nespustil. Znovu se nestahuje, čeká se na novější. */
+const BAD_KEY = "microwins:ota:bad";
 
 /** Soubory balíku: cesta -> obsah. Bundle je čistě textový (js, css, html). */
 export interface BundleFile {
@@ -58,8 +60,7 @@ function write(key: string, value: string | null): void {
 }
 
 /**
- * Odkud se berou aktualizace, když si uživatel nenastaví nic vlastního.
- * Je to natvrdo v kódu schválně: appka se má aktualizovat sama a uživatel
+ * Odkud se berou aktualizace. Je to natvrdo v kódu schválně: appka se má aktualizovat sama a uživatel
  * o tom nemusí vědět.
  *
  * Přes API, ne přes `raw.githubusercontent.com`: raw drží soubor pět minut
@@ -72,17 +73,6 @@ export const DEFAULT_UPDATE_URL =
 
 const FALLBACK_UPDATE_URL =
   "https://raw.githubusercontent.com/MonsterMarian/MicroWins/main/ota/latest.json";
-
-export function getUpdateUrl(): string {
-  return read(URL_KEY) ?? DEFAULT_UPDATE_URL;
-}
-
-export function setUpdateUrl(url: string): void {
-  const trimmed = url.trim();
-  // Výchozí adresu neukládáme - když se v budoucím buildu změní, ať se
-  // uložená hodnota nepere s novou.
-  write(URL_KEY, !trimmed || trimmed === DEFAULT_UPDATE_URL ? null : trimmed);
-}
 
 /**
  * Verze, která právě běží.
@@ -126,13 +116,33 @@ export function pendingBundleVersion(): string | null {
  */
 
 /**
- * Appka naběhla, takže nasazený balík umí nastartovat.
+ * Záchranná brzda: běží v <head> dřív než appka, protože rozbitý balík by ji nespustil a telefon by zůstal
+ * u bílé obrazovky. Most `window.Capacitor` vstřikuje WebView, takže je k dispozici i tehdy.
  *
- * Značku hlídá krátký skript v `<head>` (viz `app/layout.tsx`): když ji do pár
- * vteřin nikdo nesmaže, znamená to bílou obrazovku a skript se vrátí k verzi
- * z APK. Hlídač musí být tam a ne tady - rozbitý balík tenhle soubor vůbec
- * nespustí.
+ * Když appka do deseti vteřin na očích nenaběhne, vrátí se verze z APK a rozbitý balík se už nestáhne.
+ * Počítají se jen vteřiny na očích: na pozadí Android stránku uspí i s časovači a zdravý balík by vypadal rozbitě.
+ * Soubory z APK jsou "public". setServerBasePath({path:""}) by servíroval kořen disku.
  */
+export const RESCUE_SCRIPT = `try{(function(){
+var bad=localStorage.getItem("${BOOTING_KEY}"),left=10;
+if(!bad)return;
+var timer=setInterval(function(){
+if(window.__mwBooted)return clearInterval(timer);
+if(document.hidden||--left>0)return;
+clearInterval(timer);
+var web=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.WebView;
+if(!web)return;
+localStorage.setItem("${BAD_KEY}",bad);
+localStorage.removeItem("${BOOTING_KEY}");
+localStorage.removeItem("${CURRENT_KEY}");
+localStorage.removeItem("${PENDING_KEY}");
+web.setServerAssetPath({path:"public"});
+web.persistServerBasePath();
+setTimeout(function(){location.reload()},400);
+},1000);
+})()}catch(e){}`;
+
+/** Appka naběhla, takže nasazený balík umí nastartovat a `RESCUE_SCRIPT` nemá co zachraňovat. */
 export function markBootSucceeded(): void {
   write(BOOTING_KEY, null);
   (window as unknown as { __mwBooted?: boolean }).__mwBooted = true;
@@ -181,6 +191,19 @@ async function bundleDir(version: string): Promise<string> {
   return uri.uri.replace(/^file:\/\//, "");
 }
 
+/** Smaže staré balíky, každý má megabajty. Volá se, až když appka prokazatelně běží z `keep`. */
+async function removeOldBundles(keep: string): Promise<void> {
+  try {
+    const { files } = await withTimeout(Filesystem.readdir({ path: "bundles", directory: Directory.Data }), "Filesystem.readdir");
+    for (const { name } of files) {
+      if (name === keep || name === pendingBundleVersion()) continue;
+      await Filesystem.rmdir({ path: `bundles/${name}`, directory: Directory.Data, recursive: true });
+    }
+  } catch (e) {
+    console.error("Úklid starých balíků selhal:", e);
+  }
+}
+
 export async function applyPendingUpdate(): Promise<ApplyResult> {
   // Celé v try: cokoli, co spadne mimo něj, skončí jako tlačítko, které
   // "nic nedělá" - žádná hláška, žádná změna, žádná stopa.
@@ -216,6 +239,7 @@ export async function applyPendingUpdate(): Promise<ApplyResult> {
       write(CURRENT_KEY, target);
       write(PENDING_KEY, null);
       write(BOOTING_KEY, null);
+      await removeOldBundles(target);
       return { applied: null };
     }
 
@@ -292,28 +316,41 @@ export type UpdateCheck =
   | { kind: "failed"; message: string };
 
 const CHECK_EVERY_MS = 5 * 60_000;
+/** Kratší odchod je výběr souboru nebo skok do jiné appky, po něm uživatel pokračuje v rozdělané věci. */
+const AWAY_MS = 60_000;
 
 /**
- * Plně automatické aktualizace, bez tlačítek v Nastavení.
+ * Plně automatické aktualizace.
  *  - start: nasadí balík stažený minule, jinak zkontroluje a stáhne nový
  *  - návrat do appky: znovu kontrola (appka v paměti žije dny, studený start je vzácný)
- *  - odchod z appky: stažený balík se nasadí, takže po návratu už běží nová
- *    verze a nic se nepřekreslí uživateli pod rukama
+ *  - aspoň minuta mimo appku: stažený balík se nasadí na pozadí, nebo nejpozději při návratu,
+ *    protože uspané appce časovač nedoběhne
  * Vrací úklid posluchače.
  */
 export function startAutoUpdate(): () => void {
   if (!isNative()) return () => {};
   let lastCheck = 0;
+  let hiddenAt = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   const check = () => {
     lastCheck = Date.now();
     void checkForUpdate();
   };
+  const applyWhenAway = () => {
+    if (!hiddenAt || Date.now() - hiddenAt < AWAY_MS || !pendingBundleVersion()) return false;
+    void applyPendingUpdate();
+    return true;
+  };
   const onVisibility = () => {
+    clearTimeout(timer);
     if (document.visibilityState === "hidden") {
-      if (pendingBundleVersion()) void applyPendingUpdate();
-    } else if (Date.now() - lastCheck > CHECK_EVERY_MS) {
-      check();
+      hiddenAt = Date.now();
+      timer = setTimeout(applyWhenAway, AWAY_MS);
+      return;
     }
+    const applying = applyWhenAway();
+    hiddenAt = 0;
+    if (!applying && Date.now() - lastCheck > CHECK_EVERY_MS) check();
   };
 
   void applyPendingUpdate().then((res) => {
@@ -322,23 +359,18 @@ export function startAutoUpdate(): () => void {
     check();
   });
   document.addEventListener("visibilitychange", onVisibility);
-  return () => document.removeEventListener("visibilitychange", onVisibility);
+  return () => {
+    clearTimeout(timer);
+    document.removeEventListener("visibilitychange", onVisibility);
+  };
 }
 
 /** Stáhne novější balík, pokud je. Nasadí ho `startAutoUpdate` při odchodu z appky. */
 export async function checkForUpdate(): Promise<UpdateCheck> {
   if (!isNative()) return { kind: "disabled" };
-  const url = getUpdateUrl();
-  if (!url) return { kind: "disabled" };
 
   try {
-    let manifest: UpdateManifest;
-    try {
-      manifest = await fetchManifest(url);
-    } catch (e) {
-      if (url !== DEFAULT_UPDATE_URL) throw e;
-      manifest = await fetchManifest(FALLBACK_UPDATE_URL);
-    }
+    const manifest = await fetchManifest(DEFAULT_UPDATE_URL).catch(() => fetchManifest(FALLBACK_UPDATE_URL));
     if (!manifest?.version || !manifest?.bundle) {
       return { kind: "failed", message: "Manifest nemá version nebo bundle." };
     }
@@ -347,16 +379,15 @@ export async function checkForUpdate(): Promise<UpdateCheck> {
     if (
       manifest.version === current ||
       manifest.version === pendingBundleVersion() ||
+      manifest.version === read(BAD_KEY) ||
       // Starší manifest, než co běží (APK novější než poslední push) - nestahovat.
       isOlderBundle(manifest.version, current)
     ) {
       return { kind: "up-to-date", version: current };
     }
 
-    // Relativní jméno balíku se skládá vůči raw, ne vůči adrese manifestu -
-    // ta může mířit na API, kde balík neleží.
-    const base = url === DEFAULT_UPDATE_URL ? FALLBACK_UPDATE_URL : url;
-    const bundleUrl = new URL(manifest.bundle, base).toString();
+    // Relativní jméno balíku se skládá vůči raw, v API balík neleží.
+    const bundleUrl = new URL(manifest.bundle, FALLBACK_UPDATE_URL).toString();
     const bundleRes = await fetch(bundleUrl, { cache: "no-store" });
     if (!bundleRes.ok) return { kind: "failed", message: `Balík: HTTP ${bundleRes.status}` };
     const files = (await bundleRes.json()) as BundleFile[];

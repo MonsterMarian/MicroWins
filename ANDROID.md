@@ -98,8 +98,8 @@ Na `main` pushuje i někdo jiný. Pořadí proto je: `git fetch` → `git rebase
 origin/main` → `npx tsc --noEmit` a `npx vitest run` → `npm run ota:bundle` →
 commit → push. Balík postavený před rebase by v sobě cizí změny neměl.
 
-Nasazuje se schválně až při dalším startu: přepnutí za běhu by uživateli zmizela
-obrazovka pod rukama.
+Nasazuje se při startu nebo po aspoň minutě mimo appku. Za běhu ani po krátkém
+odskoku (výběr souboru) ne, uživateli by zmizela rozdělaná věc.
 
 **Číslo verze musí sedět mezi webem a manifestem.** `scripts/release.mjs` proto
 staví web sám a předává mu verzi přes `NEXT_PUBLIC_BUNDLE_VERSION` — kdyby se
@@ -129,10 +129,10 @@ patří do Releases.
 
 ### Když se něco pokazí
 
-Rozbalovací **Nastavení → Aktualizace → Adresa manifestu** dovolí ukázat appku
-jinam, než kam míří výchozí adresa. Balík, který appku položí, řeší hlídač
-startu v `app/layout.tsx`: když se do pár vteřin nikdo neozve, vrátí se sám
-k verzi z APK.
+Balík, který appku položí, řeší `RESCUE_SCRIPT` v `src/lib/live-update.ts`,
+který běží v `<head>` dřív než appka. Když appka do deseti
+vteřin na očích nenaběhne, vrátí se verze z APK a rozbitý balík se už nestáhne,
+čeká se na novější.
 
 ### Data při aktualizaci
 

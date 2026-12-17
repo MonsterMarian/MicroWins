@@ -68,7 +68,8 @@ Placený plán se neuspává.
 
 - Všechno dál funguje bez sítě. Pravidla microwinů, procenta i rekordy běží
   v telefonu v `lib/` jako teď — databáze nic nepočítá, jen drží.
-- Synchronizuje se po startu, po návratu do appky a pár sekund po změně.
+- Synchronizuje se po startu, po návratu do appky, hned po změně a každých
+  5 s, dokud je appka vidět.
 - Nic z toho nepotřebuje nové APK: `@supabase/supabase-js` je čistý JavaScript
   přes HTTPS, takže celé to jde do telefonu balíkem živé aktualizace. To je
   důležité, protože nové APK nejde nainstalovat přes staré (podpisový klíč, viz
@@ -270,9 +271,11 @@ Napsané a otestované v [`src/lib/account-merge.ts`](src/lib/account-merge.ts):
 
 **Jak to teď běží:**
 
-- Synchronizuje se po přihlášení, po startu appky, 2 s po každé změně, po
-  návratu do appky, po obnovení připojení a každé 2 minuty, dokud je appka
-  vidět. Ručně jde Nastavení → Účet → Synchronizovat.
+- Synchronizuje se po přihlášení, po startu appky, půl sekundy po každé změně,
+  při odchodu z appky s neodeslanou změnou, po návratu do appky, po obnovení
+  připojení a každých 5 s, dokud je appka vidět nebo něco čeká na odeslání.
+  Ručně jde Nastavení → Účet → Synchronizovat.
+- Odhlášení platí jen pro to zařízení, kde se na něj ťukne.
 - Pořadí ve stromu má vlastní záznam `nodeOrder:nodes` (pořadí uzlů je pořadí
   v poli, uzly samy o něm nevědí).
 - Stahuje se s minutovým přesahem za kurzor - co už v zařízení je, se znovu

@@ -329,8 +329,9 @@ function signedIn(user: { id: string; email?: string } | null): void {
 
 /**
  * Odhlášení - jediná cesta, jak se z appky dostat ven. Data v telefonu
- * zůstávají - patří dál tomu, kdo je tu měl. Když server nejde zastihnout,
- * odhlásí se aspoň tohle zařízení.
+ * zůstávají - patří dál tomu, kdo je tu měl. Odhlásí se jen tohle zařízení:
+ * výchozí rozsah Supabase zruší přihlášení účtu všude a telefon by se po
+ * odhlášení na počítači přestal synchronizovat.
  */
 export async function signOut(): Promise<void> {
   if (!accountsEnabled()) return;
@@ -341,8 +342,8 @@ export async function signOut(): Promise<void> {
   }
   try {
     const supabase = await getClient();
-    const { error } = await supabase.auth.signOut();
-    if (error) await supabase.auth.signOut({ scope: "local" });
+    const { error } = await supabase.auth.signOut({ scope: "local" });
+    if (error) throw error;
   } catch {
     try {
       window.localStorage.removeItem(AUTH_STORAGE_KEY);

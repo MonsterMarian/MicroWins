@@ -181,7 +181,7 @@ function BlockBody({
       )}
 
       <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Čas</span>
+        <span className="text-xs font-medium text-muted-foreground">Čas</span>
         <div className="flex items-center gap-2">
           <StepButton label="O půl hodiny dřív" onClick={() => shift(-30)} disabled={block.start < 30}>
             <Minus />
@@ -208,7 +208,7 @@ function BlockBody({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Délka</span>
+        <span className="text-xs font-medium text-muted-foreground">Délka</span>
         <div className="flex flex-wrap gap-1.5">
           {DURATION_CHOICES.map((minutes) => (
             <button

@@ -16,7 +16,7 @@ function ProjectPageInner() {
 
 export default function ProjectPage() {
   return (
-    <React.Suspense fallback={<div className="h-64 animate-pulse rounded-xl border bg-muted/40" />}>
+    <React.Suspense fallback={<div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />}>
       <ProjectPageInner />
     </React.Suspense>
   );

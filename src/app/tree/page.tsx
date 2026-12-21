@@ -10,8 +10,8 @@ export default function TreePage() {
   if (!hydrated) {
     return (
       <div className="flex flex-col gap-6">
-        <div className="h-40 animate-pulse rounded-xl border bg-muted/40" />
-        <div className="h-64 animate-pulse rounded-xl border bg-muted/40" />
+        <div className="h-40 animate-pulse rounded-[1.25rem] bg-card" />
+        <div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />
       </div>
     );
   }

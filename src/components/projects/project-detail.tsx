@@ -22,6 +22,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { Fab } from "@/components/ui/fab";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { AnimatedPercent, DeltaBubble, ProgressBar } from "@/components/ui/progress";
 import { EntityIcon } from "@/components/ui/icon-picker";
@@ -75,7 +76,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
     if (project) setDescription(project.description);
   }, [project?.id, project?.description]);
 
-  if (!hydrated) return <div className="h-64 animate-pulse rounded-xl border bg-muted/40" />;
+  if (!hydrated) return <div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />;
 
   if (!project || !stats) {
     return (
@@ -162,10 +163,10 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
           </Button>
         </div>
         <div className="flex items-center gap-3 px-1">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-lg">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-lg">
             <EntityIcon icon={project.icon} size="lg" />
           </span>
-          <h1 className="line-clamp-2 min-w-0 flex-1 break-words text-xl font-semibold leading-tight tracking-tight">
+          <h1 className="line-clamp-2 min-w-0 flex-1 break-words text-2xl font-bold leading-tight tracking-tight">
             {project.name}
           </h1>
         </div>
@@ -175,7 +176,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         <CardContent className="flex flex-col gap-4 p-5">
           <div className="relative flex items-end justify-between gap-3">
             <DeltaBubble value={stats.percent} format={formatTenth} className="left-10" />
-            <p className="text-4xl font-semibold leading-none tracking-tight">
+            <p className="mw-score text-5xl leading-none">
               <AnimatedPercent value={stats.percent} format={displayPercent} suffix="" />
               <span className="ml-0.5 text-xl text-muted-foreground">%</span>
             </p>
@@ -370,15 +371,14 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
             <Button variant="ghost" onClick={() => setConfirmDelete(false)}>
               Zrušit
             </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
+            <HoldButton
+              onConfirm={() => {
                 deleteProject(project.id);
                 router.replace("/?tab=projects");
               }}
             >
-              <Trash2 /> Smazat
-            </Button>
+              <Trash2 /> Podržením smazat
+            </HoldButton>
           </>
         }
       >

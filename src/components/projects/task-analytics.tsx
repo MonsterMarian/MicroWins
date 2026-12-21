@@ -40,7 +40,7 @@ export function TaskAnalytics({ taskId }: { taskId: string }) {
     [state, taskId, today],
   );
 
-  if (!hydrated) return <div className="h-64 animate-pulse rounded-xl border bg-muted/40" />;
+  if (!hydrated) return <div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />;
 
   if (!stats) {
     return (

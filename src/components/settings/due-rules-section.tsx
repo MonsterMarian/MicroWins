@@ -55,7 +55,7 @@ export function DueRulesSection() {
 
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <h3 className="text-xs font-medium text-muted-foreground">
         Rychlé termíny
       </h3>
 
@@ -249,7 +249,7 @@ function RuleDialog({
         {/* Náhled je tu proto, že „nejbližší sobota" se nedá spolehlivě
             představit - hlavně v sobotu. */}
         <div className={cn("rounded-lg border bg-muted/30 px-3 py-2 text-sm")}>
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">Teď by vyšlo na</p>
+          <p className="text-xs text-muted-foreground">Teď by vyšlo na</p>
           <p className="tabular mt-0.5 font-medium">{formatDue(at.date, at.time, now)}</p>
         </div>
       </div>

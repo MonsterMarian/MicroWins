@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { Fab } from "@/components/ui/fab";
 import { SortableItem, SortableList } from "@/components/ui/sortable";
+import { TabPill, TabPills } from "@/components/ui/tab-pills";
 import { useStore } from "@/components/providers/store-provider";
 import { usePrefs, setPrefs } from "@/components/providers/use-prefs";
 import { ADDON_TAB, HUB_TABS, type HubTab } from "@/lib/prefs";
@@ -25,7 +26,6 @@ import {
   type ProjectFilter,
   type ProjectSort,
 } from "@/lib/projects";
-import { cn } from "@/lib/utils";
 
 /*
  * Záložky nad projekty. „Úkoly" a „Dnes" ukazovaly stejná data potřetí
@@ -132,33 +132,26 @@ export function ProjectsHub() {
       {/* Záložek je s addony víc, než se vejde na šířku telefonu - lišta se
           proto posouvá do boku a přes okraje obrazovky, ať se v ní neztratí
           půlka poslední. */}
-      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <SortableList
-        axis="x"
-        ids={tabs.map((t) => t.id)}
-        onReorder={(ids) => {
-          const hidden = tabOrder.filter((id) => !ids.includes(id));
-          setPrefs({ tabOrder: [...ids, ...hidden] as HubTab[] });
-        }}
-        className="flex w-max min-w-full gap-1 border-b"
-      >
-        {tabs.map((t) => (
-          <SortableItem key={t.id} id={t.id} className="-mb-px flex">
-            <button
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={cn(
-                "border-b-2 px-3 py-2 text-sm transition-colors",
-                tab === t.id
-                  ? "border-foreground font-medium text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t.label}
-            </button>
-          </SortableItem>
-        ))}
-      </SortableList>
+      <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+        <TabPills active={tab}>
+          <SortableList
+            axis="x"
+            ids={tabs.map((t) => t.id)}
+            onReorder={(ids) => {
+              const hidden = tabOrder.filter((id) => !ids.includes(id));
+              setPrefs({ tabOrder: [...ids, ...hidden] as HubTab[] });
+            }}
+            className="flex"
+          >
+            {tabs.map((t) => (
+              <SortableItem key={t.id} id={t.id} className="flex flex-1 rounded-xl bg-transparent">
+                <TabPill active={tab === t.id} onClick={() => setTab(t.id)}>
+                  {t.label}
+                </TabPill>
+              </SortableItem>
+            ))}
+          </SortableList>
+        </TabPills>
       </div>
 
       {noProjects ? (
@@ -243,7 +236,7 @@ function ProjectsTab({ onNewProject }: { onNewProject: () => void }) {
         </Select>
       </div>
 
-      <Card className="overflow-hidden -mx-4 rounded-none border-x-0 sm:mx-0 sm:rounded-xl sm:border-x">
+      <Card className="overflow-hidden">
         {rows.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-10 text-center">
             <p className="text-sm text-muted-foreground">Nic neodpovídá filtru.</p>

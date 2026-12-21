@@ -154,7 +154,7 @@ export function IconPicker({
           <div className="scroll-quiet -mx-1 max-h-[46dvh] overflow-y-auto px-1">
             {groups.map((g) => (
               <section key={g.label} className="mb-3 last:mb-0">
-                <h4 className="mb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <h4 className="mb-1.5 text-xs font-medium text-muted-foreground">
                   {g.label}
                 </h4>
                 <div className="grid grid-cols-7 gap-1 sm:grid-cols-9">

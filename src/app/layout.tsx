@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { RESCUE_SCRIPT } from "@/lib/live-update";
 import { AppShell } from "@/components/app-shell";
@@ -7,6 +8,13 @@ import { AuthGate } from "@/components/account/login-screen";
 import { StoreProvider } from "@/components/providers/store-provider";
 import { ToastProvider } from "@/components/providers/toast-provider";
 
+/* Písmo se stáhne při buildu a jede z balíku, appka v telefonu na síť nečeká. */
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
+
 export const metadata: Metadata = {
   title: "MicroWins",
   description: "Stromová evidence denních rekordů. Každý den jeden malý rekord.",
@@ -14,8 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FDFDFD" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+    { media: "(prefers-color-scheme: light)", color: "#EBF1F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#08111D" },
   ],
   // Nativní appka: obsah až do rohů, žádné zoomování dvojklikem.
   width: "device-width",
@@ -33,7 +41,7 @@ const themeScript = `try{var d=document.documentElement;var t=localStorage.getIt
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="cs" suppressHydrationWarning>
+    <html lang="cs" className={archivo.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: RESCUE_SCRIPT }} />

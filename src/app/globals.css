@@ -3,78 +3,75 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
-  --background: oklch(0.995 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
+  /* Paleta vychází z loga: inkoustová modř, jantar = microwin, máta = postup. */
+  --background: oklch(0.955 0.009 240);
+  --foreground: oklch(0.24 0.035 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.27 0.045 255);
+  --primary-foreground: oklch(0.985 0.004 240);
+  --secondary: oklch(0.93 0.013 240);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.945 0.011 240);
+  --muted-foreground: oklch(0.49 0.03 250);
+  --accent: oklch(0.925 0.015 240);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.56 0.21 22);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.705 0.015 286.067);
+  --border: oklch(0.9 0.013 240);
+  --input: oklch(0.86 0.018 240);
+  --ring: oklch(0.58 0.11 240);
 
-  /* Jediný barevný akcent v appce: jantar = microwin/rekord. */
-  --win: oklch(0.72 0.16 62);
-  --win-foreground: oklch(0.99 0 0);
-  --win-muted: oklch(0.96 0.035 75);
-  --win-muted-foreground: oklch(0.46 0.11 55);
+  --win: oklch(0.665 0.165 57);
+  --win-foreground: oklch(0.2 0.05 60);
+  --win-muted: oklch(0.95 0.05 82);
+  --win-muted-foreground: oklch(0.46 0.1 58);
 
-  /*
-   * Postup má vlastní barvu: zelenou. Odstín 145° je od jantaru winů (62°)
-   * dost daleko, aby se obě barvy na obrazovce nepletly, a leží tam, kde má
-   * gamut zelené špičku - proto snese vysokou sytost, aniž by se v sRGB
-   * usekla. Komu dvě barvy vadí, přepne v Nastavení na bílou (`data-accent`).
-   */
-  --progress: #00ff00;
-  --progress-foreground: oklch(0.141 0.005 285.823);
-  --progress-muted: color-mix(in oklab, #00ff00 20%, transparent);
-  --progress-muted-foreground: #008800;
-  --track: oklch(0.9 0.004 286.32);
+  --mint: oklch(0.56 0.12 165);
+  --mint-foreground: oklch(0.99 0.01 165);
+  --mint-text: oklch(0.47 0.1 165);
+  --track: oklch(0.89 0.014 240);
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.19 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.19 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.92 0.004 286.32);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.552 0.016 285.938);
+  --background: oklch(0.175 0.026 255);
+  --foreground: oklch(0.96 0.008 240);
+  --card: oklch(0.225 0.031 255);
+  /* Ve tmě stín není vidět, blíž je to, co je světlejší. */
+  --popover: oklch(0.262 0.034 255);
+  --primary: oklch(0.95 0.012 240);
+  --primary-foreground: oklch(0.21 0.035 255);
+  --secondary: oklch(0.295 0.036 255);
+  --muted: oklch(0.275 0.034 255);
+  --muted-foreground: oklch(0.74 0.028 248);
+  --accent: oklch(0.31 0.038 255);
+  --destructive: oklch(0.7 0.17 22);
+  --destructive-foreground: oklch(0.19 0.04 22);
+  --border: oklch(0.8 0.05 250 / 13%);
+  --input: oklch(0.8 0.05 250 / 20%);
+  --ring: oklch(0.72 0.11 240);
 
-  --win: oklch(0.78 0.15 68);
-  --win-foreground: oklch(0.17 0.02 60);
-  --win-muted: oklch(0.32 0.06 66);
-  --win-muted-foreground: oklch(0.88 0.09 75);
+  --win: oklch(0.815 0.155 76);
+  --win-foreground: oklch(0.23 0.05 60);
+  --win-muted: oklch(0.33 0.058 72);
+  --win-muted-foreground: oklch(0.89 0.09 84);
 
-  --progress: #00ff00;
-  --progress-foreground: oklch(0.141 0.005 285.823);
-  --progress-muted: color-mix(in oklab, #00ff00 20%, transparent);
-  --progress-muted-foreground: #00ff00;
-  --track: oklch(1 0 0 / 14%);
+  --mint: oklch(0.83 0.145 165);
+  --mint-foreground: oklch(0.21 0.045 170);
+  --mint-text: var(--mint);
+  --track: oklch(0.34 0.036 255);
+}
+
+/* Postup je ve výchozím stavu mátový, [data-accent] níž ho umí přebarvit. */
+:root {
+  --progress: var(--mint);
+  --progress-foreground: var(--mint-foreground);
+  --progress-muted: color-mix(in oklab, var(--mint) 20%, transparent);
+  --progress-muted-foreground: var(--mint-text);
 }
 
 /*
@@ -146,7 +143,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace;
 }
@@ -174,7 +171,6 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
     overscroll-behavior: none;
     /* Modrý záblesk pod prstem prozradí web na první dotek. */
@@ -297,11 +293,7 @@
    * ukazovaly právě zvolenou barvu a nebylo by z čeho vybírat.
    */
   .mw-swatch-green {
-    background: #00ff00;
-  }
-
-  .dark .mw-swatch-green {
-    background: #00ff00;
+    background: var(--mint);
   }
 
   .mw-swatch-orange {
@@ -320,6 +312,53 @@
 @layer utilities {
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Hlavní čísla a jméno appky: široký řez jako na výsledkové tabuli. */
+  .mw-score {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  /* Cihla dopadne, zmáčkne se a srovná - jen ta, která právě přibyla. */
+  @keyframes mw-brick {
+    0% {
+      opacity: 0;
+      transform: translateY(-36px);
+    }
+    55% {
+      opacity: 1;
+      transform: none;
+    }
+    72% {
+      transform: scale(1.14, 0.62);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  .mw-brick {
+    transform-origin: bottom;
+    animation: mw-brick 0.5s cubic-bezier(0.3, 0, 0.4, 1) both;
+  }
+
+  /* Osm teček, které se po odškrtnutí rozletí a zmizí. */
+  @keyframes mw-burst {
+    from {
+      opacity: 1;
+      transform: rotate(var(--angle)) translateY(-8px);
+    }
+    to {
+      opacity: 0;
+      transform: rotate(var(--angle)) translateY(-22px) scale(0.3);
+    }
+  }
+
+  .mw-burst {
+    animation: mw-burst 0.45s ease-out both;
   }
 
   @keyframes mw-in {
@@ -488,12 +527,14 @@
     .mw-rise,
     .mw-flash,
     .mw-fab-in,
+    .mw-brick,
     .mw-toast-swap {
       animation: none;
     }
 
     /* Bublina i lesk jsou čistě ozdobné - bez pohybu nemají co dělat na obraze. */
     .mw-shine,
+    .mw-burst,
     .mw-rise {
       display: none;
     }

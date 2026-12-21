@@ -60,12 +60,12 @@ export function StatCards() {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {cards.map(({ icon: Icon, label, value, hint, accent }) => (
-        <Card key={label} className={cn("p-4", accent && "border-win/40 bg-win-muted/40")}>
+        <Card key={label} className={cn("p-4", accent && "bg-win-muted")}>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Icon className={cn("size-3.5", accent && "text-win")} />
             {label}
           </div>
-          <p className="tabular mt-1.5 text-xl font-semibold tracking-tight">{value}</p>
+          <p className="mw-score mt-1.5 text-2xl">{value}</p>
           <p className="mt-0.5 truncate text-xs text-muted-foreground" title={hint}>
             {hint}
           </p>

@@ -12,7 +12,7 @@ import {
   winNodesOf,
 } from "./domain";
 import type { ISODate, MicroWinsState, Microwin, NodeKind, TreeNode } from "./types";
-import { formatNumber } from "./utils";
+import { formatNumber, plural } from "./utils";
 
 export interface MicrowinItem {
   microwin: Microwin;
@@ -128,6 +128,14 @@ export function streaks(state: MicroWinsState, today: ISODate = todayISO()): Str
   }
 
   return { current, longest, todayDone, atRisk, lastActiveDate };
+}
+
+/** Jedna věta pod dnešním počtem microwinů. */
+export function streakLine({ current, longest, atRisk }: StreakInfo): string {
+  if (atRisk) return `Zapiš jeden a série poroste na ${current + 1}`;
+  if (current === 0) return "První výhra začne sérii";
+  const days = `Série ${current} ${plural(current, "den", "dny", "dní")}`;
+  return current === longest ? `${days}, tvoje nejdelší` : `${days}, nejdelší ${longest}`;
 }
 
 export interface Totals {

@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
+import { HoldButton } from "@/components/ui/hold-button";
 import { Field, Input, Select } from "@/components/ui/input";
 import { ProgressBar } from "@/components/ui/progress";
 import { EntityIcon } from "@/components/ui/icon-picker";
@@ -445,15 +446,14 @@ function AtomMap({ task }: { task: Task }) {
             <Button variant="ghost" onClick={() => setPending(null)}>
               Zrušit
             </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
+            <HoldButton
+              onConfirm={() => {
                 if (pending) deleteTask(pending.id);
                 setPending(null);
               }}
             >
-              <Trash2 /> Smazat
-            </Button>
+              <Trash2 /> Podržením smazat
+            </HoldButton>
           </>
         }
       />

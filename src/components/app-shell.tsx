@@ -122,9 +122,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={cn("flex min-h-screen flex-col", native && "select-none")}>
-      <header className="mw-safe-top mw-safe-x sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-4xl items-center gap-3 px-4">
-          <Link href="/" className="mr-2 flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+      <header className="mw-safe-top mw-safe-x sticky top-0 z-40 bg-background/85 backdrop-blur">
+        <div className="mx-auto flex h-14 w-full max-w-4xl items-center gap-3 px-4">
+          <Link href="/" className="mr-2 flex items-center gap-2.5 text-lg mw-score">
             {headerLogo ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={logoImage} alt="" className="size-8 object-contain" />
@@ -180,9 +180,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
 /** Spodní lišta se záložkami - standardní navigace Android appky. */
 function BottomNav({ pathname }: { pathname: string }) {
+  const index = NAV.findIndex((n) => isActive(pathname, n.href));
   return (
-    <nav className="mw-safe-bottom mw-safe-x fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 backdrop-blur sm:hidden">
-      <div className="mx-auto flex w-full max-w-4xl">
+    <nav className="mw-safe-bottom mw-safe-x fixed inset-x-0 bottom-0 z-40 bg-card/95 backdrop-blur sm:hidden">
+      <div className="relative mx-auto flex w-full max-w-4xl">
+        {index >= 0 ? (
+          <span
+            aria-hidden
+            className="absolute inset-y-0 left-0 grid w-1/3 place-items-center transition-transform duration-300 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none"
+            style={{ transform: `translateX(${index * 100}%)` }}
+          >
+            <span className="h-11 w-28 rounded-2xl bg-secondary" />
+          </span>
+        ) : null}
         {NAV.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (
@@ -190,23 +200,16 @@ function BottomNav({ pathname }: { pathname: string }) {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              // Název jen pro čtečku obrazovky - ikony stačí, ale odkaz bez
-              // textu by se jinak ohlásil jako prázdný.
+              // Napsaný je jen název otevřené sekce, čtečka obrazovky ho dostane vždy.
               aria-label={label}
               title={label}
               className={cn(
-                "flex flex-1 items-center justify-center py-3 transition-colors",
+                "relative flex h-16 flex-1 items-center justify-center gap-2 text-sm font-semibold transition-colors",
                 active ? "text-foreground" : "text-muted-foreground",
               )}
             >
-              <span
-                className={cn(
-                  "flex h-9 w-16 items-center justify-center rounded-full transition-colors",
-                  active && "bg-secondary",
-                )}
-              >
-                <Icon className="size-5" />
-              </span>
+              <Icon className="size-5" />
+              {active ? label : null}
             </Link>
           );
         })}

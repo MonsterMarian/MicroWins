@@ -12,6 +12,7 @@ import {
   FolderPlus,
   Gauge,
   ListTree,
+  MoreHorizontal,
   Pencil,
   Plus,
   Settings2,
@@ -23,7 +24,10 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { Burst } from "@/components/ui/burst";
 import { Dialog } from "@/components/ui/dialog";
+import { HoldButton } from "@/components/ui/hold-button";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { SortableItem, SortableList } from "@/components/ui/sortable";
 import { Field, Select } from "@/components/ui/input";
@@ -68,9 +72,12 @@ export function TreeView() {
   const [entryFor, setEntryFor] = React.useState<TreeNode | null>(null);
   const [nodeRequest, setNodeRequest] = React.useState<NodeDialogState | null>(null);
   const [pendingDelete, setPendingDelete] = React.useState<TreeNode | null>(null);
+  const [menuFor, setMenuFor] = React.useState<TreeNode | null>(null);
   const [settingsFor, setSettingsFor] = React.useState<TreeNode | null>(null);
   /** Archiv se ukazuje pod obsahem složky, a jen když si o něj člověk řekne. */
   const [showArchived, setShowArchived] = React.useState(false);
+
+  const closeMenu = React.useCallback(() => setMenuFor(null), []);
 
   const trail = folderId ? pathOf(state.nodes, folderId) : [];
 
@@ -100,7 +107,7 @@ export function TreeView() {
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-sm font-semibold tracking-tight">Strom úspěchů</h2>
+      <h2 className="text-lg font-bold tracking-tight">Strom úspěchů</h2>
 
       <Card className="overflow-hidden p-0">
         <FolderBar
@@ -131,9 +138,7 @@ export function TreeView() {
                   <FolderRow
                     node={node}
                     onOpen={setFolderId}
-                    onSettings={setSettingsFor}
-                    onNodeRequest={setNodeRequest}
-                    onDelete={setPendingDelete}
+                    onMenu={setMenuFor}
                   />
                 ) : (
                   <WinRow
@@ -141,9 +146,7 @@ export function TreeView() {
                     open={expanded.has(node.id)}
                     onToggle={toggle}
                     onAddEntry={setEntryFor}
-                    onNodeRequest={setNodeRequest}
-                    onDelete={setPendingDelete}
-                    onSettings={setSettingsFor}
+                    onMenu={setMenuFor}
                   />
                 )}
               </SortableItem>
@@ -162,6 +165,14 @@ export function TreeView() {
         onOpenChange={(open) => !open && setEntryFor(null)}
       />
       <NodeDialog request={nodeRequest} onOpenChange={(open) => !open && setNodeRequest(null)} />
+
+      <NodeMenu
+        node={menuFor}
+        onClose={closeMenu}
+        onEdit={(node) => setNodeRequest({ kind: node.kind, parentId: node.parentId, node })}
+        onSettings={setSettingsFor}
+        onDelete={setPendingDelete}
+      />
 
       {settingsFor ? (
         <FolderSettingsDialog node={settingsFor} onClose={() => setSettingsFor(null)} />
@@ -211,7 +222,7 @@ function FolderBar({
           <ArrowLeft />
         </IconAction>
       ) : (
-        <span className="grid size-7 shrink-0 place-items-center text-muted-foreground">
+        <span className="grid size-11 shrink-0 place-items-center text-muted-foreground">
           <ListTree className="size-4" />
         </span>
       )}
@@ -258,7 +269,7 @@ function FolderBar({
       <IconAction label="Nová složka" onClick={onAddFolder}>
         <FolderPlus />
       </IconAction>
-      <Button size="icon-sm" aria-label="Nový win" title="Nový win" onClick={onAddWin}>
+      <Button size="icon" variant="secondary" className="size-11" aria-label="Nový win" title="Nový win" onClick={onAddWin}>
         <Plus />
       </Button>
     </div>
@@ -392,19 +403,56 @@ function ArchivedSection({
   );
 }
 
+/** Vzácné akce řádku stromu za jedním tlačítkem, ať na každém řádku nestojí tři ikony. */
+function NodeMenu({
+  node,
+  onClose,
+  onEdit,
+  onSettings,
+  onDelete,
+}: {
+  node: TreeNode | null;
+  onClose: () => void;
+  onEdit: (node: TreeNode) => void;
+  onSettings: (node: TreeNode) => void;
+  onDelete: (node: TreeNode) => void;
+}) {
+  const actions = [
+    { label: "Upravit", icon: Pencil, run: onEdit },
+    { label: "Přesunout nebo archivovat", icon: Settings2, run: onSettings },
+    { label: "Smazat", icon: Trash2, run: onDelete, destructive: true },
+  ];
+
+  return (
+    <BottomSheet open={node !== null} onClose={onClose} title={node?.name ?? ""}>
+      <div className="flex flex-col gap-1">
+        {actions.map(({ label, icon: Icon, run, destructive }) => (
+          <Button
+            key={label}
+            variant="ghost"
+            className={cn("h-14 justify-start gap-3 px-3 text-base", destructive && "text-destructive")}
+            onClick={() => {
+              if (node) run(node);
+              onClose();
+            }}
+          >
+            <Icon className="size-5" /> {label}
+          </Button>
+        ))}
+      </div>
+    </BottomSheet>
+  );
+}
+
 /** Řádek složky: levá část se dá klepnout a vejde se dovnitř. */
 function FolderRow({
   node,
   onOpen,
-  onSettings,
-  onNodeRequest,
-  onDelete,
+  onMenu,
 }: {
   node: TreeNode;
   onOpen: (id: string) => void;
-  onSettings: (node: TreeNode) => void;
-  onNodeRequest: (req: NodeDialogState) => void;
-  onDelete: (node: TreeNode) => void;
+  onMenu: (node: TreeNode) => void;
 }) {
   const { state } = useStore();
   const { folderTrophy } = usePrefs();
@@ -423,7 +471,7 @@ function FolderRow({
         <button
           type="button"
           onClick={() => onOpen(node.id)}
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-md py-2 pl-2 text-left"
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg py-3 pl-2.5 text-left"
         >
           <FolderIcon node={node} />
           {/* Na telefonu jde popis pod název - na jeden řádek se vedle tlačítek
@@ -448,20 +496,9 @@ function FolderRow({
           </span>
         </button>
 
-        <div className="flex shrink-0 items-center gap-0.5">
-          <IconAction label="Nastavení složky" onClick={() => onSettings(node)}>
-            <Settings2 />
-          </IconAction>
-          <IconAction
-            label="Upravit"
-            onClick={() => onNodeRequest({ kind: node.kind, parentId: node.parentId, node })}
-          >
-            <Pencil />
-          </IconAction>
-          <IconAction label="Smazat" onClick={() => onDelete(node)} destructive>
-            <Trash2 />
-          </IconAction>
-        </div>
+        <IconAction label={`Další možnosti: ${node.name}`} onClick={() => onMenu(node)}>
+          <MoreHorizontal />
+        </IconAction>
       </div>
     </li>
   );
@@ -473,17 +510,13 @@ function WinRow({
   open,
   onToggle,
   onAddEntry,
-  onNodeRequest,
-  onDelete,
-  onSettings,
+  onMenu,
 }: {
   node: TreeNode;
   open: boolean;
   onToggle: (id: string) => void;
   onAddEntry: (metric: TreeNode) => void;
-  onNodeRequest: (req: NodeDialogState) => void;
-  onDelete: (node: TreeNode) => void;
-  onSettings: (node: TreeNode) => void;
+  onMenu: (node: TreeNode) => void;
 }) {
   const { state, today, toggleCheck } = useStore();
   const { toast } = useToast();
@@ -501,7 +534,7 @@ function WinRow({
 
   return (
     <li>
-      <div className="flex items-center gap-1 overflow-hidden rounded-md pr-1.5 transition-colors hover:bg-accent/60">
+      <div className="flex items-center gap-1 rounded-xl pr-1.5 transition-colors hover:bg-accent/60">
         {/* Stejná stavba jako u složky: celá levá část je jedno tlačítko
             a šipka sedí na jeho konci. Rozdíl je jen v tom, co šipka dělá -
             u složky se jde dovnitř, tady se řádek rozbalí, což prozradí
@@ -510,7 +543,7 @@ function WinRow({
           type="button"
           onClick={() => onToggle(node.id)}
           aria-expanded={open}
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-md py-2 pl-2 text-left"
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg py-3 pl-2.5 text-left"
         >
           <KindIcon node={node} />
 
@@ -536,25 +569,14 @@ function WinRow({
           )}
         </button>
 
-        <div className="flex shrink-0 items-center gap-0.5">
-          <IconAction label="Nastavení (přesun)" onClick={() => onSettings(node)}>
-            <Settings2 />
-          </IconAction>
-          <IconAction
-            label="Upravit"
-            onClick={() => onNodeRequest({ kind: node.kind, parentId: node.parentId, node })}
-          >
-            <Pencil />
-          </IconAction>
-          <IconAction label="Smazat" onClick={() => onDelete(node)} destructive>
-            <Trash2 />
-          </IconAction>
-        </div>
+        <IconAction label={`Další možnosti: ${node.name}`} onClick={() => onMenu(node)}>
+          <MoreHorizontal />
+        </IconAction>
 
         {node.kind === "metric" ? (
           <Button
-            size="icon-sm"
-            className="ml-0.5 shrink-0"
+            size="icon"
+            className="size-11 shrink-0"
             aria-label="Nový zápis"
             title="Nový zápis"
             onClick={() => onAddEntry(node)}
@@ -565,15 +587,16 @@ function WinRow({
 
         {node.kind === "check" && check ? (
           <Button
-            size="icon-sm"
+            size="icon"
             variant={check.doneToday ? "win" : "outline"}
-            className="ml-0.5 shrink-0"
+            className="relative size-11 shrink-0"
             aria-pressed={check.doneToday}
             aria-label={check.doneToday ? "Odškrtnout dnešek" : "Zaškrtnout dnešek"}
             title={check.doneToday ? "Odškrtnout dnešek" : "Zaškrtnout dnešek"}
             onClick={onCheck}
           >
-            {check.doneToday ? <Check /> : <Square />}
+            {check.doneToday ? <Check className="mw-pop size-5" strokeWidth={3} /> : <Square />}
+            <Burst done={check.doneToday} />
           </Button>
         ) : null}
       </div>
@@ -680,12 +703,12 @@ function IconAction({
   return (
     <Button
       variant="ghost"
-      size="icon-sm"
+      size="icon"
       aria-label={label}
       title={label}
       onClick={onClick}
       className={cn(
-        "shrink-0 text-muted-foreground",
+        "size-11 shrink-0 text-muted-foreground",
         destructive ? "hover:text-destructive" : "hover:text-foreground",
       )}
     >
@@ -823,9 +846,9 @@ function DeleteDialog({
           <Button variant="ghost" onClick={onCancel}>
             Zrušit
           </Button>
-          <Button variant="destructive" onClick={onConfirm}>
-            <Trash2 /> Smazat
-          </Button>
+          <HoldButton onConfirm={onConfirm}>
+            <Trash2 /> Podržením smazat
+          </HoldButton>
         </>
       }
     >

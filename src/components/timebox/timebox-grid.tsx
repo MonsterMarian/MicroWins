@@ -142,7 +142,7 @@ export function TimeboxGrid({
             ?.querySelector("[data-timebox-now]")
             ?.scrollIntoView({ block: "center", behavior: "smooth" })
         }
-        className="mw-fab-in fixed bottom-[calc(5.25rem+var(--mw-safe-bottom))] left-1/2 z-30 flex h-10 -translate-x-1/2 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-semibold text-background shadow-lg shadow-black/30 sm:bottom-6"
+        className="mw-fab-in fixed bottom-[calc(5.25rem+var(--mw-safe-bottom))] left-[calc(50%-1.5rem)] z-30 flex h-10 -translate-x-1/2 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-semibold text-background shadow-lg shadow-black/30 sm:bottom-6 sm:left-1/2"
       >
         {pill === "down" ? <ArrowDown className="size-4" /> : <ArrowUp className="size-4" />}
         Teď {formatMinutes(now)}

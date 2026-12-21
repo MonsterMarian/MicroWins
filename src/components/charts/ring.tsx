@@ -51,10 +51,11 @@ export function Ring({
             fill="none"
             stroke={tone === "win" ? "var(--win)" : "var(--progress)"}
             strokeWidth={stroke}
-            strokeLinecap="round"
+            // Zaoblený konec by z nuly udělal tečku, jako by už něco hotové bylo.
+            strokeLinecap={pct > 0 ? "round" : "butt"}
             strokeDasharray={`${dash} ${circumference - dash}`}
             transform={`rotate(-90 ${size / 2} ${size / 2})`}
-            style={{ transition: "stroke-dasharray 400ms ease" }}
+            style={{ transition: "stroke-dasharray 500ms cubic-bezier(0.2, 0.8, 0.2, 1)" }}
           />
         </svg>
         <div className="absolute inset-0 grid place-items-center px-3 text-center">{children}</div>

@@ -68,7 +68,7 @@ export function CalendarSection() {
     if (!isNative()) return null;
     return (
       <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <h3 className="text-xs font-medium text-muted-foreground">
           Kalendář
         </h3>
         <p className="px-1 text-xs text-muted-foreground">
@@ -115,7 +115,7 @@ export function CalendarSection() {
   if (calendars === null) {
     return (
       <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <h3 className="text-xs font-medium text-muted-foreground">
           Kalendář
         </h3>
         <Button size="sm" variant="outline" className="self-start" onClick={() => void allow()}>
@@ -130,7 +130,7 @@ export function CalendarSection() {
 
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <h3 className="text-xs font-medium text-muted-foreground">
         Kalendář
       </h3>
 

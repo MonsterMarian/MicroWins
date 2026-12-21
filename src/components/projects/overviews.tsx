@@ -18,6 +18,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ProgressBar } from "@/components/ui/progress";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { Ring } from "@/components/charts/ring";
+import { WinWall } from "@/components/stats/win-wall";
 import { DailyBarChart } from "@/components/charts/bar-chart";
 import { useStore } from "@/components/providers/store-provider";
 import { usePrefs } from "@/components/providers/use-prefs";
@@ -161,7 +162,7 @@ function ClassicOverview({ onNewProject }: { onNewProject: () => void }) {
                   href={`/projects?id=${m.project.id}`}
                   className="flex items-center gap-3 rounded-md px-1 py-1.5 hover:bg-accent/60"
                 >
-                  <EntityIcon icon={m.project.icon} size="lg" />
+                  <EntityIcon icon={m.project.icon} size="lg" className="w-6 text-center" />
                   <span className="min-w-0 flex-1 truncate text-sm">{m.project.name}</span>
                   <span className="tabular text-xs text-muted-foreground">
                     {displayPercent(m.percent)} %
@@ -249,7 +250,7 @@ function FocusOverview() {
               <EntityIcon icon={lead.project.icon} size="lg" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">Na řadě</p>
+              <p className="text-xs text-muted-foreground">Na řadě</p>
               <Link
                 href={`/projects?id=${lead.project.id}`}
                 className="block truncate text-lg font-semibold tracking-tight hover:underline"
@@ -284,7 +285,7 @@ function FocusOverview() {
 
           {tasks.length > 0 ? (
             <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/30 p-3">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 Co zbývá
               </p>
               {tasks.map((t) => (
@@ -532,28 +533,37 @@ function PulseOverview() {
   const movers = React.useMemo(() => todayMovers(state, today), [state, today]);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">Dnes</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-2">
-        {movers.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Dnes se zatím nic nepohnulo.</p>
-        ) : (
-          movers.map((m) => (
-            <Link
-              key={m.project.id}
-              href={`/projects?id=${m.project.id}`}
-              className="flex items-center gap-3 rounded-md px-1 py-1.5 hover:bg-accent/60"
-            >
-              <EntityIcon icon={m.project.icon} size="lg" />
-              <span className="min-w-0 flex-1 truncate text-sm">{m.project.name}</span>
-              <DeltaBadge delta={m.delta} />
-            </Link>
-          ))
-        )}
-      </CardContent>
-    </Card>
+    <div className="flex flex-col gap-4">
+      <Card>
+        <Link href="/tree" className="block rounded-[1.25rem] transition-colors active:bg-accent/60">
+          <WinWall />
+        </Link>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Dnes se pohnulo</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2">
+          {movers.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              Zatím nic. Otevři projekt a posuň libovolný úkol.
+            </p>
+          ) : (
+            movers.map((m) => (
+              <Link
+                key={m.project.id}
+                href={`/projects?id=${m.project.id}`}
+                className="flex items-center gap-3 rounded-md px-1 py-1.5 hover:bg-accent/60"
+              >
+                <EntityIcon icon={m.project.icon} size="lg" className="w-6 text-center" />
+                <span className="min-w-0 flex-1 truncate text-sm">{m.project.name}</span>
+                <DeltaBadge delta={m.delta} />
+              </Link>
+            ))
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 
@@ -569,7 +579,7 @@ function TableOverview() {
       <div className="overflow-x-auto scroll-quiet">
         <table className="w-full min-w-[34rem] text-sm">
           <thead>
-            <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+            <tr className="border-b text-left text-xs text-muted-foreground">
               <th className="px-4 py-2 font-medium">Projekt</th>
               <th className="px-2 py-2 text-right font-medium">Postup</th>
               <th className="px-2 py-2 text-right font-medium">Dnes</th>

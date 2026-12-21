@@ -23,6 +23,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Fab } from "@/components/ui/fab";
 import { Field, Input, Select, Textarea, WholeInput } from "@/components/ui/input";
 import { AnimatedPercent, DeltaBubble, ProgressBar, Slider } from "@/components/ui/progress";
+import { HoldButton } from "@/components/ui/hold-button";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { SortableItem, SortableList } from "@/components/ui/sortable";
 import { useStore } from "@/components/providers/store-provider";
@@ -81,7 +82,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
     }
   }, [task?.id, task?.description, task?.current]);
 
-  if (!hydrated) return <div className="h-64 animate-pulse rounded-xl border bg-muted/40" />;
+  if (!hydrated) return <div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />;
 
   if (!task) {
     return (
@@ -150,11 +151,11 @@ export function TaskDetail({ taskId }: { taskId: string }) {
       />
 
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1 rounded-xl bg-muted p-1">
+        <div className="flex items-center gap-1 rounded-2xl bg-muted p-1">
           <Button
             variant="ghost"
             size="icon"
-            className="size-11 rounded-lg transition-transform active:scale-90"
+            className="size-14 rounded-xl bg-card active:scale-90 [&_svg]:size-6"
             aria-label={`Ubrat ${formatNumber(task.step)}`}
             onClick={() => bump(-task.step)}
           >
@@ -166,7 +167,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
           <Button
             variant="ghost"
             size="icon"
-            className="size-11 rounded-lg transition-transform active:scale-90"
+            className="size-14 rounded-xl bg-card active:scale-90 [&_svg]:size-6"
             aria-label={`Přidat ${formatNumber(task.step)}`}
             onClick={() => bump(task.step)}
           >
@@ -262,7 +263,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
                   value={percent}
                   format={displayPercent}
                   className={cn(
-                    "text-4xl font-semibold leading-none tracking-tight",
+                    "mw-score text-6xl leading-none",
                     done ? "text-progress" : "text-progress-muted-foreground",
                   )}
                 />
@@ -545,16 +546,15 @@ export function TaskDetail({ taskId }: { taskId: string }) {
             <Button variant="ghost" onClick={() => setConfirmDelete(false)}>
               Zrušit
             </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
+            <HoldButton
+              onConfirm={() => {
                 deleteTask(task.id);
                 // Bez `push`: Zpět by jinak vedlo na smazaný úkol.
                 router.replace(parentHref);
               }}
             >
-              <Trash2 /> Smazat
-            </Button>
+              <Trash2 /> Podržením smazat
+            </HoldButton>
           </>
         }
       />
@@ -572,7 +572,7 @@ const SOURCES: { id: ProgressSource; label: string }[] = [
 function PartHeader({ label, value, percent }: { label: string; value: string; percent: number }) {
   return (
     <div className="flex items-baseline gap-2">
-      <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <span className="text-xs font-medium text-muted-foreground">
         {label}
       </span>
       <span className="tabular ml-auto min-w-0 text-right text-xs text-muted-foreground">

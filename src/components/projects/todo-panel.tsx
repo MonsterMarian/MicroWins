@@ -192,7 +192,7 @@ function TodoRow({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
   };
 
   return (
-    <div className="relative flex items-center gap-1.5 px-2 py-1.5 transition-colors hover:bg-accent/50">
+    <div className="relative flex items-center gap-1.5 px-3 py-2 transition-colors hover:bg-accent/50">
       {/* Celý levý blok je zaškrtávátko a text v jednom tlačítku: na telefonu
           se míří prstem a políčko 16 px vedle textu je zbytečně malý terč. */}
       <button
@@ -204,11 +204,11 @@ function TodoRow({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
       >
         <span
           className={cn(
-            "grid size-5 shrink-0 place-items-center rounded-[5px] border transition-colors",
+            "grid size-6 shrink-0 place-items-center rounded-[8px] border-2 transition-colors",
             done ? "border-progress bg-progress text-progress-foreground" : "border-muted-foreground/40",
           )}
         >
-          {done ? <Check className="size-3.5" /> : null}
+          {done ? <Check className="mw-pop size-4" strokeWidth={3} /> : null}
         </span>
 
         {editing ? null : (

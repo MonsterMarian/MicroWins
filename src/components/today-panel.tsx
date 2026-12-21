@@ -6,8 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress";
 import { useStore } from "@/components/providers/store-provider";
-import { dayName, formatDate } from "@/lib/date";
-import { dayRows, streaks, winDetail } from "@/lib/stats";
+import { WinWall } from "@/components/stats/win-wall";
+import { formatDate } from "@/lib/date";
+import { dayRows, winDetail } from "@/lib/stats";
 import {
   achievedMilestones,
   nextMilestones,
@@ -18,49 +19,21 @@ import { formatNumber, plural } from "@/lib/utils";
 
 export function TodayPanel() {
   const { state, today } = useStore();
-
-  const streak = React.useMemo(() => streaks(state, today), [state, today]);
   const todayRow = React.useMemo(
     () => dayRows(state).find((r) => r.date === today) ?? null,
     [state, today],
   );
 
-  const count = todayRow?.count ?? 0;
-
   return (
     <Card className="overflow-hidden">
-      <div className="flex flex-wrap items-start justify-between gap-3 p-5 pb-3">
-        <div>
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
-            {dayName(today)} · {formatDate(today)}
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-            {count === 0
-              ? "Dnes zatím žádný microwin"
-              : `${count} ${plural(count, "microwin", "microwiny", "microwinů")} dnes`}
-          </h1>
-        </div>
+      <WinWall />
 
-        <div className="flex items-center gap-2">
-          {streak.current > 0 ? (
-            <Badge variant={streak.todayDone ? "solid" : "outline"} className="tabular">
-              <Flame /> série {streak.current} {plural(streak.current, "den", "dny", "dní")}
-            </Badge>
-          ) : null}
-          {streak.longest > 0 ? (
-            <Badge variant="outline" className="tabular">
-              rekordní série {streak.longest}
-            </Badge>
-          ) : null}
-        </div>
-      </div>
-
-      {count > 0 ? (
+      {todayRow ? (
         <ul className="flex flex-col gap-1 px-5 pb-4">
-          {todayRow?.items.map((item) => (
+          {todayRow.items.map((item) => (
             <li
               key={item.microwin.id}
-              className="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-md bg-win-muted/60 px-3 py-2"
+              className="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-[0.625rem] bg-win-muted px-3 py-2.5"
             >
               <Trophy className="size-4 shrink-0 text-win" />
               {/* Přehled dne: dlouhý win ukáže dva řádky, celý je ve stromu. */}
@@ -97,7 +70,7 @@ function MilestonesSection() {
   if (next.length === 0 && done.length === 0) return null;
 
   return (
-    <div className="border-t bg-muted/30 px-5 py-3">
+    <div className="border-t px-5 py-4">
       <p className="mb-2.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Flag className="size-3.5" />
         Milníky

@@ -1,6 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
+import { Burst } from "@/components/ui/burst";
 import { cn } from "@/lib/utils";
 
 /**
@@ -26,20 +27,21 @@ export function DoneButton({
       aria-pressed={done}
       aria-label={done ? "Zrušit hotovo" : "Označit jako hotové"}
       className={cn(
-        "flex items-center justify-center gap-3 rounded-xl border-2 px-4 py-6 text-base font-medium transition-colors",
+        "flex items-center justify-center gap-3 rounded-2xl px-4 py-6 text-base font-semibold transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.97]",
         done
-          ? "border-progress bg-progress-muted/40 text-progress"
-          : "border-dashed text-muted-foreground hover:border-progress/50 hover:text-foreground",
+          ? "bg-progress-muted text-progress-muted-foreground"
+          : "bg-secondary text-secondary-foreground",
         className,
       )}
     >
       <span
         className={cn(
-          "grid size-7 place-items-center rounded-md border",
-          done ? "border-progress bg-progress text-progress-foreground" : "border-border",
+          "relative grid size-7 place-items-center rounded-[9px] border-2",
+          done ? "border-progress bg-progress text-progress-foreground" : "border-muted-foreground/50",
         )}
       >
-        {done ? <Check className="size-5" /> : null}
+        {done ? <Check className="mw-pop size-5" strokeWidth={3} /> : null}
+        <Burst done={done} />
       </span>
       {done ? "Hotovo" : "Označit jako hotové"}
     </button>

@@ -773,7 +773,7 @@ function Priorities({
 
   return (
     <section className={cn("flex flex-col gap-1.5", className)}>
-      <h3 className="px-0.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <h3 className="px-0.5 text-xs font-medium text-muted-foreground">
         Tři hlavní věci
       </h3>
       <Card className="divide-y overflow-hidden p-0">
@@ -1276,7 +1276,7 @@ function BrainDump({
         className,
       )}
     >
-      <h3 className="px-0.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <h3 className="px-0.5 text-xs font-medium text-muted-foreground">
         Brain dump
       </h3>
       {/* Tečkovaná plocha jako na papírovém listu - psát se dá kamkoliv. */}
@@ -1612,7 +1612,7 @@ function Carryover({ date, today, drag }: { date: ISODate; today: ISODate; drag:
 
   return (
     <section className="flex flex-col gap-1.5">
-      <h3 className="px-0.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <h3 className="px-0.5 text-xs font-medium text-muted-foreground">
         Nestihl jsem
       </h3>
       {items.length === 0 ? (
@@ -1786,7 +1786,7 @@ function AiSuggestions({
   return (
     <section className={cn("flex flex-col gap-1.5", className)}>
       <div className="flex items-center gap-2 px-0.5">
-        <h3 className="flex-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <h3 className="flex-1 text-xs font-medium text-muted-foreground">
           Návrhy z brain dumpu
         </h3>
         <Button size="sm" variant="outline" disabled={busy || dump === ""} onClick={run}>

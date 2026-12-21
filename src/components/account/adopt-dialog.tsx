@@ -119,7 +119,7 @@ function MergeDialog({
 
         {/* Při převzetí jen účtu se nic nespojuje - náhled spojení by lhal. */}
         <div className={cn("flex flex-col gap-1.5 rounded-lg border p-3", dropLocal && "hidden")}>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             Po spojení v účtu
           </p>
           {COUNTS.map(([key, label]) =>

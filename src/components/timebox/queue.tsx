@@ -76,7 +76,7 @@ function TodoQueue({
 
   return (
     <section className="flex flex-col gap-1.5">
-      <h3 className="px-0.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <h3 className="px-0.5 text-xs font-medium text-muted-foreground">
         ToDo
       </h3>
       {todos.length === 0 ? (

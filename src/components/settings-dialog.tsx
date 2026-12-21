@@ -394,7 +394,7 @@ function Section({
 }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{title}</h3>
+      <h3 className="text-xs font-medium text-muted-foreground">{title}</h3>
       {children}
       {hint ? <p className="px-1 text-xs text-muted-foreground">{hint}</p> : null}
     </section>

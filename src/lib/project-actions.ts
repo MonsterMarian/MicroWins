@@ -1,9 +1,12 @@
-import { addDays, todayISO } from "./date";
+import { addDays, fromISODate, todayISO } from "./date";
 import {
   allTasksOfProject,
   clampPercent,
   descendantsOf,
+  isBinaryTask,
   isTaskDone,
+  progressSourceOf,
+  projectById,
   projectPercent,
   roundPercent,
   subtasksOf,
@@ -272,7 +275,7 @@ export function carryProgressToSubtask(
 ): MicroWinsState {
   const parent = taskById(state, taskId);
   if (!parent || !hasOwnProgress(state, parent)) return state;
-  return createTask(
+  const { state: next, task: child } = createTask(
     state,
     parent.projectId,
     {
@@ -285,7 +288,16 @@ export function carryProgressToSubtask(
       parentId: parent.id,
     },
     today,
-  ).state;
+  );
+  if (!parent.autoIncreasedOn) return next;
+  // Denní přičítání jde s postupem - jinak by dál rostlo číslo, které se nepočítá.
+  return {
+    ...next,
+    tasks: next.tasks.map((t) => {
+      if (t.id === child.id) return { ...t, autoIncreasedOn: parent.autoIncreasedOn };
+      return t.id === parent.id ? { ...t, autoIncreasedOn: null } : t;
+    }),
+  };
 }
 
 export function createTask(
@@ -446,6 +458,50 @@ export function adjustTask(
   const task = taskById(state, id);
   if (!task) return state;
   return setTaskCurrent(state, id, task.current + delta, today);
+}
+
+/** Den, za který už se mělo přičíst. Nový den začíná v 0:01, ne o půlnoci. */
+export function autoIncreaseDay(now: Date = new Date()): ISODate {
+  return todayISO(new Date(now.getTime() - 60_000));
+}
+
+/** Má úkol vlastní číslo, které jde každý den zvednout? */
+export function canAutoIncrease(state: MicroWinsState, task: Task): boolean {
+  return !isBinaryTask(state, task) && progressSourceOf(state, task) !== "subtasks";
+}
+
+/**
+ * Dopočítá denní přičítání za všechny dny, které od posledního uběhly - i ty,
+ * kdy byla appka zavřená. Každý den dostane vlastní otisk, takže graf roste
+ * po dnech. Archivovaný projekt stojí a jeho dny se nedohánějí.
+ *
+ * Výsledek závisí jen na úkolu a dni, takže všechna zařízení dojdou ke stejnému
+ * číslu. Proto se **neposílá do deníku synchronizace**: telefon otevřený ráno
+ * by jinak svým přičtením přepsal, co se večer zapsalo na počítači.
+ */
+export function applyAutoIncrease(state: MicroWinsState, now: Date = new Date()): MicroWinsState {
+  const until = autoIncreaseDay(now);
+  const due = new Map<string, ISODate>();
+  for (const t of state.tasks) {
+    if (t.autoIncreasedOn && t.autoIncreasedOn < until) due.set(t.id, t.autoIncreasedOn);
+  }
+  if (due.size === 0) return state;
+
+  let next = state;
+  const first = [...due.values()].reduce((a, b) => (a < b ? a : b));
+  for (let day = addDays(first, 1); day <= until; day = addDays(day, 1)) {
+    for (const [id, last] of due) {
+      const task = taskById(next, id);
+      if (!task || day <= last || task.current >= task.target) continue;
+      if (!canAutoIncrease(next, task) || projectById(next, task.projectId)?.archivedAt) continue;
+      const completedAt = task.completedAt ?? fromISODate(day).toISOString();
+      next = updateTask(next, id, { current: task.current + task.step, completedAt }, day);
+    }
+  }
+  return {
+    ...next,
+    tasks: next.tasks.map((t) => (due.has(t.id) ? { ...t, autoIncreasedOn: until } : t)),
+  };
 }
 
 /** Přepínač hotovo/nehotovo - nastaví hodnotu na cíl nebo na nulu. */

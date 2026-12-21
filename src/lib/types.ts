@@ -138,6 +138,12 @@ export interface Task {
   unit?: string;
   /** Krok tlačítek +/-. */
   step: number;
+  /**
+   * Zapnuté denní přičítání kroku: poslední den, za který už je přičteno.
+   * Další dny si každé zařízení dopočítá samo (`applyAutoIncrease`). Chybí
+   * nebo null = vypnuto.
+   */
+  autoIncreasedOn?: ISODate | null;
   /** Váha v průměru projektu (1 = běžný úkol). */
   weight: number;
   dueDate: ISODate | null;

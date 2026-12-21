@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   adjustTask,
+  applyAutoIncrease,
   carryProgressToSubtask,
   clearTaskMap,
   createProject,
@@ -12,6 +13,7 @@ import {
   reorderProjects,
   reorderTasks,
   reparentTask,
+  setProjectArchived,
   setTaskCurrent,
   setTaskMapOffset,
   toggleTaskDone,
@@ -65,6 +67,64 @@ function withProject(deadlineOffsetDays: number | null = null) {
   );
   return { state, projectId: project.id };
 }
+
+describe("denní přičítání", () => {
+  const at = (day: number, h: number, m: number) => new Date(2026, 7, day, h, m);
+  const withAuto = (input: { current?: number; target?: number; step?: number } = {}) => {
+    const { state, projectId } = withProject();
+    const r = createTask(state, projectId, { name: "a", target: 100, current: 5, ...input }, TODAY);
+    return { projectId, id: r.task.id, state: updateTask(r.state, r.task.id, { autoIncreasedOn: TODAY }, TODAY) };
+  };
+  const current = (s: MicroWinsState, id: string) => taskById(s, id)?.current;
+
+  it("přičte krok až v 0:01 a za jeden den jen jednou", () => {
+    const { state, id } = withAuto({ step: 2 });
+    expect(applyAutoIncrease(state, at(6, 23, 59))).toBe(state);
+    expect(applyAutoIncrease(state, at(7, 0, 0))).toBe(state);
+    const next = applyAutoIncrease(state, at(7, 0, 1));
+    expect(current(next, id)).toBe(7);
+    expect(applyAutoIncrease(next, at(7, 18, 0))).toBe(next);
+  });
+
+  it("dožene dny, kdy byla appka zavřená, a graf má každý den", () => {
+    const { state, id } = withAuto();
+    const next = applyAutoIncrease(state, at(9, 8, 0));
+    expect(current(next, id)).toBe(8);
+    expect(next.taskSnapshots.filter((s) => s.taskId === id).map((s) => [s.date, s.percent])).toEqual([
+      ["2026-08-06", 5],
+      ["2026-08-07", 6],
+      ["2026-08-08", 7],
+      ["2026-08-09", 8],
+    ]);
+  });
+
+  it("zastaví se na cíli a po jeho zvednutí nedohání dny, kdy bylo hotovo", () => {
+    const { state, id } = withAuto({ target: 6 });
+    const done = applyAutoIncrease(state, at(10, 8, 0));
+    expect(current(done, id)).toBe(6);
+    expect(taskById(done, id)?.completedAt).not.toBeNull();
+    const raised = updateTask(done, id, { target: 50 }, "2026-08-10");
+    expect(current(applyAutoIncrease(raised, at(11, 8, 0)), id)).toBe(7);
+  });
+
+  it("archivovaný projekt stojí a po vrácení nic nedohání", () => {
+    const { state, id, projectId } = withAuto();
+    const archived = applyAutoIncrease(setProjectArchived(state, projectId, true), at(9, 8, 0));
+    expect(current(archived, id)).toBe(5);
+    const back = setProjectArchived(archived, projectId, false);
+    expect(current(applyAutoIncrease(back, at(10, 8, 0)), id)).toBe(6);
+  });
+
+  it("vypnuté nepřičítá a přechází s postupem do prvního podúkolu", () => {
+    const { state, id } = withAuto();
+    const off = updateTask(state, id, { autoIncreasedOn: null }, TODAY);
+    expect(applyAutoIncrease(off, at(9, 8, 0))).toBe(off);
+
+    const split = applyAutoIncrease(carryProgressToSubtask(state, id, TODAY), at(7, 8, 0));
+    expect(current(split, id)).toBe(5);
+    expect(subtasksOf(split, id)[0].current).toBe(6);
+  });
+});
 
 describe("procenta úkolů a projektu", () => {
   it("úkol počítá postup jako current / target", () => {

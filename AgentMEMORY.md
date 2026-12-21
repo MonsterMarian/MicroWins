@@ -1,14 +1,15 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-17 20:10
+Aktualizováno: 2026-12-21 15:05
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
 
 ## Stav a jak spustit
-- `npx vitest run` (479 testů), `npm run dev`; APK a OTA viz `ANDROID.md`.
+- `npx vitest run` (484 testů), `npm run dev`; APK a OTA viz `ANDROID.md`.
 - Repo https://github.com/MonsterMarian/MicroWins, větev `main`, píše do ní i někdo jiný: před pushem pull.
 
 ## Hotovo
+- 2026-12-21 — Denní přičítání: v Nastavení úkolu přepínač „Přidávat samo každý den“, v 0:01 přibude krok úkolu (i za dny, kdy byla appka zavřená), zastaví se na cíli a v archivu. Dopočítává se v zařízení, do deníku synchronizace nejde (viz `NOTES.md`).
 - 2026-12-17 — Změna z jiného zařízení je v otevřené appce do 5 s (dřív až 2 min), změna odejde i při zavření appky hned po ní a Odhlásit platí jen pro to zařízení. Živé aktualizace: po nepovedeném startu se vrátí web z APK, staré balíky se mažou, nasazuje se až po minutě mimo appku.
 - 2026-12-10 — Desetinná čísla v úkolech (červená poznámka „přidávat o 0,5“): cíl, hodnota a krok se ukládají na 4 desetinná místa (`taskAmount` v utils, i při načtení ve `storage.ts`), váha zůstává celá. Pole Hotovo/krok/cíl mají `inputMode=decimal`, posuvník jede po kroku pod 1. Ověřeno v izolovaném Chromu PŘED/PO.
 - 2026-12-09 (kolo 2) — Limity podle uživatele: čísla do 999 999 999 999 (`NUMBER_MAX`, 12 číslic; kompaktně „999,9 mld.“), váha úkolu max 100 (`WEIGHT_MAX`), rychlé termíny max 80 let (29 220 dní / 42 076 800 min) a popis se přepočte na dny s mezerou v tisících. Hlavička detailu projektu: název na vlastním řádku pod ikonami (dřív „Nej…“). Dialog Milníky: název na celou šířku, roste (`AutoTextarea`), datum a koš pod ním. Pole „Menší kus“ v atomech roste s textem.
@@ -17,6 +18,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - 2026-11-04 — `NOTES.md` a `README.md` srovnané se stavem kódu: pryč zrušené zálohy, záložka Plán a týdenní pohled, přidaný kalendář a účty.
 
 ## Rozpracováno
+- Nový vzhled v2 je draft ve větvi `design-v2`. Uživatel ho 2026-12-21 nechal jako draft - neslučovat do `main` ani neposílat OTA.
 - Data uložená před stropy (čísla nad stropem, váha nad 100) zůstanou, jak jsou; čísla se zobrazí kompaktně.
 - Na telefonu neověřeno: přejetí mezi sekcemi (ověřeno emulovaným dotykem v Chromu), `touch-action` ve WebView.
 
@@ -31,6 +33,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-21 15:05 — „do originálu auto increase o krok každý den v 0:01“ → `applyAutoIncrease`, přepínač v detailu úkolu; 484 testů, tsc OK, v Chromu s posunutými hodinami 86 → 91 v 0:01 a po 3 dnech zavřené appky 106, OTA. V telefonu NEOVĚŘENO.
 - 2026-12-17 20:10 — „rozbil jsi DB, microwins se neaktualizuje na telefonu“ → DB byla v pořádku a změna z PC v ní byla tutéž minutu; otevřená appka se ptala jednou za 2 min. `POLL_MS` 5 s bez blikání stavu, odeslání při odchodu z appky, odhlášení `scope: "local"`. Nový `sync-runtime.test.ts` (na starém kódu padal), 479 testů, tsc OK, OTA 2026.12.17.19.07. BetterNotes, S/_ave a web /bn při odhlášení pořád ruší přihlášení všude.
 - 2026-12-11 14:05 — „ať se offline změny odešlou hned, jak jsem online“ → `syncNow` při fázi offline a neodeslaných změnách zkouší znovu každých 5 s (`online` ve WebView nespolehlivé); 470 testů, tsc OK, OTA 2026.12.11.13.59. V telefonu NEOVĚŘENO.
 - 2026-12-10 12:07 — „/mw/app chce přihlášení, i když jsem přihlášený“ → klíč session z `NEXT_PUBLIC_MW_AUTH_KEY` (jen web build); 470 testů, tsc OK.

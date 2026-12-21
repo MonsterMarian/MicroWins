@@ -298,7 +298,7 @@ function TaskStrip({
           type="button"
           onClick={onNew}
           aria-label="Nový úkol k rozsekání"
-          className="flex w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed p-3 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
+          className="flex w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed p-3 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
         >
           <Plus className="size-4" />
           <span className="text-xs">Nový úkol</span>

@@ -1,14 +1,15 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-21 16:31
+Aktualizováno: 2026-12-21 16:39
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
 
 ## Stav a jak spustit
-- `npx vitest run` (494 testů), `npm run dev`; APK a OTA viz `ANDROID.md`.
+- `npx vitest run` (496 testů), `npm run dev`; APK a OTA viz `ANDROID.md`.
 - Repo https://github.com/MonsterMarian/MicroWins, větev `main`, píše do ní i někdo jiný: před pushem pull.
 
 ## Hotovo
+- 2026-12-21 — v3 dodělaná (`design-v3`): kolečko s ryskami místo jezdce v detailu úkolu (`ui/ruler.tsx`, krok `niceStep`, cvaknutí na rysku), ikony bez dlaždic i v hlavičkách, týdenní graf jen v Dnes (Strom má jen dnešní microwiny), dialogy a panely 20 px, skupiny 12 px.
 - 2026-12-21 — Vzhled v3 ve větvi `design-v3`, profesionální místo hravého (cihly zamítnuté jako dětské): jedna spodní lišta Dnes / Projekty / Time box / Strom / Analýza (`lib/nav.ts`, přeskládá se podržením), název místa v hlavičce, `WeekWins` místo `WinWall`, `Figures` místo řady dlaždic, čísla v běžné šířce, menší zaoblení, bez teček, lesku a přehoupnutí. Návrh a odkud brát podklady (videa, oceněné appky): `docs/navrh-v3.md`.
 - 2026-12-21 — Denní přičítání: v Nastavení úkolu přepínač „Přidávat samo každý den“, v 0:01 přibude krok úkolu (i za dny, kdy byla appka zavřená), zastaví se na cíli a v archivu. Dopočítává se v zařízení, do deníku synchronizace nejde (viz `NOTES.md`).
 - 2026-12-21 — Vzhled v2, designové review (`design-v2`): bílá jen na hlavním tlačítku, vybraná záložka má `--segment`; spodní lišta Domů / Strom / Analýza s popisky; skluz slovem místo jantaru; Strom má strom nad milníky; nový úkol má méně časté volby v `Disclosure`; mapa atomů se otevírá čitelně (`readableCamera`).
@@ -38,6 +39,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-21 16:39 — „udělej tu v3“ → dodělané body z Co dál v `docs/navrh-v3.md`; tsc 0, 496 testů, build OK, kolečko ověřené tahem, cuknutím i klávesnicí; na telefonu nezkoušeno.
 - 2026-12-21 16:31 — „dodělej plán, cihly jsou dětské, chci profesionální appku, pak to naprogramuj; napiš, odkud brát podklady“ → přepsaný `docs/navrh-v3.md`, v3 naprogramovaná ve `design-v3`; tsc 0, 494 testů, build OK, Playwright kontroly navigace OK; na telefonu nezkoušeno.
 - 2026-12-21 16:06 — „udělej návrh v .md na v3, odvážnější, podle obrazu z videí a oceněných Android appek“ → `docs/navrh-v3.md` a makety v `docs/navrh-v3/`; kód beze změny, na telefonu se nic nezkoušelo.
 - 2026-12-21 15:47 — „udělej si review jako strict designer“ → nálezy opravené, viz Hotovo; 490 testů, tsc a build OK, v Chromu tmavé i světlé, 360 px a PC. V telefonu NEOVĚŘENO.

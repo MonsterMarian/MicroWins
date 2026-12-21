@@ -108,7 +108,7 @@ export function LoginScreen() {
         </div>
 
         {!online ? (
-          <p className="flex items-center gap-2 rounded-2xl bg-card p-4 text-sm text-muted-foreground">
+          <p className="flex items-center gap-2 rounded-lg bg-card p-4 text-sm text-muted-foreground">
             <WifiOff className="size-4 shrink-0" />
             Bez připojení se přihlásit nejde. Po prvním přihlášení už appka pojede i offline.
           </p>

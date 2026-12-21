@@ -45,9 +45,10 @@ Logika míst je v `src/lib/nav.ts` a má test (`nav.test.ts`).
 
 - **Dnes.** Číslo dnešních microwinů a týden v tenkých sloupcích nahradil sedmisloupcovou zeď cihel. Nad sloupcem je počet, jantar svítí jen u dnů s microwinem. Pod tím „Dnes se pohnulo“ a ToDo.
 - **Projekty.** Ikona bez dlaždice, název, tenký pruh postupu, skluz slovem a procenta vpravo.
-- **Detail úkolu.** Velké procento v běžné šířce, tenký pruh, jezdec v barvě textu místo barevného obdélníku.
+- **Detail úkolu.** Velké procento v běžné šířce, pod ním pruh postupu a kolečko s ryskami (`ui/ruler.tsx`). Kolečkem se točí tahem do strany, každý krok cvakne. Jedna ryska je krok úkolu, u velkého cíle hezké větší číslo (`niceStep`), aby se celý rozsah dal protočit. Šipky na klávesnici jedou po jedné rysce.
 - **Analýza.** Šest stejných dlaždic je teď jedna plocha s údaji (`Figures`). Aktuální série je jantarová, jen když je dnešek zapsaný. Dny v pásu měsíce jsou neutrální a den s microwinem má jantarové číslo a linku.
-- **Strom a Time box** mají nové základní prvky. Rozvržení se neměnilo.
+- **Strom** má nahoře jen dnešní microwiny. Týden ve sloupcích je jen v Dnes, ať se graf neopakuje.
+- **Time box, Nastavení a mapa atomů** mají nové základní prvky a stejné zaoblení. Rozvržení se neměnilo.
 
 ![Světlý režim](navrh-v3/3-svetly-rezim.png)
 
@@ -55,7 +56,7 @@ Logika míst je v `src/lib/nav.ts` a má test (`nav.test.ts`).
 
 - **Barvy** zůstaly z v2 (`src/app/globals.css`): inkoustová modř, jantar `--win`, postup `--progress`. Mění se, kde se smí použít, ne odstíny.
 - **Písmo** je jen Archivo. Hlavní čísla mají třídu `.mw-score`: tloušťka 620, běžná šířka, `letter-spacing: -0.035em`, číslice pevné šířky. Název místa v hlavičce má 24 px a polotučný řez, text aspoň 14 až 16 px.
-- **Tvary.** Karta 12 px (`rounded-lg`), tlačítko 10 px, štítek 6 px, segmenty 10 px, plovoucí tlačítko 16 px (Material 3).
+- **Tvary.** Karta a skupina přepínačů 12 px (`rounded-lg`), tlačítko 10 px, štítek 6 px, segmenty 10 px, plovoucí tlačítko 16 px, dialog a spodní panel 20 px (Material 3). Ikona projektu a úkolu nemá dlaždici nikde, ani v hlavičce.
 - **Pohyb.** Tlačítka 150 ms, pruhy 300 ms, indikátor záložky 200 ms, vše ease-out. Animace `mw-brick`, `mw-burst` a `mw-shine` jsou smazané, `mw-pop` nadskočí jen o 4 %.
 
 ## Co z v2 zmizelo a proč
@@ -93,7 +94,7 @@ Tahle sekce je pro toho, kdo bude v3 dodělávat nebo dělat v4.
 | DgsEoveSQFd, Dgz3A-WSu2P | mikrointerakce: stisk, posun indikátoru záložky, dopočítání čísla | indikátor v liště, `AnimatedPercent` |
 | Dg5UGwhymZ4 | ve tmě je blíž to, co je světlejší | karty a panely o stupeň světlejší |
 | Dg8Knx5yqZP | prázdný stav má rovnou nabídnout akci | „Zatím žádný projekt“ s tlačítkem |
-| DfPruJSxggG | výběr hodnoty kolečkem s ryskami a cvaknutím | **zatím ne**, viz Co dál |
+| DfPruJSxggG | výběr hodnoty kolečkem s ryskami a cvaknutím | kolečko v detailu úkolu |
 | DdcCLyhsbZH | „bezpečný design neselže, ale nevynikne“ | výraz nese práce s čísly a daty, ne ozdoby |
 
 - **Pozor na `ai_notes.py`.** Posílá každé video Claudovi a čerpá tím předplatné vlastníka. Bez jeho svolení ho nespouštěj.
@@ -135,11 +136,9 @@ Výzkum Googlu k [Material 3 Expressive](https://design.google/library/expressiv
 
 ## Co dál (nedodělané)
 
-- **Kolečko s ryskami místo jezdce v detailu úkolu**, s cvaknutím na každý krok. Vzor je Luminar a video DfPruJSxggG.
-- Ikona v hlavičce detailu úkolu a projektu ještě má dlaždici.
-- Strom ukazuje stejný týdenní graf jako Dnes v podobě „Tep“. Rozhodnout, kde má být.
-- Nastavení, mapa atomů a mřížka time boxu dostaly jen nové základní prvky, samostatné review neměly.
-- **Nic se nezkoušelo na skutečném telefonu.** Podržení položky ve spodní liště je ověřené jen emulovaným dotykem.
+Hotové z prvního seznamu: kolečko s ryskami, ikony bez dlaždic v hlavičkách, jeden týdenní graf (jen v Dnes), jednotné zaoblení v Nastavení, atomech a time boxu.
+
+- **Nic se nezkoušelo na skutečném telefonu.** Podržení položky ve spodní liště i tah kolečkem jsou ověřené jen emulovaným dotykem. Cvaknutí (`Haptics.selectionChanged`) je potřeba ohmatat na zařízení.
 
 ## Zdroje
 

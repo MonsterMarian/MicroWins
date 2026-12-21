@@ -641,7 +641,7 @@ function TaskNode({
         onOpen(task);
       }}
       className={cn(
-        "absolute flex cursor-pointer flex-col gap-1 rounded-2xl border bg-popover px-3 pb-4 pt-2.5 transition-[border-color,background-color,box-shadow,opacity]",
+        "absolute flex cursor-pointer flex-col gap-1 rounded-lg border bg-popover px-3 pb-4 pt-2.5 transition-[border-color,background-color,box-shadow,opacity]",
         isRoot && "border-foreground/30",
         done && "border-progress/50",
         held && "z-20 opacity-80 shadow-lg ring-1 ring-foreground/20 pointer-events-none",
@@ -795,7 +795,7 @@ function AddNode({
       ref={measure}
       data-measure={ADD_ID}
       data-no-gesture=""
-      className="absolute flex flex-col justify-center rounded-2xl border border-dashed bg-popover p-1.5"
+      className="absolute flex flex-col justify-center rounded-lg border border-dashed bg-popover p-1.5"
       style={{ left: node.x, top: node.y, width: NODE_WIDTH }}
     >
       {/* Pole roste s textem jako hotová buňka - jednořádkové by delší kus

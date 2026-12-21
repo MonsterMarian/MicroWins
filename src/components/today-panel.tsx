@@ -7,7 +7,6 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { Disclosure } from "@/components/ui/disclosure";
 import { ProgressBar } from "@/components/ui/progress";
 import { useStore } from "@/components/providers/store-provider";
-import { WeekWins } from "@/components/stats/week-wins";
 import { formatDate } from "@/lib/date";
 import { dayRows, winDetail } from "@/lib/stats";
 import {
@@ -16,7 +15,7 @@ import {
   type MilestoneKind,
   type WinMilestone,
 } from "@/lib/milestones";
-import { formatNumber, plural } from "@/lib/utils";
+import { cn, formatNumber, plural } from "@/lib/utils";
 
 export function TodayPanel() {
   const { state, today } = useStore();
@@ -25,9 +24,23 @@ export function TodayPanel() {
     [state, today],
   );
 
+  const count = todayRow?.count ?? 0;
+
+  /* Týden ve sloupcích patří do Dnes; tady stačí, co dnes padlo. */
   return (
     <Card className="overflow-hidden">
-      <WeekWins />
+      <div className="flex items-baseline gap-3 p-5 pb-3">
+        <span
+          className={cn("mw-score text-4xl", count > 0 ? "text-win" : "text-muted-foreground")}
+          aria-hidden
+        >
+          {count}
+        </span>
+        <h2 className="text-base font-semibold">
+          <span className="sr-only">{count} </span>
+          {plural(count, "microwin", "microwiny", "microwinů")} dnes
+        </h2>
+      </div>
 
       {todayRow ? (
         <ul className="flex flex-col px-5 pb-2">
@@ -46,8 +59,11 @@ export function TodayPanel() {
             </li>
           ))}
         </ul>
-      ) : null}
-
+      ) : (
+        <p className="px-5 pb-5 text-sm text-muted-foreground">
+          Zatím nic. Zapiš záznam k winu níž - každý nový rekord je microwin.
+        </p>
+      )}
     </Card>
   );
 }

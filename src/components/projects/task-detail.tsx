@@ -25,7 +25,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { Fab } from "@/components/ui/fab";
 import { Field, Input, Select, Textarea, WholeInput } from "@/components/ui/input";
-import { AnimatedPercent, DeltaBubble, ProgressBar, Slider } from "@/components/ui/progress";
+import { AnimatedPercent, DeltaBubble, ProgressBar } from "@/components/ui/progress";
+import { Ruler } from "@/components/ui/ruler";
 import { HoldButton } from "@/components/ui/hold-button";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { SortableItem, SortableList } from "@/components/ui/sortable";
@@ -54,7 +55,7 @@ import {
 } from "@/lib/projects";
 import type { ProgressSource } from "@/lib/types";
 import { tapFeedback, winFeedback } from "@/lib/native";
-import { AMOUNT_MIN, cn, formatCompact, formatNumber, formatTenth, formatPlain, parseNumber, plural, WEIGHT_MAX } from "@/lib/utils";
+import { AMOUNT_MIN, cn, formatCompact, formatNumber, formatTenth, formatPlain, niceStep, parseNumber, plural, WEIGHT_MAX } from "@/lib/utils";
 
 export function TaskDetail({ taskId }: { taskId: string }) {
   const {
@@ -143,24 +144,26 @@ export function TaskDetail({ taskId }: { taskId: string }) {
     void (reached && delta > 0 ? winFeedback() : tapFeedback());
   };
 
-  /* Posuvník a +/- - stejné pro samotná čísla i pro čísla vedle podúkolů. */
+  /* Pruh, kolečko a +/- - stejné pro samotná čísla i pro čísla vedle podúkolů. */
   const ownControls = (
     <>
-      <Slider
+      <ProgressBar value={(task.current / task.target) * 100} size="lg" />
+      <Ruler
         value={task.current}
         max={task.target}
-        // krok pod 1 (po 0,5) jede i posuvníkem, jinak po celých
-        step={Math.min(1, task.step)}
+        // krok pod 1 (po 0,5) jede i kolečkem, velký cíl zhrubne, ať se dá protočit
+        step={niceStep(task.target, Math.min(1, task.step))}
         aria-label="Postup úkolu"
+        aria-valuetext={ownText}
         onChange={(v) => setTaskCurrent(task.id, v)}
       />
 
       <div className="flex items-center justify-between gap-2">
-        <div className="flex flex-1 items-center rounded-2xl bg-muted p-1">
+        <div className="flex flex-1 items-center rounded-lg bg-muted p-1">
           <Button
             variant="ghost"
             size="icon"
-            className="h-14 flex-1 rounded-xl bg-card [&_svg]:size-6"
+            className="h-14 flex-1 rounded-md bg-card [&_svg]:size-6"
             aria-label={`Ubrat ${formatNumber(task.step)}`}
             onClick={() => bump(-task.step)}
           >
@@ -172,7 +175,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
           <Button
             variant="ghost"
             size="icon"
-            className="h-14 flex-1 rounded-xl bg-progress text-progress-foreground hover:bg-progress/90 hover:text-progress-foreground [&_svg]:size-6"
+            className="h-14 flex-1 rounded-md bg-progress text-progress-foreground hover:bg-progress/90 hover:text-progress-foreground [&_svg]:size-6"
             aria-label={`Přidat ${formatNumber(task.step)}`}
             onClick={() => bump(task.step)}
           >
@@ -203,7 +206,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
         >
           <ArrowLeft />
         </Button>
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-lg">
+        <span className="grid size-8 shrink-0 place-items-center text-xl">
           <EntityIcon icon={task.icon} size="lg" />
         </span>
         <h1 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight">{task.name}</h1>

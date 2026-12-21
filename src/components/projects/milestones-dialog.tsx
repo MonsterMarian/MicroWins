@@ -77,7 +77,7 @@ export function MilestonesDialog({
               const checked = m.doneAt !== null;
               const tasks = state.tasks.filter((t) => t.milestoneId === m.id).length;
               return (
-                <li key={m.id} className="flex items-start gap-2 rounded-2xl bg-muted p-3">
+                <li key={m.id} className="flex items-start gap-2 rounded-lg bg-muted p-3">
                   <button
                     type="button"
                     role="checkbox"

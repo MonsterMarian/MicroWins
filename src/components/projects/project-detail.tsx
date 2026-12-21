@@ -163,7 +163,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
           </Button>
         </div>
         <div className="flex items-center gap-3 px-1">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-lg">
+          <span className="grid size-8 shrink-0 place-items-center text-xl">
             <EntityIcon icon={project.icon} size="lg" />
           </span>
           <h1 className="line-clamp-2 min-w-0 flex-1 break-words text-2xl font-bold leading-tight tracking-tight">

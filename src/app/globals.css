@@ -267,42 +267,6 @@
 
 @layer components {
   /*
-   * Posuvník hodnoty úkolu - vlastní jezdec, stopa kreslí obal. Jezdec je
-   * schválně vyšší než stopa a se stínem: prstem se za něj musí dát chytit
-   * a musí být vidět, kde přesně hodnota stojí.
-   */
-  .slider-input::-webkit-slider-thumb {
-    appearance: none;
-    width: 6px;
-    height: 24px;
-    border-radius: 3px;
-    background: var(--foreground);
-    border: 2px solid var(--card);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
-    cursor: grab;
-    transition: transform 0.12s ease-out;
-  }
-
-  .slider-input:active::-webkit-slider-thumb {
-    transform: scale(1.15);
-    cursor: grabbing;
-  }
-
-  .slider-input::-moz-range-thumb {
-    width: 6px;
-    height: 24px;
-    border-radius: 3px;
-    background: var(--foreground);
-    border: 2px solid var(--card);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
-    cursor: grab;
-  }
-
-  .slider-input::-moz-range-track {
-    background: transparent;
-  }
-
-  /*
    * Vzorky barvy v Nastavení. Nesmí jít přes --progress: obě dlaždice by pak
    * ukazovaly právě zvolenou barvu a nebylo by z čeho vybírat.
    */

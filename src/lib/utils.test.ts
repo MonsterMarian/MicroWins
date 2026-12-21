@@ -1,5 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { formatCompact, NUMBER_MAX, parseNumber, parseWhole } from "./utils";
+import { formatCompact, niceStep, NUMBER_MAX, parseNumber, parseWhole } from "./utils";
+
+describe("niceStep", () => {
+  it("malý rozsah jede po kroku úkolu, i po půlce", () => {
+    expect(niceStep(120, 1)).toBe(1);
+    expect(niceStep(20, 0.5)).toBe(0.5);
+  });
+
+  it("velký rozsah zhrubne na hezké číslo", () => {
+    expect(niceStep(2000, 1)).toBe(20);
+    expect(niceStep(1000, 1)).toBe(10);
+    expect(niceStep(400, 1)).toBe(5);
+  });
+});
 
 describe("strop čísel", () => {
   it("obří číslo i zápis 1e20 se srazí na NUMBER_MAX", () => {

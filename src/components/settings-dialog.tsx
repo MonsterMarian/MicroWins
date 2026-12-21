@@ -185,7 +185,7 @@ function AccountSection() {
           : undefined
       }
     >
-      <div className="overflow-hidden rounded-2xl bg-muted">
+      <div className="overflow-hidden rounded-lg bg-muted">
         <div className="flex items-center gap-3 px-4 py-3">
           <AvatarButton email={signedIn ? account.email : ""} />
           <span className="min-w-0 flex-1">

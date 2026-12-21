@@ -92,7 +92,7 @@ export function BottomSheet({
           aria-modal="true"
           aria-label={typeof title === "string" ? title : undefined}
           className={cn(
-            "mw-raised flex max-h-[88dvh] w-full flex-col rounded-t-3xl bg-popover shadow-2xl sm:rounded-3xl",
+            "mw-raised flex max-h-[88dvh] w-full flex-col rounded-t-[1.25rem] bg-popover shadow-2xl sm:rounded-[1.25rem]",
             className,
           )}
           style={{

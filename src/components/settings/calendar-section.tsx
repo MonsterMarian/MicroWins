@@ -156,7 +156,7 @@ export function CalendarSection() {
       </label>
 
       {elsewhere ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted px-4 py-3 text-xs">
+        <div className="flex flex-wrap items-center gap-2 rounded-lg bg-muted px-4 py-3 text-xs">
           <span className="min-w-0 flex-1 text-muted-foreground">
             Propojení teď běží na jiném telefonu. Dva najednou by si kalendář přetahovaly,
             proto tady stojí.
@@ -195,7 +195,7 @@ function ConflictList({ conflicts }: { conflicts: PendingConflict[] }) {
         return (
           <div
             key={`${conflict.key}-${conflict.field}`}
-            className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted px-4 py-3 text-xs"
+            className="flex flex-wrap items-center gap-2 rounded-lg bg-muted px-4 py-3 text-xs"
           >
             <span className="min-w-0 flex-1">
               <span className="block font-medium">{text.title}</span>

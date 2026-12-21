@@ -25,7 +25,7 @@ export function SwitchRow({
       aria-checked={on}
       onClick={onToggle}
       className={cn(
-        "flex min-h-14 w-full items-center gap-3 rounded-2xl bg-muted px-4 py-3 text-left transition-colors hover:bg-accent active:bg-accent",
+        "flex min-h-14 w-full items-center gap-3 rounded-lg bg-muted px-4 py-3 text-left transition-colors hover:bg-accent active:bg-accent",
         className,
       )}
     >
@@ -42,6 +42,6 @@ export function SwitchRow({
 /** Související přepínače slepené do jedné plochy. */
 export function SwitchGroup({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-0.5 overflow-hidden rounded-2xl [&>*]:rounded-none">{children}</div>
+    <div className="flex flex-col gap-0.5 overflow-hidden rounded-lg [&>*]:rounded-none">{children}</div>
   );
 }

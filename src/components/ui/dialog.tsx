@@ -104,7 +104,7 @@ export function Dialog({
           // nedosažitelný. S pevnou výškou má panel kam scrollovat.
           fullScreen
             ? "h-[100dvh] overflow-y-auto px-5 pb-[calc(2rem+var(--mw-safe-bottom))] pt-[calc(1.5rem+var(--mw-safe-top))] sm:h-auto sm:max-h-[85dvh] sm:max-w-md sm:rounded-xl sm:border sm:p-5 sm:pb-8"
-            : "max-h-[calc(100dvh-2rem-var(--mw-safe-top)-var(--mw-safe-bottom))] max-w-md overflow-y-auto rounded-3xl p-6 sm:max-h-[85dvh]",
+            : "max-h-[calc(100dvh-2rem-var(--mw-safe-top)-var(--mw-safe-bottom))] max-w-md overflow-y-auto rounded-[1.25rem] p-6 sm:max-h-[85dvh]",
           className,
         )}
       >

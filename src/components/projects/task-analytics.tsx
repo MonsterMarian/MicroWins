@@ -74,7 +74,7 @@ export function TaskAnalytics({ taskId }: { taskId: string }) {
         >
           <ArrowLeft />
         </Button>
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-lg">
+        <span className="grid size-8 shrink-0 place-items-center text-xl">
           <EntityIcon icon={task.icon} size="lg" />
         </span>
         <div className="min-w-0 flex-1">

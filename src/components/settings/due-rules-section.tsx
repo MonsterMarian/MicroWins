@@ -56,7 +56,7 @@ export function DueRulesSection() {
   return (
     <Section title="Rychlé termíny">
 
-      <div className="flex flex-col gap-0.5 overflow-hidden rounded-2xl">
+      <div className="flex flex-col gap-0.5 overflow-hidden rounded-lg">
         {dueRules.map((rule) => {
           const at = resolveDueRule(rule, now);
           return (

@@ -32,6 +32,18 @@ export function formatCompact(n: number): string {
   }).format(n);
 }
 
+/**
+ * Hodnota jedné rysky kolečka: nejmenší „hezké“ číslo (1, 2, 5 × 10ⁿ), se
+ * kterým se celý rozsah vejde zhruba do `ticks` rysek. Nikdy jemnější než
+ * `min` - krok úkolu po půlce musí jít natočit i kolečkem.
+ */
+export function niceStep(range: number, min: number, ticks = 150): number {
+  const raw = range / ticks;
+  if (raw <= min) return min;
+  const pow = 10 ** Math.floor(Math.log10(raw));
+  return ([1, 2, 5].map((m) => m * pow).find((s) => s >= raw) ?? 10 * pow);
+}
+
 /** Jedno desetinné místo - pro přírůstky a tempo ("+3,3 %", "2,8 % / den"). */
 export function formatTenth(n: number): string {
   return new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 1 }).format(

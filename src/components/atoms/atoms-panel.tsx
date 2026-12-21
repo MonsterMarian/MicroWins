@@ -11,7 +11,7 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { HoldButton } from "@/components/ui/hold-button";
@@ -329,9 +329,6 @@ function AtomMap({ task }: { task: Task }) {
     [],
   );
 
-  const atoms = atomsOf(state, task.id);
-  const done = atoms.filter((a) => isTaskDone(state, a)).length;
-  const percent = taskPercent(state, task);
   const below = descendantsOf(state, pending?.id ?? task.id).length;
 
   /* Sbalit jde všechno, co má pod sebou další kusy - kromě kořene. Sbalený
@@ -347,55 +344,35 @@ function AtomMap({ task }: { task: Task }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-baseline gap-2 px-0.5">
-        <h2 className="min-w-0 flex-1 truncate text-sm font-semibold tracking-tight">
-          {task.name}
-        </h2>
-        <span className="tabular text-xs text-muted-foreground">
-          {done} / {atoms.length} · {displayPercent(percent)} %
-        </span>
-        {parents.length > 0 ? (
-          <button
-            type="button"
-            onClick={() => setCollapsed(allCollapsed ? new Set() : new Set(parents))}
-            aria-label={allCollapsed ? "Rozbalit celou mapu" : "Sbalit mapu na první patro"}
-            title={allCollapsed ? "Rozbalit celou mapu" : "Sbalit mapu na první patro"}
-            className="text-muted-foreground hover:text-foreground"
-          >
-            {allCollapsed ? (
-              <ChevronsUpDown className="size-3.5" />
-            ) : (
-              <ChevronsDownUp className="size-3.5" />
-            )}
-          </button>
-        ) : null}
-        {/* Schovaný projekt se dá kdykoliv vytáhnout mezi ostatní - a zase schovat. */}
-        {project ? (
-          <button
-            type="button"
-            onClick={() => updateProject(project.id, { hidden: !project.hidden })}
-            aria-pressed={project.hidden === true}
-            aria-label={
-              project.hidden ? "Ukázat projekt i v Projektech" : "Schovat projekt z Projektů"
-            }
-            title={
-              project.hidden
-                ? `"${project.name}" je jen tady - ukázat i v Projektech`
-                : `"${project.name}" je vidět v Projektech - schovat`
-            }
-            className="text-muted-foreground hover:text-foreground"
-          >
-            {project.hidden ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
-          </button>
-        ) : null}
+      <div className="flex flex-wrap items-center gap-1">
         <Link
           href={`/tasks?id=${task.id}`}
-          aria-label="Otevřít úkol"
-          title="Otevřít úkol"
-          className="text-muted-foreground hover:text-foreground"
+          className={buttonVariants({ variant: "ghost", size: "sm", className: "px-2.5" })}
         >
-          <ExternalLink className="size-3.5" />
+          <ExternalLink /> Otevřít úkol
         </Link>
+        {project ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="px-2.5"
+            onClick={() => updateProject(project.id, { hidden: !project.hidden })}
+          >
+            {project.hidden ? <Eye /> : <EyeOff />}
+            {project.hidden ? "Ukázat v Projektech" : "Schovat z Projektů"}
+          </Button>
+        ) : null}
+        {parents.length > 0 ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="px-2.5"
+            onClick={() => setCollapsed(allCollapsed ? new Set() : new Set(parents))}
+          >
+            {allCollapsed ? <ChevronsUpDown /> : <ChevronsDownUp />}
+            {allCollapsed ? "Rozbalit" : "Sbalit"}
+          </Button>
+        ) : null}
       </div>
 
       <AtomCanvas
@@ -408,10 +385,8 @@ function AtomMap({ task }: { task: Task }) {
       />
 
       <p className="px-1 text-xs text-muted-foreground">
-        Plátno posouváš prstem po prázdném místě, dvěma prsty zoomuješ. Buňku chytíš a odtáhneš
-        kam chceš - puštěná na jinou buňku se pod ni převěsí. Ťuknutím ji upravíš (nadpis,
-        zaškrtávátko nebo počítadlo, popis), <span className="font-medium">+</span> pod ní ji
-        rozseká na menší kusy.
+        Buňku chytíš a přesuneš, puštěná na jinou se pod ni převěsí. Ťuknutím ji upravíš, plusem
+        pod ní ji rozsekáš.
       </p>
 
       <AtomEditor

@@ -121,7 +121,7 @@ export function TaskRow({
           format={displayPercent}
           className={cn(
             "min-w-12 shrink-0 text-right text-base font-bold",
-            done ? "text-progress" : "text-progress-muted-foreground",
+            done && "text-progress",
           )}
         />
       )}

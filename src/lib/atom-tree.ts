@@ -183,6 +183,28 @@ export function fitCamera(bounds: Bounds, width: number, height: number, padding
   };
 }
 
+/** Pod tímhle zvětšením se text v buňce na telefonu nedá přečíst. */
+export const READABLE_ZOOM = 0.9;
+
+/**
+ * Výchozí pohled: strom začíná nahoře. Vejde-li se čitelně, je vidět celý, větší
+ * se nezmenšuje - uprostřed stojí `focus` a zbytek se dohledá posunem.
+ */
+export function readableCamera(bounds: Bounds, focus: PlacedNode, width: number, height: number): Camera {
+  // Místo nahoře patří liště s ovládáním.
+  const top = 72;
+  const fromTop = (zoom: number) => top - bounds.minY * zoom;
+  const whole = fitCamera(bounds, width, height - top);
+  if (whole.zoom >= READABLE_ZOOM) return { ...whole, y: fromTop(whole.zoom) };
+  const zoom = READABLE_ZOOM;
+  const focusBottom = (focus.y + focus.height) * zoom + fromTop(zoom);
+  return {
+    zoom,
+    x: width / 2 - (focus.x + NODE_WIDTH / 2) * zoom,
+    y: fromTop(zoom) - Math.max(0, focusBottom - (height - top)),
+  };
+}
+
 /**
  * Zvětšení kolem pevného bodu obrazovky - pod prsty (nebo kurzorem) má zůstat
  * pořád totéž místo plátna, jinak zoom "ujíždí" do rohu.

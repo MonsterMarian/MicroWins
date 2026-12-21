@@ -1,5 +1,5 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-21 15:39
+Aktualizováno: 2026-12-21 15:47
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
@@ -10,6 +10,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 
 ## Hotovo
 - 2026-12-21 — Denní přičítání: v Nastavení úkolu přepínač „Přidávat samo každý den“, v 0:01 přibude krok úkolu (i za dny, kdy byla appka zavřená), zastaví se na cíli a v archivu. Dopočítává se v zařízení, do deníku synchronizace nejde (viz `NOTES.md`).
+- 2026-12-21 — Vzhled v2, designové review (`design-v2`): bílá jen na hlavním tlačítku, vybraná záložka má `--segment`; spodní lišta Domů / Strom / Analýza s popisky; skluz slovem místo jantaru; Strom má strom nad milníky; nový úkol má méně časté volby v `Disclosure`; mapa atomů se otevírá čitelně (`readableCamera`).
 - 2026-12-21 — Vzhled v2, druhé kolo (`design-v2`): nastavení, time box, atomy, dialogy, statistiky a přihlášení ve stejném vzhledu. Společné prvky v `components/ui`: `SwitchRow`/`SwitchGroup`, `Choice`/`Chip`, `ActionSheet`, `TabPills`; řádek ToDo má jedno „⋯“. Z `main` přenesené denní přičítání.
 - 2026-12-21 — Vzhled v2 ve větvi `design-v2` (podle designových videí stažených do `instagram-liked-downloader`): barvy z loga, písmo Archivo v balíku, stavba z cihel `WinWall` (Přehled + Strom), posuvná pilulka záložek i spodní lišty, `HoldButton` na nevratné mazání, jedno „⋯“ místo tří ikon v řádku stromu.
 - 2026-12-17 — Změna z jiného zařízení je v otevřené appce do 5 s (dřív až 2 min), změna odejde i při zavření appky hned po ní a Odhlásit platí jen pro to zařízení. Živé aktualizace: po nepovedeném startu se vrátí web z APK, staré balíky se mažou, nasazuje se až po minutě mimo appku.
@@ -35,6 +36,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-21 15:47 — „udělej si review jako strict designer“ → nálezy opravené, viz Hotovo; 490 testů, tsc a build OK, v Chromu tmavé i světlé, 360 px a PC. V telefonu NEOVĚŘENO.
 - 2026-12-21 15:39 — „pokračuj v developmentu v2 na té nové branchi“ → sloučen `main`, převedené zbylé obrazovky; 487 testů, tsc a build OK, v Chromu nabídka ToDo, přepínače, záložky, délka bloku, 340 px a PC bez přetečení. V telefonu NEOVĚŘENO.
 - 2026-12-21 15:05 — „do originálu auto increase o krok každý den v 0:01“ → `applyAutoIncrease`, přepínač v detailu úkolu; 484 testů, tsc OK, v Chromu s posunutými hodinami 86 → 91 v 0:01 a po 3 dnech zavřené appky 106, OTA. V telefonu NEOVĚŘENO.
 - 2026-12-21 14:55 — „postav nové microwins podle videí o designu, jako novou verzi“ → worktree `../MicroWins-v2`, větev `design-v2`; 482 testů, tsc a build OK, snímky tmavé/světlé/340 px/PC bez přetečení, vypnuté animace respektované.

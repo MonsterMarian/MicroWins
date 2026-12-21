@@ -137,7 +137,7 @@ function PeriodSwitch({
 }) {
   return (
     <div className="shrink-0">
-      <TabPills active={value} className="bg-muted">
+      <TabPills active={value} inset>
         {MOVEMENT_PERIODS.map((id) => (
           <TabPill key={id} active={value === id} onClick={() => onChange(id)}>
             {MOVEMENT_PERIOD_LABEL[id]}

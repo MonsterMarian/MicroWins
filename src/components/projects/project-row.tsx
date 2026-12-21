@@ -2,21 +2,21 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { AnimatedPercent, ProgressBar, type ProgressTone } from "@/components/ui/progress";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { useStore } from "@/components/providers/store-provider";
 import { formatDate } from "@/lib/date";
-import { daysLeftLabel, displayPercent, pace, projectStats, type Pace } from "@/lib/projects";
+import { daysLeftLabel, displayPercent, PACE_LABEL, pace, projectStats, type Pace } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/** Barva pruhu podle tempa - zelená drží, dokud se projekt nezačne opožďovat. */
+/** Jantar patří výhře, skluz se proto říká slovem; barvu mění až projekt po termínu. */
 export const PACE_TONE: Record<Pace, ProgressTone> = {
   none: "progress",
   done: "progress",
   ahead: "progress",
-  behind: "win",
+  behind: "progress",
   late: "destructive",
 };
 
@@ -48,18 +48,19 @@ export function ProjectRow({ project }: { project: Project }) {
       </span>
 
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5">
-          <span className="truncate text-base font-medium">{project.name}</span>
-          {stats.overdue ? (
-            <AlertTriangle className="size-3.5 shrink-0 text-destructive" aria-label="Po termínu" />
-          ) : null}
-        </span>
+        <span className="block truncate text-base font-medium">{project.name}</span>
         <ProgressBar value={stats.percent} tone={PACE_TONE[status]} className="my-1.5" />
-        <span className="block truncate text-xs text-muted-foreground">
+        <span
+          className={cn(
+            "block truncate text-xs",
+            stats.overdue ? "text-destructive" : "text-muted-foreground",
+          )}
+        >
           {project.deadline
             ? [
+                status === "behind" ? PACE_LABEL.behind : null,
                 stats.daysLeft !== null && !done ? daysLeftLabel(stats.daysLeft) : null,
-                `do ${formatDate(project.deadline)}`,
+                status === "behind" ? null : `do ${formatDate(project.deadline)}`,
               ]
                 .filter(Boolean)
                 .join(", ")
@@ -72,7 +73,7 @@ export function ProjectRow({ project }: { project: Project }) {
         format={displayPercent}
         className={cn(
           "min-w-12 shrink-0 text-right text-base font-bold",
-          done ? "text-progress" : "text-progress-muted-foreground",
+          done && "text-progress",
         )}
       />
     </Link>

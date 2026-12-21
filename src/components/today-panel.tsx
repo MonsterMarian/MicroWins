@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { CalendarCheck, Check, Flag, Flame, Trophy } from "lucide-react";
+import { CalendarCheck, Check, Flame, Trophy } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { Card, CardTitle } from "@/components/ui/card";
+import { Disclosure } from "@/components/ui/disclosure";
 import { ProgressBar } from "@/components/ui/progress";
 import { useStore } from "@/components/providers/store-provider";
 import { WinWall } from "@/components/stats/win-wall";
@@ -47,7 +48,6 @@ export function TodayPanel() {
         </ul>
       ) : null}
 
-      <MilestonesSection />
     </Card>
   );
 }
@@ -62,7 +62,7 @@ const KIND_ICON: Record<MilestoneKind, React.ComponentType<{ className?: string 
  * Milníky se nikde nezaškrtávají - `lib/milestones.ts` je počítá ze stavu,
  * takže se překlopí ve chvíli, kdy microwin nebo den série skutečně padne.
  */
-function MilestonesSection() {
+export function WinMilestones() {
   const { state } = useStore();
   const next = React.useMemo(() => nextMilestones(state), [state]);
   const done = React.useMemo(() => achievedMilestones(state), [state]);
@@ -70,16 +70,8 @@ function MilestonesSection() {
   if (next.length === 0 && done.length === 0) return null;
 
   return (
-    <div className="border-t px-5 py-4">
-      <p className="mb-2.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-        <Flag className="size-3.5" />
-        Milníky
-        {done.length > 0 ? (
-          <span className="tabular font-normal">
-            · {done.length} {plural(done.length, "splněný", "splněné", "splněných")}
-          </span>
-        ) : null}
-      </p>
+    <Card className="flex flex-col gap-4 p-5">
+      <CardTitle>Milníky</CardTitle>
 
       <ul className="flex flex-col gap-2.5">
         {next.map((m) => (
@@ -88,26 +80,24 @@ function MilestonesSection() {
       </ul>
 
       {done.length > 0 ? (
-        <ul className="mt-3 flex flex-wrap gap-1.5 border-t pt-3">
-          {done.slice(0, 8).map((m) => (
-            <li key={m.id}>
-              <Badge
-                variant="outline"
-                className="tabular"
-                title={m.achievedOn ? `splněno ${formatDate(m.achievedOn)}` : undefined}
-              >
-                <Check /> {m.label}
-              </Badge>
-            </li>
-          ))}
-          {done.length > 8 ? (
-            <li className="self-center text-xs text-muted-foreground">
-              a další {done.length - 8}
-            </li>
-          ) : null}
-        </ul>
+        <Disclosure
+          title={`${done.length} ${plural(done.length, "splněný", "splněné", "splněných")}`}
+        >
+          <ul className="flex flex-wrap gap-1.5">
+            {done.map((m) => (
+              <li key={m.id}>
+                <Badge
+                  className="tabular"
+                  title={m.achievedOn ? `splněno ${formatDate(m.achievedOn)}` : undefined}
+                >
+                  <Check /> {m.label}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </Disclosure>
       ) : null}
-    </div>
+    </Card>
   );
 }
 

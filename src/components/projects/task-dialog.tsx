@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Disclosure } from "@/components/ui/disclosure";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { IconField } from "@/components/ui/icon-picker";
@@ -121,7 +122,6 @@ export function TaskDialog({
       open={open}
       onOpenChange={onOpenChange}
       title={task ? "Upravit úkol" : parentId ? "Nový podúkol" : "Nový úkol"}
-      description="Úkol je číselný cíl - postup se počítá jako hodnota ku cíli."
       footer={
         <>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
@@ -187,59 +187,67 @@ export function TaskDialog({
           </Field>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="O kolik skočí + a −" htmlFor="task-step" hint="1 = po jednom, 0,5 = po půlce">
-            <Input
-              id="task-step"
-              value={step}
-              inputMode="decimal"
-              onChange={(e) => setStep(e.target.value)}
-            />
-          </Field>
-          <Field label="Váha v projektu" htmlFor="task-weight" hint="1 = běžný úkol">
-            <Input
-              id="task-weight"
-              value={weight}
-              inputMode="numeric"
-              maxLength={String(WEIGHT_MAX).length}
-              onChange={(e) => setWeight(e.target.value)}
-            />
-          </Field>
-        </div>
+        <Disclosure
+          title="Další nastavení"
+          hint="krok, váha, termín, milník a popis"
+          defaultOpen={Boolean(task)}
+        >
+          <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="O kolik skočí + a −" htmlFor="task-step" hint="1 = po jednom, 0,5 = po půlce">
+                <Input
+                  id="task-step"
+                  value={step}
+                  inputMode="decimal"
+                  onChange={(e) => setStep(e.target.value)}
+                />
+              </Field>
+              <Field label="Váha v projektu" htmlFor="task-weight" hint="1 = běžný úkol">
+                <Input
+                  id="task-weight"
+                  value={weight}
+                  inputMode="numeric"
+                  maxLength={String(WEIGHT_MAX).length}
+                  onChange={(e) => setWeight(e.target.value)}
+                />
+              </Field>
+            </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Termín (nepovinné)" htmlFor="task-due">
-            <Input
-              id="task-due"
-              type="date"
-              value={dueDate}
-              onChange={(e) => setDueDate(e.target.value)}
-            />
-          </Field>
-          <Field label="Milník" htmlFor="task-milestone">
-            <Select
-              id="task-milestone"
-              value={milestoneId}
-              onChange={(e) => setMilestoneId(e.target.value)}
-            >
-              <option value="">Bez milníku</option>
-              {milestones.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name}
-                </option>
-              ))}
-            </Select>
-          </Field>
-        </div>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Termín (nepovinné)" htmlFor="task-due">
+                <Input
+                  id="task-due"
+                  type="date"
+                  value={dueDate}
+                  onChange={(e) => setDueDate(e.target.value)}
+                />
+              </Field>
+              <Field label="Milník" htmlFor="task-milestone">
+                <Select
+                  id="task-milestone"
+                  value={milestoneId}
+                  onChange={(e) => setMilestoneId(e.target.value)}
+                >
+                  <option value="">Bez milníku</option>
+                  {milestones.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            </div>
 
-        <Field label="Popis (nepovinné)" htmlFor="task-desc">
-          <Input
-            id="task-desc"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            autoComplete="off"
-          />
-        </Field>
+            <Field label="Popis (nepovinné)" htmlFor="task-desc">
+              <Input
+                id="task-desc"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                autoComplete="off"
+              />
+            </Field>
+          </div>
+        </Disclosure>
 
         {parent && atRisk ? (
           <SwitchRow

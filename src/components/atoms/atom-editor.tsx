@@ -135,7 +135,7 @@ function EditorForm({
             </p>
           ) : (
             <>
-              <TabPills active={tracker} className="bg-muted">
+              <TabPills active={tracker} inset>
                 {TRACKERS.map((t) => (
                   <TabPill key={t.id} active={tracker === t.id} onClick={() => setTracker(t.id)}>
                     {t.label}

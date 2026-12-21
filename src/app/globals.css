@@ -3,6 +3,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  color-scheme: light;
   --radius: 0.75rem;
 
   /* Paleta vychází z loga: inkoustová modř, jantar = microwin, máta = postup. */
@@ -35,9 +36,12 @@
   --mint-foreground: oklch(0.99 0.01 165);
   --mint-text: oklch(0.47 0.1 165);
   --track: oklch(0.89 0.014 240);
+  /* Vybraná záložka. Bílá/inkoustová --primary patří jen hlavnímu tlačítku obrazovky. */
+  --segment: oklch(0.9 0.025 240);
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.175 0.026 255);
   --foreground: oklch(0.96 0.008 240);
   --card: oklch(0.225 0.031 255);
@@ -64,6 +68,7 @@
   --mint-foreground: oklch(0.21 0.045 170);
   --mint-text: var(--mint);
   --track: oklch(0.34 0.036 255);
+  --segment: oklch(0.42 0.042 255);
 }
 
 /* Panel je ve tmě světlejší než karta, jeho plochy proto o stupeň výš. */
@@ -144,6 +149,7 @@
   --color-progress-muted: var(--progress-muted);
   --color-progress-muted-foreground: var(--progress-muted-foreground);
   --color-track: var(--track);
+  --color-segment: var(--segment);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

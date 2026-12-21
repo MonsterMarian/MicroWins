@@ -1,7 +1,7 @@
 "use client";
 
 import { useStore } from "@/components/providers/store-provider";
-import { TodayPanel } from "@/components/today-panel";
+import { TodayPanel, WinMilestones } from "@/components/today-panel";
 import { TreeView } from "@/components/tree/tree-view";
 
 export default function TreePage() {
@@ -20,6 +20,7 @@ export default function TreePage() {
     <div className="flex flex-col gap-6">
       <TodayPanel />
       <TreeView />
+      <WinMilestones />
     </div>
   );
 }

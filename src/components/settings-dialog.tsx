@@ -88,7 +88,7 @@ export function SettingsDialog({
       className="pb-[calc(33dvh+var(--mw-safe-bottom))]"
     >
       <div className="flex flex-col gap-6">
-        <TabPills active={activeTab} className="bg-muted">
+        <TabPills active={activeTab} inset>
           {TABS.map((tab) => (
             <TabPill key={tab.id} active={activeTab === tab.id} onClick={() => setActiveTab(tab.id)}>
               {tab.label}
@@ -691,7 +691,7 @@ function ThemeChoice() {
   const dark = React.useSyncExternalStore(subscribeTheme, getTheme, getServerTheme) === "dark";
 
   return (
-    <TabPills active={String(dark)} className="bg-muted">
+    <TabPills active={String(dark)} inset>
       <TabPill active={dark} onClick={() => setTheme("dark")}>
         <Moon /> Tmavé
       </TabPill>

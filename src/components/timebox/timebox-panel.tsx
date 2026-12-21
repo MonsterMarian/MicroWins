@@ -1279,13 +1279,8 @@ function BrainDump({
       <h3 className="px-0.5 text-xs font-medium text-muted-foreground">
         Brain dump
       </h3>
-      {/* Tečkovaná plocha jako na papírovém listu - psát se dá kamkoliv. */}
       <div
         className="min-h-0 flex-1 overflow-y-auto rounded-[1.25rem] bg-card"
-        style={{
-          backgroundImage: "radial-gradient(var(--border) 1px, transparent 1px)",
-          backgroundSize: "14px 14px",
-        }}
       >
         <div className="divide-y">
           {rows.map((row, index) => (

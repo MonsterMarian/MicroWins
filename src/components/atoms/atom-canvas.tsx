@@ -24,6 +24,7 @@ import {
   edgePath,
   fitCamera,
   NODE_WIDTH,
+  readableCamera,
   zoomAround,
   type Camera,
   type PlacedNode,
@@ -67,6 +68,9 @@ const ADD_ID = "__add__";
 /** O kolik pixelů se musí prst pohnout, než se z ťuknutí stane tah. */
 const DRAG_THRESHOLD = 6;
 
+/** Pohled dopočítaný ze stromu, nebo kamera, kterou si uživatel nastavil sám. */
+type View = "readable" | "whole" | Camera;
+
 export interface AtomCanvasProps {
   root: Task;
   collapsed: Set<string>;
@@ -93,8 +97,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
 
   const viewportRef = React.useRef<HTMLDivElement>(null);
   const [size, setSize] = React.useState({ width: 0, height: 0 });
-  /** `null` = napasovat celý strom do okna; jinak si kameru vede uživatel. */
-  const [camera, setCamera] = React.useState<Camera | null>(null);
+  const [view, setCamera] = React.useState<View>("readable");
   const [heights, setHeights] = React.useState<Map<string, number>>(() => new Map());
   /** Buňka v ruce a kam se zrovna posunula (v jednotkách plátna). */
   const [live, setLive] = React.useState<{ id: string; offset: MapOffset } | null>(null);
@@ -131,9 +134,15 @@ export function AtomCanvas(props: AtomCanvasProps) {
   );
   const nodeById = React.useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
 
+  const focus = nodeById.get(adding ? ADD_ID : root.id) ?? layout.nodes[0];
   const cam =
-    camera ??
-    (size.width > 0 ? fitCamera(layout.bounds, size.width, size.height) : { x: 0, y: 0, zoom: 1 });
+    typeof view !== "string"
+      ? view
+      : size.width === 0
+        ? { x: 0, y: 0, zoom: 1 }
+        : view === "whole"
+          ? fitCamera(layout.bounds, size.width, size.height)
+          : readableCamera(layout.bounds, focus, size.width, size.height);
   const camRef = React.useRef(cam);
   camRef.current = cam;
 
@@ -194,11 +203,11 @@ export function AtomCanvas(props: AtomCanvasProps) {
     return { x: clientX - (rect?.left ?? 0), y: clientY - (rect?.top ?? 0) };
   };
 
-  /* Dokud si uživatel plátno nesáhl, drží se napasované na celý strom - nový
+  /* Dokud si uživatel na plátno nesáhl, pohled se dopočítává ze stromu - nový
      kus tak nikdy neuteče mimo obraz. Od prvního posunu, zoomu nebo tahu buňky
      si kameru vede sám; jinak by napasování ujíždělo pod prsty. Obyčejné
      ťuknutí (odškrtnutí, +) kameru nezamyká. */
-  const holdCamera = () => setCamera((c) => c ?? camRef.current);
+  const holdCamera = () => setCamera(camRef.current);
 
   const startPinch = () => {
     const [a, b] = [...pointers.current.values()];
@@ -265,7 +274,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
       g.last = point;
       if (Math.abs(dx) + Math.abs(dy) > 0) swallowClick.current = true;
       setCamera((c) => {
-        const base = c ?? camRef.current;
+        const base = typeof c === "string" ? camRef.current : c;
         return { ...base, x: base.x + dx, y: base.y + dy };
       });
       return;
@@ -355,7 +364,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
       const anchor = { x: e.clientX - rect.left, y: e.clientY - rect.top };
       const mouseWheel = e.deltaX === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 50;
       setCamera((c) => {
-        const base = c ?? camRef.current;
+        const base = typeof c === "string" ? camRef.current : c;
         if (e.ctrlKey || mouseWheel) {
           return zoomAround(base, base.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), anchor);
         }
@@ -394,7 +403,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
   const tidy = () => {
     const saved = subtree.filter((t) => t.mapOffset).map((t) => [t.id, t.mapOffset!] as const);
     resetTaskMap(root.id);
-    setCamera(null);
+    setCamera("readable");
     toast({
       tone: "info",
       title: "Mapa srovnaná do stromu",
@@ -439,7 +448,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
             size="icon"
             aria-label="Ukázat celý strom"
             title="Ukázat celý strom"
-            onClick={() => setCamera(null)}
+            onClick={() => setCamera("whole")}
           >
             <ScanSearch />
           </Button>
@@ -460,7 +469,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
             title={fullscreen ? "Zmenšit" : "Na celou obrazovku"}
             onClick={() => {
               setFullscreen((v) => !v);
-              setCamera(null);
+              setCamera("readable");
             }}
           >
             {fullscreen ? <Shrink /> : <Expand />}
@@ -683,7 +692,7 @@ function TaskNode({
 
         <span
           className={cn(
-            "min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-foreground dark:text-white",
+            "min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-foreground dark:text-white",
             done && tracker === "check" && "line-through decoration-foreground/40 opacity-70",
           )}
         >

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, Flame, FolderKanban, ListTree, Settings } from "lucide-react";
+import { BarChart3, Flame, House, ListTree, Settings } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SettingsDialog } from "@/components/settings-dialog";
@@ -21,7 +21,7 @@ import { cn, plural } from "@/lib/utils";
 import { logoImage } from "@/lib/logo-image";
 
 const NAV = [
-  { href: "/", label: "Projekty", icon: FolderKanban },
+  { href: "/", label: "Domů", icon: House },
   { href: "/tree", label: "Strom", icon: ListTree },
   { href: "/stats", label: "Analýza", icon: BarChart3 },
 ];
@@ -31,7 +31,7 @@ function normalizePath(pathname: string): string {
   return pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
 }
 
-/** Detail projektu i úkolu spadá pod záložku Projekty. */
+/** Detail projektu i úkolu spadá pod Domů. */
 function isActive(pathname: string, href: string): boolean {
   const path = normalizePath(pathname);
   if (href === "/") {
@@ -187,10 +187,10 @@ function BottomNav({ pathname }: { pathname: string }) {
         {index >= 0 ? (
           <span
             aria-hidden
-            className="absolute inset-y-0 left-0 grid w-1/3 place-items-center transition-transform duration-300 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none"
+            className="absolute inset-y-0 left-0 flex w-1/3 justify-center pt-2.5 transition-transform duration-300 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none"
             style={{ transform: `translateX(${index * 100}%)` }}
           >
-            <span className="h-11 w-28 rounded-2xl bg-secondary" />
+            <span className="h-7 w-16 rounded-full bg-segment" />
           </span>
         ) : null}
         {NAV.map(({ href, label, icon: Icon }) => {
@@ -200,16 +200,13 @@ function BottomNav({ pathname }: { pathname: string }) {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              // Napsaný je jen název otevřené sekce, čtečka obrazovky ho dostane vždy.
-              aria-label={label}
-              title={label}
               className={cn(
-                "relative flex h-16 flex-1 items-center justify-center gap-2 text-sm font-semibold transition-colors",
+                "relative flex h-16 flex-1 flex-col items-center gap-2 pt-3.5 text-xs font-semibold leading-none transition-colors",
                 active ? "text-foreground" : "text-muted-foreground",
               )}
             >
               <Icon className="size-5" />
-              {active ? label : null}
+              {label}
             </Link>
           );
         })}

@@ -201,7 +201,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
                   status === "late"
                     ? "bg-destructive"
                     : status === "behind"
-                      ? "bg-win"
+                      ? "bg-foreground"
                       : "bg-progress",
                 )}
               />
@@ -210,7 +210,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
                   status === "late"
                     ? "text-destructive"
                     : status === "behind"
-                      ? "text-win-muted-foreground"
+                      ? "text-foreground"
                       : "text-progress-muted-foreground",
                 )}
               >
@@ -339,7 +339,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         {tasks.length > 1 ? (
           <p className="border-t p-3 text-xs text-muted-foreground">
             {sort === "custom"
-              ? "Podrž prst na úkolu a přetáhni ho."
+              ? "Podrž a přetáhni pro jiné pořadí."
               : "Přetahovat jde ve vlastním pořadí."}
           </p>
         ) : null}

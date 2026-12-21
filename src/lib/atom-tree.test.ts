@@ -7,6 +7,8 @@ import {
   MAX_ZOOM,
   NODE_MIN_HEIGHT,
   NODE_WIDTH,
+  READABLE_ZOOM,
+  readableCamera,
   zoomAround,
   type TreeInput,
 } from "./atom-tree";
@@ -108,5 +110,32 @@ describe("kamera", () => {
 
   it("zoom se drží v mezích", () => {
     expect(zoomAround({ x: 0, y: 0, zoom: 1 }, 99, { x: 0, y: 0 }).zoom).toBe(MAX_ZOOM);
+  });
+});
+
+describe("výchozí pohled na mapu", () => {
+  const wide = layoutTree({ id: "r", children: ["a", "b", "c", "d"].map(leaf) });
+
+  it("malý strom ukáže celý a začne pod lištou", () => {
+    const small = layoutTree(leaf("r"));
+    const cam = readableCamera(small.bounds, small.nodes[0], 390, 540);
+    expect(cam).toEqual({ ...fitCamera(small.bounds, 390, 540), y: 72 });
+  });
+
+  it("široký strom nezmenší pod čitelnost a kořen postaví doprostřed", () => {
+    const cam = readableCamera(wide.bounds, wide.nodes[0], 390, 540);
+    expect(cam.zoom).toBe(READABLE_ZOOM);
+    expect((wide.nodes[0].x + NODE_WIDTH / 2) * cam.zoom + cam.x).toBeCloseTo(195);
+  });
+
+  it("buňka hluboko ve vysokém stromu je v okně", () => {
+    let chain = leaf("n0");
+    for (let i = 1; i < 12; i += 1) chain = { id: `n${i}`, children: [chain] };
+    const deep = layoutTree(chain);
+    const last = deep.nodes[deep.nodes.length - 1];
+    const cam = readableCamera(deep.bounds, last, 390, 540);
+    const top = last.y * cam.zoom + cam.y;
+    expect(top).toBeGreaterThan(0);
+    expect(top + last.height * cam.zoom).toBeLessThan(540);
   });
 });

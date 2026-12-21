@@ -101,7 +101,7 @@ export function IconPicker({
       className="sm:max-w-lg"
     >
       <div className="flex flex-col gap-3">
-        <TabPills active={tab} className="bg-muted">
+        <TabPills active={tab} inset>
           {(
             [
               { id: "emoji", label: "Emoji" },

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  CalendarDays,
   ChartLine,
   ChevronDown,
   Flag,
@@ -263,14 +264,10 @@ export function TaskDetail({ taskId }: { taskId: string }) {
                 ) : (
                   <DeltaBubble key={source} value={percent} format={formatTenth} className="-top-1" />
                 )}
-                <AnimatedPercent
-                  value={percent}
-                  format={displayPercent}
-                  className={cn(
-                    "mw-score text-6xl leading-none",
-                    done ? "text-progress" : "text-progress-muted-foreground",
-                  )}
-                />
+                <p className={cn("mw-score text-6xl leading-none", done && "text-progress")}>
+                  <AnimatedPercent value={percent} format={displayPercent} suffix="" />
+                  <span className="ml-0.5 text-2xl text-muted-foreground">%</span>
+                </p>
                 <p className="tabular line-clamp-2 text-center text-sm text-muted-foreground">
                   {source === "own"
                     ? ownText
@@ -410,7 +407,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
               </Select>
             </Row>
 
-            <Row icon={Flag} label="Termín">
+            <Row icon={CalendarDays} label="Termín">
               <div className="flex items-center gap-1">
                 <Input
                   type="date"

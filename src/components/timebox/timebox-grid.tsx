@@ -142,7 +142,7 @@ export function TimeboxGrid({
             ?.querySelector("[data-timebox-now]")
             ?.scrollIntoView({ block: "center", behavior: "smooth" })
         }
-        className="mw-fab-in fixed bottom-[calc(5.25rem+var(--mw-safe-bottom))] left-[calc(50%-1.5rem)] z-30 flex h-10 -translate-x-1/2 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-semibold text-background shadow-lg shadow-black/30 sm:bottom-6 sm:left-1/2"
+        className="mw-fab-in fixed bottom-[calc(5.25rem+var(--mw-safe-bottom))] left-[calc(50%-1.5rem)] z-30 flex h-10 -translate-x-1/2 items-center gap-1.5 rounded-full bg-segment px-4 text-sm font-semibold text-foreground shadow-lg shadow-black/30 sm:bottom-6 sm:left-1/2"
       >
         {pill === "down" ? <ArrowDown className="size-4" /> : <ArrowUp className="size-4" />}
         Teď {formatMinutes(now)}
@@ -391,6 +391,8 @@ function Slot({
       {...(isNow ? { "data-timebox-now": "" } : {})}
       className={cn(
         "flex min-h-[2rem] flex-col justify-center gap-px py-0.5 pl-1 pr-0.5 transition-colors",
+        // Delší blok je popsaný jen v prvním políčku, obsazené podbarvení drží přes celou jeho délku.
+        (content.running || content.blocks.length > 0) && "bg-progress/10",
         isNow && "bg-progress-muted/40",
         isTarget && "bg-progress/20 ring-1 ring-inset ring-progress",
         className,
@@ -402,10 +404,6 @@ function Slot({
         /* Zalamuje se: dvě věci se vejdou vedle sebe, třetí si vezme řádek pod
            nimi. Bez toho se sloupce zmáčkly na pár písmen na řádek. */
         <div className="flex min-w-0 flex-wrap items-stretch gap-px">
-          {/* Blok, který tu jen pokračuje, nezmizí kvůli schůzce v tomhle políčku. */}
-          {content.running && content.blocks.length === 0 && ownEvents.length > 0 ? (
-            <span className="ml-0.5 h-3.5 w-0.5 self-center rounded-full bg-progress/50" aria-hidden />
-          ) : null}
           {ownEvents.map((event) => (
             <EventLine
               key={event.id}
@@ -460,10 +458,6 @@ function Slot({
           aria-label={`Naplánovat na ${formatMinutes(start)}`}
           className="flex h-6 w-full items-center gap-0.5 rounded-[4px] text-left hover:bg-accent/60"
         >
-          {/* Delší blok tu jen pokračuje - popsaný je ve svém prvním políčku. */}
-          {content.running ? (
-            <span className="ml-0.5 h-3.5 w-0.5 rounded-full bg-progress/50" aria-hidden />
-          ) : null}
           {runningEvent ? (
             <span className="ml-0.5 h-3.5 w-0.5 rounded-full bg-muted-foreground/40" aria-hidden />
           ) : null}

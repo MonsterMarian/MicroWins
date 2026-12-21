@@ -9,11 +9,12 @@ import { cn } from "@/lib/utils";
  */
 export function TabPills({
   active,
-  className,
+  inset,
   children,
 }: {
   active: string;
-  className?: string;
+  /** Lišta leží na kartě nebo v panelu, ne přímo na pozadí stránky. */
+  inset?: boolean;
   children: React.ReactNode;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -37,11 +38,14 @@ export function TabPills({
   }, [active, children]);
 
   return (
-    <div ref={ref} className={cn("relative flex w-max min-w-full rounded-2xl bg-card p-1", className)}>
+    <div ref={ref} className={cn("relative flex w-max min-w-full rounded-2xl p-1", inset ? "bg-muted" : "bg-card")}>
       {pill ? (
         <span
           aria-hidden
-          className="absolute inset-y-1 left-0 rounded-xl bg-primary transition-[transform,width] duration-300 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none"
+          className={cn(
+            "absolute inset-y-1 left-0 rounded-xl transition-[transform,width] duration-300 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none",
+            inset ? "bg-card dark:bg-segment" : "bg-segment",
+          )}
           style={{ width: pill.width, transform: `translateX(${pill.left}px)` }}
         />
       ) : null}
@@ -61,8 +65,8 @@ export function TabPill({
       data-active={active}
       {...(props.role === "tab" ? { "aria-selected": active } : { "aria-pressed": active })}
       className={cn(
-        "relative inline-flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold transition-colors duration-200",
-        active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground [&_svg]:size-4",
+        "relative inline-flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold transition-colors duration-200 [&_svg]:size-4",
+        active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
         className,
       )}
       {...props}

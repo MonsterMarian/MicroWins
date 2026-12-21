@@ -52,7 +52,7 @@ export function BlockSheet({
       open={block !== null}
       onClose={onClose}
       title={block ? blockTitle(state, block) || "Bez názvu" : ""}
-      description={block ? `${formatDate(block.date)} · ${formatMinutes(block.start)}–${formatMinutes(blockEnd(block) % (24 * 60))}` : undefined}
+      description={block ? formatDate(block.date) : undefined}
     >
       {block ? (
         <BlockBody key={block.id} block={block} onClose={onClose} onReschedule={onReschedule} />

@@ -12,6 +12,7 @@ import {
   Minus,
   Pencil,
   Plus,
+  Repeat,
   Scale,
   SlidersHorizontal,
   Trash2,
@@ -26,12 +27,14 @@ import { AnimatedPercent, DeltaBubble, ProgressBar, Slider } from "@/components/
 import { HoldButton } from "@/components/ui/hold-button";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { SortableItem, SortableList } from "@/components/ui/sortable";
+import { SwitchPill } from "@/components/ui/switch-pill";
 import { useStore } from "@/components/providers/store-provider";
 import { useGoUp } from "@/components/providers/use-app-back";
 import { DoneButton } from "./done-button";
 import { TaskDialog } from "./task-dialog";
 import { TaskRow } from "./task-row";
 import { formatDate } from "@/lib/date";
+import { autoIncreaseDay, canAutoIncrease } from "@/lib/project-actions";
 import {
   displayPercent,
   isBinaryTask,
@@ -373,6 +376,30 @@ export function TaskDetail({ taskId }: { taskId: string }) {
                   })}
                 </div>
               </Row>
+            ) : null}
+
+            {canAutoIncrease(state, task) ? (
+              <button
+                type="button"
+                aria-pressed={Boolean(task.autoIncreasedOn)}
+                onClick={() => {
+                  void tapFeedback();
+                  updateTask(task.id, {
+                    autoIncreasedOn: task.autoIncreasedOn ? null : autoIncreaseDay(),
+                  });
+                }}
+                className="flex min-h-11 items-center gap-3 text-left"
+              >
+                <Repeat className="size-4 shrink-0 text-muted-foreground" />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-sm">Přidávat samo každý den</span>
+                  <span className="text-xs text-muted-foreground">
+                    V 0:01 přibude {formatNumber(task.step)}
+                    {task.unit ? ` ${task.unit}` : ""}, dokud není hotovo
+                  </span>
+                </span>
+                <SwitchPill on={Boolean(task.autoIncreasedOn)} />
+              </button>
             ) : null}
 
             {/* Odkaz na projekt tu byl zbytečný - vede tam šipka v hlavičce. */}

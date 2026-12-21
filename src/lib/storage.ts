@@ -40,6 +40,10 @@ function normalizeTask(task: Task): Task {
   const tracker = isTracker(task.tracker) ? task.tracker : undefined;
   const mapOffset = isOffset(task.mapOffset) ? task.mapOffset : undefined;
   const progressFrom = isProgressSource(task.progressFrom) ? task.progressFrom : undefined;
+  const autoIncreasedOn =
+    typeof task.autoIncreasedOn === "string" && isValidISODate(task.autoIncreasedOn)
+      ? task.autoIncreasedOn
+      : undefined;
   if (
     target === task.target &&
     current === task.current &&
@@ -47,7 +51,8 @@ function normalizeTask(task: Task): Task {
     weight === task.weight &&
     tracker === task.tracker &&
     mapOffset === task.mapOffset &&
-    progressFrom === task.progressFrom
+    progressFrom === task.progressFrom &&
+    autoIncreasedOn === task.autoIncreasedOn
   ) {
     return task;
   }
@@ -56,9 +61,11 @@ function normalizeTask(task: Task): Task {
   delete next.tracker;
   delete next.mapOffset;
   delete next.progressFrom;
+  delete next.autoIncreasedOn;
   if (tracker) next.tracker = tracker;
   if (mapOffset) next.mapOffset = mapOffset;
   if (progressFrom) next.progressFrom = progressFrom;
+  if (autoIncreasedOn) next.autoIncreasedOn = autoIncreasedOn;
   return next;
 }
 

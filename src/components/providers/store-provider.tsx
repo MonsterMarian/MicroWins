@@ -7,6 +7,7 @@ import { todayISO } from "@/lib/date";
 import { applyDevSeed } from "@/lib/dev-seed";
 import { todoTtlMs } from "@/lib/prefs";
 import { loadState, saveState } from "@/lib/storage";
+import { diffStates } from "@/lib/sync";
 import { connectStore, journalCommit } from "@/lib/sync-runtime";
 import * as blockActions from "@/lib/timeblocks";
 import * as sheetActions from "@/lib/timebox";
@@ -174,19 +175,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const ref = React.useRef(state);
   /* Každá změna jde do deníku synchronizace (bez účtu se nezapíše nic) -
      kromě těch, které přišly ze sítě: ty jdou přes `connectStore` níž. */
-  const commit = React.useCallback((next: MicroWinsState) => {
-    journalCommit(ref.current, next);
+  const replace = React.useCallback((next: MicroWinsState) => {
     ref.current = next;
     setState(next);
   }, []);
+  const commit = React.useCallback(
+    (next: MicroWinsState) => {
+      journalCommit(ref.current, next);
+      replace(next);
+    },
+    [replace],
+  );
 
   React.useEffect(() => {
     // Testovací data z adresy `?seed` - jen ve vývoji, viz lib/dev-seed.ts.
     // Appka mohla být zavřená přes noc - odškrtnuté položky ToDo, kterým
     // mezitím vypršelo, musí být pryč ještě před prvním vykreslením.
     const loaded = todoActions.purgeTodos(applyDevSeed(loadState()), new Date(), ttlRef.current);
-    ref.current = loaded;
-    setState(loaded);
+    replace(projectActions.applyAutoIncrease(loaded));
     setToday(todayISO());
     setHydrated(true);
     // Synchronizace smí sahat na stav až po načtení - dřív by stáhnuté
@@ -194,11 +200,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     connectStore({
       get: () => ref.current,
       replace: (next) => {
-        ref.current = next;
-        setState(next);
+        // Úkol z účtu nese den poslední úpravy, denní přičítání se dopočítá tady.
+        const grown = projectActions.applyAutoIncrease(next);
+        // Server posílá poslední záznam znovu (přesah kurzoru) - beze změny se nekreslí.
+        if (diffStates(ref.current, grown).length > 0) replace(grown);
       },
     });
-  }, []);
+  }, [replace]);
 
   React.useEffect(() => {
     if (hydrated) saveState(state);
@@ -214,6 +222,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setToday(todayISO());
       const purged = todoActions.purgeTodos(ref.current, new Date(), ttlRef.current);
       if (purged !== ref.current) commit(purged);
+      const grown = projectActions.applyAutoIncrease(ref.current);
+      if (grown !== ref.current) replace(grown);
     };
     const id = window.setInterval(tick, 60_000);
     window.addEventListener("focus", tick);
@@ -223,7 +233,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       window.removeEventListener("focus", tick);
       document.removeEventListener("visibilitychange", tick);
     };
-  }, [commit]);
+  }, [commit, replace]);
 
   const api = React.useMemo<StoreApi>(
     () => ({

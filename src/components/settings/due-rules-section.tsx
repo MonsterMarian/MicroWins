@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Section } from "./section";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field, Input, Select, WholeInput } from "@/components/ui/input";
@@ -22,7 +23,6 @@ import {
 } from "@/lib/due-rules";
 import { formatDue } from "@/lib/todos";
 import { createId } from "@/lib/utils";
-import { cn } from "@/lib/utils";
 
 /**
  * Rychlé termíny v ToDo.
@@ -54,18 +54,15 @@ export function DueRulesSection() {
   };
 
   return (
-    <section className="flex flex-col gap-2">
-      <h3 className="text-xs font-medium text-muted-foreground">
-        Rychlé termíny
-      </h3>
+    <Section title="Rychlé termíny">
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-0.5 overflow-hidden rounded-2xl">
         {dueRules.map((rule) => {
           const at = resolveDueRule(rule, now);
           return (
             <div
               key={rule.id}
-              className="flex items-center gap-2 rounded-lg border px-3 py-2 text-left"
+              className="flex items-center gap-1 bg-muted py-2 pl-4 pr-2 text-left"
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">{rule.label}</span>
@@ -76,7 +73,7 @@ export function DueRulesSection() {
               </span>
               <Button
                 variant="ghost"
-                size="icon-sm"
+                size="icon"
                 aria-label={`Upravit ${rule.label}`}
                 className="shrink-0 text-muted-foreground hover:text-foreground"
                 onClick={() => {
@@ -88,7 +85,7 @@ export function DueRulesSection() {
               </Button>
               <Button
                 variant="ghost"
-                size="icon-sm"
+                size="icon"
                 aria-label={`Smazat ${rule.label}`}
                 disabled={dueRules.length <= 1}
                 className="shrink-0 text-muted-foreground hover:text-destructive"
@@ -128,7 +125,7 @@ export function DueRulesSection() {
           onClose={() => setEditing(null)}
         />
       ) : null}
-    </section>
+    </Section>
   );
 }
 
@@ -248,7 +245,7 @@ function RuleDialog({
 
         {/* Náhled je tu proto, že „nejbližší sobota" se nedá spolehlivě
             představit - hlavně v sobotu. */}
-        <div className={cn("rounded-lg border bg-muted/30 px-3 py-2 text-sm")}>
+        <div className="rounded-xl bg-muted px-4 py-3 text-sm">
           <p className="text-xs text-muted-foreground">Teď by vyšlo na</p>
           <p className="tabular mt-0.5 font-medium">{formatDue(at.date, at.time, now)}</p>
         </div>

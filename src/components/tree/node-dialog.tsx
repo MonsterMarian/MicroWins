@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { CheckSquare, FolderPlus, Gauge, Star } from "lucide-react";
+import { Choice } from "@/components/ui/choice";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { IconField } from "@/components/ui/icon-picker";
@@ -12,7 +13,7 @@ import { formatDate } from "@/lib/date";
 import { formatMetricLabel, hasPlaceholder, onceEntry } from "@/lib/domain";
 import { DEFAULT_FOLDER_ICON } from "@/lib/icons";
 import type { Aggregation, NodeKind, TreeNode } from "@/lib/types";
-import { cn, UNIT_MAX_LENGTH } from "@/lib/utils";
+import { UNIT_MAX_LENGTH } from "@/lib/utils";
 
 /** Rychlá volba u složky - zbytek katalogu je v okně s výběrem. */
 const QUICK_FOLDER_ICONS = [
@@ -152,22 +153,16 @@ export function NodeDialog({
               const Icon = k.icon;
               const active = kind === k.kind;
               return (
-                <button
+                <Choice
                   key={k.kind}
-                  type="button"
+                  active={active}
                   onClick={() => setKind(k.kind)}
-                  aria-pressed={active}
-                  className={cn(
-                    "flex flex-col items-center gap-1 rounded-lg border p-2.5 text-center transition-colors",
-                    active
-                      ? "border-foreground/40 bg-accent"
-                      : "text-muted-foreground hover:bg-accent/50",
-                  )}
+                  className="flex flex-col items-center gap-1 text-center"
                 >
-                  <Icon className="size-4" />
-                  <span className="text-xs font-medium">{k.label}</span>
-                  <span className="text-[10px] leading-tight text-muted-foreground">{k.hint}</span>
-                </button>
+                  <Icon className="size-5" />
+                  <span className="text-sm font-semibold">{k.label}</span>
+                  <span className="text-xs leading-tight text-muted-foreground">{k.hint}</span>
+                </Choice>
               );
             })}
           </div>
@@ -233,7 +228,7 @@ export function NodeDialog({
               </Field>
             </div>
 
-            <div className="rounded-lg border bg-muted/40 p-3 text-sm">
+            <div className="rounded-xl bg-muted p-4 text-sm">
               <p className="text-xs text-muted-foreground">Ukázka zápisu s hodnotou 4:</p>
               <p className="mt-1 font-medium">
                 {name.trim() ? formatMetricLabel(name, 4, unit.trim() || undefined) : "—"}
@@ -270,7 +265,7 @@ export function NodeDialog({
         ) : null}
 
         {kind === "check" ? (
-          <p className="rounded-lg border bg-muted/40 p-3 text-xs text-muted-foreground">
+          <p className="rounded-xl bg-muted p-4 text-xs text-muted-foreground">
             Ve stromu se pak jen zaškrtává. Každý odškrtnutý den je microwin, i když
             dohnaný zpětně - buď se to ten den stalo, nebo ne.
           </p>

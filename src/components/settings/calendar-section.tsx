@@ -3,7 +3,8 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
-import { SwitchPill } from "@/components/ui/switch-pill";
+import { SwitchRow } from "@/components/ui/switch-row";
+import { Section } from "./section";
 import { useStore } from "@/components/providers/store-provider";
 import { setPrefs, usePrefs } from "@/components/providers/use-prefs";
 import { useToast } from "@/components/providers/toast-provider";
@@ -28,7 +29,6 @@ import {
 import { todayISO } from "@/lib/date";
 import { isNative } from "@/lib/native";
 import { deviceId } from "@/lib/sync-runtime";
-import { cn } from "@/lib/utils";
 
 /** Kde je nejnovější APK - kalendář potřebuje nativní pluginy, OTA je nepřinese. */
 const RELEASES_URL = "https://github.com/MonsterMarian/MicroWins/releases/latest";
@@ -67,21 +67,18 @@ export function CalendarSection() {
   if (!calendarAvailable()) {
     if (!isNative()) return null;
     return (
-      <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground">
-          Kalendář
-        </h3>
+      <Section title="Kalendář">
         <p className="px-1 text-xs text-muted-foreground">
           Propojení s Google kalendářem potřebuje novější verzi aplikace - aktualizace přes
           internet ji nepřinese. Stáhni a nainstaluj nové APK, data zůstanou.
         </p>
         <a
           href={RELEASES_URL}
-          className="self-start rounded-md border px-3 py-1.5 text-xs font-medium hover:bg-accent"
+          className="inline-flex h-10 items-center self-start rounded-lg bg-secondary px-4 text-sm font-semibold hover:bg-accent"
         >
           Stáhnout nové APK
         </a>
-      </section>
+      </Section>
     );
   }
 
@@ -114,45 +111,28 @@ export function CalendarSection() {
 
   if (calendars === null) {
     return (
-      <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground">
-          Kalendář
-        </h3>
+      <Section title="Kalendář">
         <Button size="sm" variant="outline" className="self-start" onClick={() => void allow()}>
           Propojit s kalendářem v telefonu
         </Button>
         <p className="px-1 text-xs text-muted-foreground">
           Schůzky z Google kalendáře se ukážou v time boxu a bloky se dají zapisovat zpátky.
         </p>
-      </section>
+      </Section>
     );
   }
 
   return (
-    <section className="flex flex-col gap-2">
-      <h3 className="text-xs font-medium text-muted-foreground">
-        Kalendář
-      </h3>
+    <Section title="Kalendář">
 
-      <button
-        type="button"
-        onClick={() => setCalendarSettings({ read: !read })}
-        aria-pressed={read}
-        className={cn(
-          "flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors",
-          read ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-        )}
-      >
-        <span className="min-w-0">
-          <span className="block text-sm font-medium">Ukazovat schůzky v time boxu</span>
-          <span className="block text-xs text-muted-foreground">
-            {read
-              ? "Události z kalendářů v telefonu jsou v mřížce ztlumeně."
-              : "Mřížka ukazuje jen tvoje bloky."}
-          </span>
-        </span>
-        <SwitchPill on={read} />
-      </button>
+      <SwitchRow
+        on={read}
+        onToggle={() => setCalendarSettings({ read: !read })}
+        title="Ukazovat schůzky v time boxu"
+        hint={
+          read ? "Události z kalendářů v telefonu jsou v mřížce ztlumeně." : "Mřížka ukazuje jen tvoje bloky."
+        }
+      />
 
       <label className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-muted-foreground">Bloky a ToDo propojit s</span>
@@ -176,7 +156,7 @@ export function CalendarSection() {
       </label>
 
       {elsewhere ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed px-3 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted px-4 py-3 text-xs">
           <span className="min-w-0 flex-1 text-muted-foreground">
             Propojení teď běží na jiném telefonu. Dva najednou by si kalendář přetahovaly,
             proto tady stojí.
@@ -200,7 +180,7 @@ export function CalendarSection() {
         Google kalendáři založ vlastní, třeba MicroWins. Po přepnutí jinam se zrcadlo ze starého
         kalendáře smaže.
       </p>
-    </section>
+    </Section>
   );
 }
 
@@ -215,7 +195,7 @@ function ConflictList({ conflicts }: { conflicts: PendingConflict[] }) {
         return (
           <div
             key={`${conflict.key}-${conflict.field}`}
-            className="flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-xs"
+            className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted px-4 py-3 text-xs"
           >
             <span className="min-w-0 flex-1">
               <span className="block font-medium">{text.title}</span>

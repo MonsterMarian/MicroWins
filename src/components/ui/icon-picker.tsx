@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Search, X } from "lucide-react";
+import { TabPill, TabPills } from "@/components/ui/tab-pills";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -100,29 +101,18 @@ export function IconPicker({
       className="sm:max-w-lg"
     >
       <div className="flex flex-col gap-3">
-        <div className="flex gap-1 rounded-lg bg-muted/60 p-1">
+        <TabPills active={tab} className="bg-muted">
           {(
             [
               { id: "emoji", label: "Emoji" },
               { id: "lucide", label: "Kreslené" },
             ] as const
           ).map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              aria-pressed={tab === t.id}
-              className={cn(
-                "flex-1 rounded-md px-3 py-1.5 text-sm transition-colors",
-                tab === t.id
-                  ? "bg-card font-medium shadow-sm"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
+            <TabPill key={t.id} active={tab === t.id} onClick={() => setTab(t.id)}>
               {t.label}
-            </button>
+            </TabPill>
           ))}
-        </div>
+        </TabPills>
 
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -170,10 +160,8 @@ export function IconPicker({
                         aria-label={item.keywords.split(" ")[0]}
                         title={item.keywords}
                         className={cn(
-                          "grid aspect-square place-items-center rounded-md border text-lg transition-colors",
-                          active
-                            ? "border-progress bg-progress-muted"
-                            : "border-transparent hover:bg-accent",
+                          "grid aspect-square place-items-center rounded-xl text-lg transition-colors",
+                          active ? "bg-muted ring-2 ring-inset ring-primary" : "hover:bg-accent",
                         )}
                       >
                         <EntityIcon icon={ref} />
@@ -212,23 +200,23 @@ export function IconField({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="grid size-11 shrink-0 place-items-center rounded-md border border-progress bg-progress-muted text-xl"
+          className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-xl ring-2 ring-inset ring-primary"
           aria-label="Vybrat ikonu"
         >
           <EntityIcon icon={value} size="lg" />
         </button>
 
         {quick?.length ? (
-          <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+          <div className="flex h-9 min-w-0 flex-1 flex-wrap gap-1 overflow-hidden">
             {quick
               .filter((q) => q !== value)
-              .slice(0, 6)
+              .slice(0, 5)
               .map((q) => (
                 <button
                   key={q}
                   type="button"
                   onClick={() => onChange(q)}
-                  className="grid size-9 place-items-center rounded-md border text-lg transition-colors hover:bg-accent"
+                  className="grid size-9 place-items-center rounded-lg bg-muted text-lg transition-colors hover:bg-accent"
                   aria-label={`Ikona ${q}`}
                 >
                   <EntityIcon icon={q} />
@@ -237,8 +225,15 @@ export function IconField({
           </div>
         ) : null}
 
-        <Button variant="ghost" size="sm" className="ml-auto shrink-0" onClick={() => setOpen(true)}>
-          Všechny ikony
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Všechny ikony"
+          title="Všechny ikony"
+          className="ml-auto shrink-0"
+          onClick={() => setOpen(true)}
+        >
+          <Search />
         </Button>
       </div>
 

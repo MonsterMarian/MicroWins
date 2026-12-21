@@ -68,7 +68,7 @@ export function MilestonesSection({ projectId }: { projectId: string }) {
                   aria-label={`Milník ${m.name}`}
                   onClick={() => toggleMilestoneDone(m.id)}
                   className={cn(
-                    "grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors",
+                    "grid size-6 shrink-0 place-items-center rounded-[8px] border-2 transition-colors",
                     checked
                       ? "border-progress bg-progress text-progress-foreground"
                       : "border-border hover:border-progress/60",

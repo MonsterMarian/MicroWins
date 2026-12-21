@@ -7,7 +7,15 @@ import { cn } from "@/lib/utils";
  * Podklad záložek: pilulka pod aktivní záložkou, která na novou přejede.
  * Aktivní záložku pozná podle `data-active="true"`.
  */
-export function TabPills({ active, children }: { active: string; children: React.ReactNode }) {
+export function TabPills({
+  active,
+  className,
+  children,
+}: {
+  active: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [pill, setPill] = React.useState<{ left: number; width: number } | null>(null);
 
@@ -21,14 +29,15 @@ export function TabPills({ active, children }: { active: string; children: React
       setPill({ left, width: tab.offsetWidth });
     };
     measure();
-    // Šířka záložek se změní i po načtení písma a po přeskládání.
+    // Písmo se načte až po prvním změření a změní šířku záložek, ne nutně celého podkladu.
     const observer = new ResizeObserver(measure);
     observer.observe(box);
+    box.querySelectorAll("[data-active]").forEach((tab) => observer.observe(tab));
     return () => observer.disconnect();
   }, [active, children]);
 
   return (
-    <div ref={ref} className="relative w-max min-w-full rounded-2xl bg-card p-1">
+    <div ref={ref} className={cn("relative flex w-max min-w-full rounded-2xl bg-card p-1", className)}>
       {pill ? (
         <span
           aria-hidden
@@ -50,10 +59,10 @@ export function TabPill({
     <button
       type="button"
       data-active={active}
-      aria-pressed={active}
+      {...(props.role === "tab" ? { "aria-selected": active } : { "aria-pressed": active })}
       className={cn(
-        "relative h-10 flex-1 whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold transition-colors duration-200",
-        active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+        "relative inline-flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold transition-colors duration-200",
+        active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground [&_svg]:size-4",
         className,
       )}
       {...props}

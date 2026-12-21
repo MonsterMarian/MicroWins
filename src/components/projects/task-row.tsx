@@ -55,11 +55,11 @@ export function TaskRow({
   return (
     <Link
       href={`/tasks?id=${task.id}`}
-      className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-accent/50 active:bg-accent"
+      className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/50 active:bg-accent"
     >
       <span
         className={cn(
-          "relative grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-base transition-colors",
+          "relative grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-base transition-colors",
           done && "bg-progress-muted/60",
         )}
       >
@@ -74,14 +74,15 @@ export function TaskRow({
       <span className="min-w-0 flex-1">
         <span
           className={cn(
-            "block truncate text-sm",
+            "block truncate text-base font-medium",
             done && "text-muted-foreground line-through",
           )}
         >
           {task.name}
         </span>
+        {binary ? null : <ProgressBar value={percent} className="my-1.5" />}
         {!compact ? (
-          <span className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+          <span className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
             {/* Řádek říká totéž co detail: čísla, podúkoly, nebo obojí. */}
             {binary ? null : (
               <span className="tabular line-clamp-2">
@@ -94,12 +95,12 @@ export function TaskRow({
             )}
             {task.dueDate ? (
               <span className={cn(overdue && "text-destructive")}>
-                {binary ? "" : "· "}termín {formatDate(task.dueDate)}
+                termín {formatDate(task.dueDate)}
               </span>
             ) : null}
-            {showProject ? <span>· {showProject}</span> : null}
+            {showProject ? <span>{showProject}</span> : null}
             {deltaToday > 0.05 ? (
-              <span className="text-progress font-medium">· +{formatTenth(deltaToday)} % dnes</span>
+              <span className="text-progress font-medium">+{formatTenth(deltaToday)} % dnes</span>
             ) : null}
           </span>
         ) : null}
@@ -115,20 +116,14 @@ export function TaskRow({
           {done ? "hotovo" : "nehotovo"}
         </span>
       ) : (
-        <>
-          <span className="block w-16 shrink-0 sm:w-28">
-            <ProgressBar value={percent} size="lg" />
-          </span>
-
-          <AnimatedPercent
-            value={percent}
-            format={displayPercent}
-            className={cn(
-              "w-11 shrink-0 text-right text-sm font-semibold",
-              done ? "text-progress" : "text-progress-muted-foreground",
-            )}
-          />
-        </>
+        <AnimatedPercent
+          value={percent}
+          format={displayPercent}
+          className={cn(
+            "min-w-12 shrink-0 text-right text-base font-bold",
+            done ? "text-progress" : "text-progress-muted-foreground",
+          )}
+        />
       )}
 
       {/* Šipka místo zmizelého zaškrtávátka - řádek tím říká, že vede dál. */}

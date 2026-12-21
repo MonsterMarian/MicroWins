@@ -77,7 +77,7 @@ export function MilestonesDialog({
               const checked = m.doneAt !== null;
               const tasks = state.tasks.filter((t) => t.milestoneId === m.id).length;
               return (
-                <li key={m.id} className="flex items-start gap-2 rounded-lg border p-2.5">
+                <li key={m.id} className="flex items-start gap-2 rounded-2xl bg-muted p-3">
                   <button
                     type="button"
                     role="checkbox"
@@ -85,10 +85,10 @@ export function MilestonesDialog({
                     aria-label={`Milník ${m.name}`}
                     onClick={() => toggleMilestoneDone(m.id)}
                     className={cn(
-                      "mt-1 grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors",
+                      "mt-1 grid size-6 shrink-0 place-items-center rounded-[8px] border-2 transition-colors",
                       checked
                         ? "border-progress bg-progress text-progress-foreground"
-                        : "border-border hover:border-progress/60",
+                        : "border-muted-foreground/40 hover:border-progress/60",
                     )}
                   >
                     {checked ? <Check className="size-4" /> : null}

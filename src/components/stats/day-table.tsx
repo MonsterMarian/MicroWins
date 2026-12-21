@@ -51,11 +51,11 @@ export function MonthStrip() {
             key={d.date}
             ref={d.date === today ? todayTile : undefined}
             className={cn(
-              "flex min-w-9 flex-1 flex-col items-center gap-0.5 rounded-md border p-1.5",
-              d.count > 0 ? "border-win/40 bg-win-muted/50" : "bg-muted/30",
+              "flex min-w-9 flex-1 flex-col items-center gap-0.5 rounded-xl px-1.5 py-2",
+              d.count > 0 ? "bg-win-muted text-win-muted-foreground" : "bg-card",
               // Dny, které teprve přijdou, drží místo, ale netváří se jako propásnuté.
-              d.future && "border-dashed bg-transparent opacity-50",
-              d.date === today && "ring-1 ring-foreground/30",
+              d.future && "bg-transparent opacity-50",
+              d.date === today && "ring-2 ring-inset ring-primary",
             )}
             title={`${formatDate(d.date)} · ${d.count}`}
           >

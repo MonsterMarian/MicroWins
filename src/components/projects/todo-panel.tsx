@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Check, Clock3, Pencil, Plus, Trash2 } from "lucide-react";
+import { Check, Clock3, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { ActionSheet } from "@/components/ui/action-sheet";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/input";
@@ -35,8 +36,8 @@ import { cn, plural } from "@/lib/utils";
  * Obrazovka umí pět věcí: napsat, odškrtnout, přepsat, smazat a - když je to
  * potřeba - přidat termín. Termín je schválně **až šestý krok**: v poli nahoře
  * není, protože seznam na dnešek se píše Enterem za Enterem a políčko s datem
- * by ten rytmus rozbilo. Kdo termín chce, ťukne na hodinky v řádku hotové
- * položky.
+ * by ten rytmus rozbilo. Kdo termín chce, přidá ho z nabídky „⋯“
+ * v řádku hotové položky.
  *
  * Odškrtnutá položka klesne pod otevřené a pod textem jí ubývá vlasový pruh.
  * Vedle něj stojí tichá poznámka "zmizí za 5 h" - jedna věta bez odpočtu a bez
@@ -80,8 +81,9 @@ export function TodoPanel() {
           maxLength={TODO_MAX_LENGTH}
           autoComplete="off"
           aria-label="Nová položka"
+          className="bg-card"
         />
-        <Button type="submit" disabled={text.trim().length === 0} className="shrink-0">
+        <Button type="submit" disabled={text.trim().length === 0} className="h-11 shrink-0">
           <Plus /> Přidat
         </Button>
       </form>
@@ -163,6 +165,7 @@ function TodoRow({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
   const [editing, setEditing] = React.useState(false);
   const [draft, setDraft] = React.useState(todo.text);
   const [dueOpen, setDueOpen] = React.useState(false);
+  const [menuOpen, setMenuOpen] = React.useState(false);
 
   const commit = () => {
     setEditing(false);
@@ -192,7 +195,7 @@ function TodoRow({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
   };
 
   return (
-    <div className="relative flex items-center gap-1.5 px-3 py-2 transition-colors hover:bg-accent/50">
+    <div className="relative flex items-center gap-1 py-1 pl-3 pr-1 transition-colors hover:bg-accent/50">
       {/* Celý levý blok je zaškrtávátko a text v jednom tlačítku: na telefonu
           se míří prstem a políčko 16 px vedle textu je zbytečně malý terč. */}
       <button
@@ -200,7 +203,7 @@ function TodoRow({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
         onClick={onToggle}
         aria-pressed={done}
         aria-label={done ? `Vrátit zpět: ${todo.text}` : `Hotovo: ${todo.text}`}
-        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-md py-1 pl-1 pr-1 text-left"
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-md py-2.5 pl-1 pr-1 text-left"
       >
         <span
           className={cn(
@@ -214,7 +217,7 @@ function TodoRow({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
         {editing ? null : (
           <span
             className={cn(
-              "min-w-0 flex-1 truncate text-sm",
+              "line-clamp-2 min-w-0 flex-1 break-words text-base leading-snug",
               done && "text-muted-foreground line-through",
             )}
             title={todo.text}
@@ -245,34 +248,47 @@ function TodoRow({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
 
       {/* Termín má smysl jen u toho, co ještě čeká; u hotové položky sedí na
           jeho místě poznámka o mazání. */}
-      {done ? <ExpiryNote todo={todo} ttlMs={ttlMs} /> : <DueButton todo={todo} onOpen={() => setDueOpen(true)} />}
-
-      {editing ? null : (
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Přepsat"
-          title="Přepsat"
-          className="shrink-0 text-muted-foreground hover:text-foreground"
-          onClick={() => {
-            setDraft(todo.text);
-            setEditing(true);
-          }}
-        >
-          <Pencil />
-        </Button>
-      )}
+      {done ? (
+        <ExpiryNote todo={todo} ttlMs={ttlMs} />
+      ) : todo.dueDate ? (
+        <DueButton todo={todo} onOpen={() => setDueOpen(true)} />
+      ) : null}
 
       <Button
         variant="ghost"
-        size="icon-sm"
-        aria-label="Smazat"
-        title="Smazat"
-        className="shrink-0 text-muted-foreground hover:text-destructive"
-        onClick={onDelete}
+        size="icon"
+        aria-label={`Akce: ${todo.text}`}
+        className="size-11 shrink-0 text-muted-foreground"
+        onClick={() => setMenuOpen(true)}
       >
-        <Trash2 />
+        <MoreHorizontal />
       </Button>
+
+      <ActionSheet
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        title={todo.text}
+        actions={[
+          ...(done
+            ? []
+            : [
+                {
+                  label: todo.dueDate ? "Změnit termín" : "Přidat termín",
+                  icon: Clock3,
+                  run: () => setDueOpen(true),
+                },
+              ]),
+          {
+            label: "Přepsat",
+            icon: Pencil,
+            run: () => {
+              setDraft(todo.text);
+              setEditing(true);
+            },
+          },
+          { label: "Smazat", icon: Trash2, run: onDelete, destructive: true },
+        ]}
+      />
 
       {done ? <ExpiryBar todo={todo} ttlMs={ttlMs} /> : null}
 
@@ -282,8 +298,7 @@ function TodoRow({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
 }
 
 /**
- * Hodinky v řádku. Bez termínu jsou to jen šedé hodinky, které jde přehlédnout;
- * s termínem se z nich stane štítek "dnes 14:00". Propadlý termín zčervená,
+ * Štítek termínu v řádku: "dnes 14:00". Propadlý termín zčervená,
  * termín do hodiny ztmavne - a nic víc se neděje, žádné vykřičníky.
  */
 function DueButton({ todo, onOpen }: { todo: Todo; onOpen: () => void }) {
@@ -295,35 +310,17 @@ function DueButton({ todo, onOpen }: { todo: Todo; onOpen: () => void }) {
     return () => window.clearInterval(id);
   }, [todo.dueDate]);
 
-  if (!todo.dueDate) {
-    return (
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label="Přidat termín"
-        title="Přidat termín"
-        className="shrink-0 text-muted-foreground/50 hover:text-foreground"
-        onClick={onOpen}
-      >
-        <Clock3 />
-      </Button>
-    );
-  }
-
   const overdue = isTodoOverdue(todo, now);
   const soon = isTodoDueSoon(todo, now);
 
-  /* Nastavený termín ztratí hodinky: štítek s časem si ikonu vedle sebe
-     nepotřebuje sáhnout a v úzkém řádku je každých šestnáct pixelů znát
-     na textu položky. */
   return (
     <button
       type="button"
       onClick={onOpen}
       aria-label={`Termín: ${formatTodoDue(todo, now)}`}
       className={cn(
-        "tabular shrink-0 rounded-full px-2 py-1 text-[11px] transition-colors",
-        "bg-muted/60 hover:bg-accent",
+        "tabular shrink-0 min-h-9 rounded-full px-3 text-xs font-medium transition-colors",
+        "bg-muted hover:bg-accent",
         overdue ? "text-destructive" : soon ? "text-foreground" : "text-muted-foreground",
       )}
     >
@@ -435,10 +432,10 @@ function DueDialog({
                   key={rule.id}
                   type="button"
                   onClick={() => pick(at.date, at.time)}
-                  className="flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-left transition-colors hover:bg-accent/60 active:bg-accent"
+                  className="flex flex-col gap-0.5 rounded-xl bg-muted px-4 py-3 text-left transition-colors hover:bg-accent active:bg-accent"
                 >
                   <span className="truncate text-sm">{rule.label}</span>
-                  <span className="tabular truncate text-[11px] text-muted-foreground/70">
+                  <span className="tabular truncate text-xs text-muted-foreground">
                     {formatDue(at.date, at.time, now)}
                   </span>
                 </button>
@@ -468,7 +465,7 @@ function ExpiryNote({ todo, ttlMs }: { todo: Todo; ttlMs: number }) {
   if (left === null) return null;
 
   return (
-    <span className="shrink-0 px-1 text-[11px] text-muted-foreground/70">
+    <span className="shrink-0 px-1 text-xs text-muted-foreground">
       zmizí {formatRemaining(left)}
     </span>
   );

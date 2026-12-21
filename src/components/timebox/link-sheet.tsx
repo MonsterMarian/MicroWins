@@ -65,7 +65,7 @@ export function LinkSheet({
   return (
     <BottomSheet open={text !== null && text !== ""} onClose={onClose} title={title} description="Tahle věc je na více místech listu.">
       <div className="flex flex-col gap-4 pb-1">
-        <ul className="flex flex-col gap-1.5 rounded-lg border p-3 text-sm">
+        <ul className="flex flex-col gap-1.5 rounded-xl bg-muted p-4 text-sm">
           {places.dumpLines.length > 0 ? (
             <Place icon={Brain} label="Brain dump" />
           ) : null}
@@ -91,7 +91,7 @@ export function LinkSheet({
             <X />
             {HERE[origin]}
           </Action>
-          <Action onClick={removeEverywhere} className="border-destructive/50 text-destructive">
+          <Action onClick={removeEverywhere} className="text-destructive">
             <Trash2 />
             Smazat všude
           </Action>
@@ -125,7 +125,7 @@ function Action({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex h-12 items-center justify-center gap-1.5 rounded-xl border text-sm font-medium transition-colors hover:bg-accent [&_svg]:size-4",
+        "flex h-12 items-center justify-center gap-1.5 rounded-xl bg-muted text-sm font-semibold transition-colors hover:bg-accent [&_svg]:size-4",
         className,
       )}
     >

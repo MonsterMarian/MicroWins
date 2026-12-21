@@ -66,6 +66,14 @@
   --track: oklch(0.34 0.036 255);
 }
 
+/* Panel je ve tmě světlejší než karta, jeho plochy proto o stupeň výš. */
+.dark .mw-raised {
+  --secondary: oklch(0.345 0.038 255);
+  --muted: oklch(0.322 0.036 255);
+  --accent: oklch(0.36 0.04 255);
+  --track: oklch(0.42 0.038 255);
+}
+
 /* Postup je ve výchozím stavu mátový, [data-accent] níž ho umí přebarvit. */
 :root {
   --progress: var(--mint);

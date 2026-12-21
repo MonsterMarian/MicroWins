@@ -153,10 +153,10 @@ export function ProjectAnalytics({ projectId }: { projectId: string }) {
                   </span>
                   <span
                     className={cn(
-                      "tabular inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium",
+                      "tabular inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
                       c.delta > 0
-                        ? "border-progress/40 bg-progress-muted/40 text-progress-muted-foreground"
-                        : "border-destructive/40 text-destructive",
+                        ? "bg-progress-muted text-progress-muted-foreground"
+                        : "bg-destructive/10 text-destructive",
                     )}
                   >
                     {c.delta > 0 ? (

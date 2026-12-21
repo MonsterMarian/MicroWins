@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AlertTriangle, CheckCircle2, ChevronRight } from "lucide-react";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { AnimatedPercent, ProgressBar, type ProgressTone } from "@/components/ui/progress";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { useStore } from "@/components/providers/store-provider";
@@ -49,29 +49,29 @@ export function ProjectRow({ project }: { project: Project }) {
 
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
-          <span className="truncate font-medium">{project.name}</span>
+          <span className="truncate text-base font-medium">{project.name}</span>
           {stats.overdue ? (
             <AlertTriangle className="size-3.5 shrink-0 text-destructive" aria-label="Po termínu" />
           ) : null}
         </span>
+        <ProgressBar value={stats.percent} tone={PACE_TONE[status]} className="my-1.5" />
         <span className="block truncate text-xs text-muted-foreground">
-          {formatDate(project.startDate)}
-          {project.deadline ? ` - ${formatDate(project.deadline)}` : " -"}
-          {stats.daysLeft !== null && !done
-            ? ` · ${daysLeftLabel(stats.daysLeft)}`
-            : ""}
+          {project.deadline
+            ? [
+                stats.daysLeft !== null && !done ? daysLeftLabel(stats.daysLeft) : null,
+                `do ${formatDate(project.deadline)}`,
+              ]
+                .filter(Boolean)
+                .join(", ")
+            : `od ${formatDate(project.startDate)}`}
         </span>
-      </span>
-
-      <span className="block w-16 shrink-0 sm:w-28">
-        <ProgressBar value={stats.percent} size="lg" tone={PACE_TONE[status]} />
       </span>
 
       <AnimatedPercent
         value={stats.percent}
         format={displayPercent}
         className={cn(
-          "w-12 shrink-0 text-right text-sm font-semibold",
+          "min-w-12 shrink-0 text-right text-base font-bold",
           done ? "text-progress" : "text-progress-muted-foreground",
         )}
       />

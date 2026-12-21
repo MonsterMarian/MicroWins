@@ -172,7 +172,7 @@ function DayDetail({
   const count = row?.count ?? 0;
 
   return (
-    <div className="mt-4 rounded-lg border p-4">
+    <div className="mt-4 rounded-xl bg-muted p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium">{formatDate(date)}</span>
         <span className="text-xs text-muted-foreground">

@@ -97,7 +97,7 @@ export function Dialog({
         aria-modal="true"
         aria-label={title}
         className={cn(
-          "animate-in-up relative z-10 w-full bg-popover shadow-lg",
+          "mw-raised animate-in-up relative z-10 w-full bg-popover shadow-lg",
           // Výška je pevná (`h-[100dvh]`), ne minimální. `min-h` totiž nechá
           // panel vyrůst do výšky obsahu - a `overflow-y-auto` pak nemá co
           // odříznout, takže se nikde neroluje a konec nastavení je
@@ -110,14 +110,15 @@ export function Dialog({
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+            <h2 className="text-xl font-bold tracking-tight">{title}</h2>
             {description ? (
               <p className="text-sm text-muted-foreground">{description}</p>
             ) : null}
           </div>
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon"
+            className="-mr-2 -mt-2 size-11 shrink-0"
             aria-label="Zavřít"
             onClick={() => onOpenChange(false)}
           >

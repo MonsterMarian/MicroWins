@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { tickFeedback } from "@/lib/native";
+import { TabPill, TabPills } from "@/components/ui/tab-pills";
 import { cn } from "@/lib/utils";
 import type { TimeboxDrag } from "./use-timebox-drag";
 
@@ -162,24 +163,21 @@ export function SheetPager({
   return (
     <div className="flex flex-col gap-2">
       {/* Přepínač je i cíl tahu: věc podržená nad ním otočí stránku. */}
-      <div role="tablist" className="flex rounded-lg border bg-muted/40 p-0.5 sm:hidden">
-        {labels.map((label, index) => (
-          <button
-            key={label}
-            type="button"
-            role="tab"
-            aria-selected={page === index}
-            data-sheet-page={index}
-            onClick={() => goTo(index)}
-            className={cn(
-              "flex-1 rounded-md py-1.5 text-xs font-medium transition-colors",
-              page === index ? "bg-background text-foreground shadow-sm" : "text-muted-foreground",
-              flipping === index && "bg-primary/15 text-foreground",
-            )}
-          >
-            {label}
-          </button>
-        ))}
+      <div role="tablist" className="sm:hidden">
+        <TabPills active={String(page)}>
+          {labels.map((label, index) => (
+            <TabPill
+              key={label}
+              role="tab"
+              active={page === index}
+              data-sheet-page={index}
+              onClick={() => goTo(index)}
+              className={cn(flipping === index && "bg-primary/15 text-foreground")}
+            >
+              {label}
+            </TabPill>
+          ))}
+        </TabPills>
       </div>
 
       <div

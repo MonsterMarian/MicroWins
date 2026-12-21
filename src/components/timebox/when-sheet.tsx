@@ -14,6 +14,7 @@ import {
 } from "@/lib/timeblocks";
 import { slotChoices, timeboxRows, timeboxSlots } from "@/lib/timebox";
 import type { ISODate } from "@/lib/types";
+import { Chip } from "@/components/ui/choice";
 import { cn } from "@/lib/utils";
 
 /**
@@ -114,7 +115,7 @@ function WhenBody({ request, onPick }: { request: WhenRequest; onPick: (pick: Wh
         <span className="text-xs font-medium text-muted-foreground">Délka</span>
         <div className="flex flex-wrap gap-1.5">
           {DURATION_CHOICES.map((minutes) => (
-            <Chip key={minutes} on={minutes === duration} onClick={() => setDuration(minutes)}>
+            <Chip key={minutes} active={minutes === duration} onClick={() => setDuration(minutes)}>
               {formatLength(minutes)}
             </Chip>
           ))}
@@ -132,7 +133,7 @@ function WhenBody({ request, onPick }: { request: WhenRequest; onPick: (pick: Wh
 
       <div className="flex gap-1.5" role="group" aria-label="Den">
         {days.map((d) => (
-          <Chip key={d} on={d === day} onClick={() => setDay(d)} className="flex-1">
+          <Chip key={d} active={d === day} onClick={() => setDay(d)} className="flex-1">
             {dayLabel(d, today)}
           </Chip>
         ))}
@@ -151,9 +152,9 @@ function WhenBody({ request, onPick }: { request: WhenRequest; onPick: (pick: Wh
               onClick={() => onPick({ date: choice.date, start: choice.start, duration })}
               aria-label={`${formatMinutes(choice.start)}${choice.busy ? ", už tam něco je" : ""}`}
               className={cn(
-                "tabular relative h-11 rounded-lg border text-sm transition-colors active:bg-progress active:text-progress-foreground",
+                "tabular relative h-11 rounded-xl bg-muted text-sm transition-colors active:bg-progress active:text-progress-foreground",
                 choice.start % 60 === 0 ? "font-medium" : "text-muted-foreground",
-                choice.busy && "border-dashed bg-muted/40 text-muted-foreground/60",
+                choice.busy && "bg-transparent text-muted-foreground/70 line-through",
               )}
             >
               {formatMinutes(choice.start)}
@@ -165,32 +166,5 @@ function WhenBody({ request, onPick }: { request: WhenRequest; onPick: (pick: Wh
         </div>
       )}
     </div>
-  );
-}
-
-function Chip({
-  on,
-  onClick,
-  children,
-  className,
-}: {
-  on: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={cn(
-        "tabular h-10 rounded-full border px-3.5 text-sm transition-colors",
-        on ? "border-progress bg-progress font-semibold text-progress-foreground" : "hover:bg-accent",
-        className,
-      )}
-    >
-      {children}
-    </button>
   );
 }

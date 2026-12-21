@@ -3,8 +3,6 @@
 import * as React from "react";
 import {
   Camera,
-  Check,
-  ChevronRight,
   Loader2,
   LogIn,
   LogOut,
@@ -34,7 +32,9 @@ import {
   type SyncStatus,
 } from "@/lib/sync-runtime";
 import { ProgressBar } from "@/components/ui/progress";
-import { SwitchPill } from "@/components/ui/switch-pill";
+import { SwitchGroup, SwitchRow } from "@/components/ui/switch-row";
+import { Chip, Choice } from "@/components/ui/choice";
+import { TabPill, TabPills } from "@/components/ui/tab-pills";
 import { ACCENTS, ADDONS, TODO_TTL_CHOICES, type Accent } from "@/lib/prefs";
 import { timeboxRowCount } from "@/lib/timebox";
 import {
@@ -49,6 +49,7 @@ import {
   setAiProvider,
   type AiProvider,
 } from "@/lib/ai";
+import { Section } from "./settings/section";
 import { DueRulesSection } from "./settings/due-rules-section";
 import { CalendarSection } from "./settings/calendar-section";
 import { formatDuration } from "@/lib/todos";
@@ -86,35 +87,27 @@ export function SettingsDialog({
       */
       className="pb-[calc(33dvh+var(--mw-safe-bottom))]"
     >
-      <div className="flex flex-col gap-5">
-        <div className="flex gap-1 border-b">
+      <div className="flex flex-col gap-6">
+        <TabPills active={activeTab} className="bg-muted">
           {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={cn(
-                "-mb-px border-b-2 px-3 py-2 text-sm transition-colors",
-                activeTab === tab.id
-                  ? "border-foreground font-medium text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground",
-              )}
-            >
+            <TabPill key={tab.id} active={activeTab === tab.id} onClick={() => setActiveTab(tab.id)}>
               {tab.label}
-            </button>
+            </TabPill>
           ))}
-        </div>
+        </TabPills>
 
         {activeTab === "main" ? (
-          <div className="flex flex-col gap-5 animate-in-up">
+          <div className="flex flex-col gap-8 animate-in-up">
             <AccountSection />
           </div>
         ) : activeTab === "appearance" ? (
-          <div className="flex flex-col gap-5 animate-in-up">
+          <div className="flex flex-col gap-8 animate-in-up">
             <Section title="Vzhled">
               <ThemeChoice />
-              <HeaderLogoChoice />
-              <FolderTrophyChoice />
+              <SwitchGroup>
+                <HeaderLogoChoice />
+                <FolderTrophyChoice />
+              </SwitchGroup>
             </Section>
 
             <Section title="Barva postupu" hint="Jantar u microwinů zůstává ve všech případech.">
@@ -122,7 +115,7 @@ export function SettingsDialog({
             </Section>
           </div>
         ) : (
-          <div className="flex flex-col gap-5 animate-in-up">
+          <div className="flex flex-col gap-8 animate-in-up">
             <Section
               title="Addony"
               hint="Vypnutá část zmizí i se svou záložkou; data zůstanou. Appka se otevírá na první záložce zleva - pořadí si přetáhneš přímo v liště nad projekty."
@@ -147,30 +140,13 @@ function FolderTrophyChoice() {
   const { folderTrophy } = usePrefs();
 
   return (
-    <button
-      type="button"
-      onClick={() => setPrefs({ folderTrophy: !folderTrophy })}
-      aria-pressed={folderTrophy}
-      className={cn(
-        "flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors",
-        folderTrophy ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-      )}
-    >
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium">Poháry u složek</span>
-        <span className="block text-xs text-muted-foreground">
-          Místo slova "microwinů" ukáže ikonu poháru. Oranžově se rozsvítí, pokud v daný den přibyl microwin.
-        </span>
-      </span>
-      <div
-        className={cn(
-          "grid size-8 shrink-0 place-items-center rounded-md border",
-          folderTrophy ? "border-foreground/30 bg-background" : "border-transparent bg-background/50",
-        )}
-      >
-        <Trophy className={cn("size-4", folderTrophy ? "text-win" : "text-muted-foreground")} />
-      </div>
-    </button>
+    <SwitchRow
+      on={folderTrophy}
+      onToggle={() => setPrefs({ folderTrophy: !folderTrophy })}
+      title="Poháry u složek"
+      hint="Místo slova „microwinů“ je ikona poháru. Oranžově svítí, když ten den přibyl microwin."
+      icon={<Trophy className={cn("size-5", folderTrophy ? "text-win" : "text-muted-foreground")} />}
+    />
   );
 }
 
@@ -209,8 +185,8 @@ function AccountSection() {
           : undefined
       }
     >
-      <div className="overflow-hidden rounded-lg border">
-        <div className="flex items-center gap-3 px-3 py-2.5">
+      <div className="overflow-hidden rounded-2xl bg-muted">
+        <div className="flex items-center gap-3 px-4 py-3">
           <AvatarButton email={signedIn ? account.email : ""} />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium">
@@ -225,18 +201,6 @@ function AccountSection() {
               {line}
             </span>
           </span>
-          {signedIn ? (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={async () => {
-                await signOut();
-                toast({ tone: "info", title: "Odhlášeno" });
-              }}
-            >
-              <LogOut /> Odhlásit
-            </Button>
-          ) : null}
         </div>
 
         {/* Průběh přenosu i tady - kdo se dívá do Nastavení, chce vidět, kolik zbývá. */}
@@ -247,31 +211,31 @@ function AccountSection() {
         ) : null}
 
         {/* Stejná patička jako u addonů - akce, které se nedělají každý den. */}
-        {signedIn && sync.phase !== "off" && sync.phase !== "checking" ? (
-          <div className="flex items-center gap-1 border-t px-1.5 py-1">
+        {signedIn ? (
+          <div className="flex flex-wrap items-center gap-1 border-t px-1.5 py-1">
             {avatar ? (
               <Button
                 variant="ghost"
                 size="sm"
-                className="order-last ml-auto h-7 px-2 text-muted-foreground"
+                className="order-last ml-auto h-10 px-3 text-muted-foreground"
                 onClick={() => setPrefs({ avatar: null })}
               >
                 Odebrat fotku
               </Button>
             ) : null}
-            {revoked ? (
-              <Button variant="ghost" size="sm" className="h-7 px-2" onClick={() => setRelogin(true)}>
+            {sync.phase === "off" || sync.phase === "checking" ? null : revoked ? (
+              <Button variant="ghost" size="sm" className="h-10 px-3" onClick={() => setRelogin(true)}>
                 <LogIn className="size-3.5" /> Přihlásit
               </Button>
             ) : sync.phase === "needs-adoption" ? (
-              <Button variant="ghost" size="sm" className="h-7 px-2" onClick={reopenAdoption}>
+              <Button variant="ghost" size="sm" className="h-10 px-3" onClick={reopenAdoption}>
                 <Merge className="size-3.5" /> Spojit data s účtem
               </Button>
             ) : (
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 px-2"
+                className="h-10 px-3"
                 disabled={sync.phase === "syncing"}
                 onClick={() => void syncNow()}
               >
@@ -279,6 +243,17 @@ function AccountSection() {
                 Synchronizovat
               </Button>
             )}
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-10 px-3"
+              onClick={async () => {
+                await signOut();
+                toast({ tone: "info", title: "Odhlášeno" });
+              }}
+            >
+              <LogOut /> Odhlásit
+            </Button>
           </div>
         ) : null}
       </div>
@@ -383,59 +358,22 @@ function syncLine(sync: SyncStatus): string {
   }
 }
 
-function Section({
-  title,
-  hint,
-  children,
-}: {
-  title: string;
-  hint?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="flex flex-col gap-2">
-      <h3 className="text-xs font-medium text-muted-foreground">{title}</h3>
-      {children}
-      {hint ? <p className="px-1 text-xs text-muted-foreground">{hint}</p> : null}
-    </section>
-  );
-}
-
 /** Addony - vypínače částí appky. Data vypnutého addonu v účtu zůstávají. */
 function AddonChoice() {
   const { addons } = usePrefs();
 
   return (
-    <div className="flex flex-col gap-2">
-      {ADDONS.map((addon) => {
-        const on = addons[addon.id];
-        return (
-          <div
-            key={addon.id}
-            className={cn(
-              "overflow-hidden rounded-lg border transition-colors",
-              on && "border-foreground/40 bg-accent",
-            )}
-          >
-            <button
-              type="button"
-              onClick={() => setPrefs({ addons: { ...addons, [addon.id]: !on } })}
-              aria-pressed={on}
-              className={cn(
-                "flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors",
-                !on && "hover:bg-accent/50",
-              )}
-            >
-              <span className="min-w-0">
-                <span className="block text-sm font-medium">{addon.label}</span>
-                <span className="block text-xs text-muted-foreground">{addon.hint}</span>
-              </span>
-              <SwitchPill on={on} />
-            </button>
-          </div>
-        );
-      })}
-    </div>
+    <SwitchGroup>
+      {ADDONS.map((addon) => (
+        <SwitchRow
+          key={addon.id}
+          on={addons[addon.id]}
+          onToggle={() => setPrefs({ addons: { ...addons, [addon.id]: !addons[addon.id] } })}
+          title={addon.label}
+          hint={addon.hint}
+        />
+      ))}
+    </SwitchGroup>
   );
 }
 
@@ -550,22 +488,18 @@ function AiKeySection() {
           {AI_PROVIDERS.map((p) => {
             const active = provider === p.id;
             return (
-              <button
+              <Choice
                 key={p.id}
-                type="button"
+                active={active}
                 onClick={() => {
                   setAiProvider(p.id);
                   load(p.id);
                 }}
-                aria-pressed={active}
-                className={cn(
-                  "rounded-lg border px-3 py-1.5 text-left transition-colors",
-                  active ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-                )}
+                className="flex-1 pr-7"
               >
                 <span className="block text-sm font-medium">{p.label}</span>
                 <span className="block text-xs text-muted-foreground">{p.hint}</span>
-              </button>
+              </Choice>
             );
           })}
         </div>
@@ -639,47 +573,26 @@ function TodoExpirySection() {
       title="Mizení v ToDo"
       hint="Odškrtnutá položka zůstane dole pod otevřenými a pak se smaže sama. Do té doby jde vrátit zpět."
     >
-      <button
-        type="button"
-        onClick={() => setPrefs({ todoExpire: !todoExpire })}
-        aria-pressed={todoExpire}
-        className={cn(
-          "flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors",
-          todoExpire ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-        )}
-      >
-        <span className="min-w-0">
-          <span className="block text-sm font-medium">Mazat odškrtnuté</span>
-          <span className="block text-xs text-muted-foreground">
-            {todoExpire
-              ? `Zmizí za ${formatDuration(todoTtlMinutes * 60_000)}.`
-              : "Nic nemizí, mažeš si sám."}
-          </span>
-        </span>
-        <SwitchPill on={todoExpire} />
-      </button>
+      <SwitchRow
+        on={todoExpire}
+        onToggle={() => setPrefs({ todoExpire: !todoExpire })}
+        title="Mazat odškrtnuté"
+        hint={
+          todoExpire ? `Zmizí za ${formatDuration(todoTtlMinutes * 60_000)}.` : "Nic nemizí, mažeš si sám."
+        }
+      />
 
       {todoExpire ? (
         <div className="flex flex-wrap gap-1.5">
-          {TODO_TTL_CHOICES.map((minutes) => {
-            const active = todoTtlMinutes === minutes;
-            return (
-              <button
-                key={minutes}
-                type="button"
-                onClick={() => setPrefs({ todoTtlMinutes: minutes })}
-                aria-pressed={active}
-                className={cn(
-                  "tabular rounded-md border px-3 py-1.5 text-xs transition-colors",
-                  active
-                    ? "border-foreground/40 bg-accent font-medium"
-                    : "text-muted-foreground hover:bg-accent/50",
-                )}
-              >
-                {formatDuration(minutes * 60_000)}
-              </button>
-            );
-          })}
+          {TODO_TTL_CHOICES.map((minutes) => (
+            <Chip
+              key={minutes}
+              active={todoTtlMinutes === minutes}
+              onClick={() => setPrefs({ todoTtlMinutes: minutes })}
+            >
+              {formatDuration(minutes * 60_000)}
+            </Chip>
+          ))}
         </div>
       ) : null}
     </Section>
@@ -701,25 +614,16 @@ function TodoTimeboxLinkSection() {
       title="Propojení s time boxem"
       hint="Otevřené položky ToDo se ukazují v pásu nad listem dne time boxu."
     >
-      <button
-        type="button"
-        onClick={() => setPrefs({ todoInTimebox: !todoInTimebox })}
-        aria-pressed={todoInTimebox}
-        className={cn(
-          "flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors",
-          todoInTimebox ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-        )}
-      >
-        <span className="min-w-0">
-          <span className="block text-sm font-medium">Ukazovat ToDo v time boxu</span>
-          <span className="block text-xs text-muted-foreground">
-            {todoInTimebox
-              ? "Otevřené položky čekají v pásu nad listem dne."
-              : "List dne je čistý - jen to, co si napíšeš sám."}
-          </span>
-        </span>
-        <SwitchPill on={todoInTimebox} />
-      </button>
+      <SwitchRow
+        on={todoInTimebox}
+        onToggle={() => setPrefs({ todoInTimebox: !todoInTimebox })}
+        title="Ukazovat ToDo v time boxu"
+        hint={
+          todoInTimebox
+            ? "Otevřené položky čekají v pásu nad listem dne."
+            : "List dne je čistý - jen to, co si napíšeš sám."
+        }
+      />
     </Section>
   );
 }
@@ -746,25 +650,18 @@ function AccentChoice() {
       {ACCENTS.map((a) => {
         const active = accent === a.id;
         return (
-          <button
+          <Choice
             key={a.id}
-            type="button"
+            active={active}
             onClick={() => setPrefs({ accent: a.id })}
-            aria-pressed={active}
-            className={cn(
-              "flex flex-col gap-2 rounded-lg border px-3 py-2.5 text-left transition-colors",
-              active ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-            )}
+            className="flex flex-col gap-2"
           >
-            <span className="flex items-center gap-2 text-sm">
-              <span className={cn("font-medium", !active && "text-muted-foreground")}>{a.label}</span>
-              {active ? <Check className="ml-auto size-3.5 opacity-60" /> : null}
-            </span>
+            <span className="text-sm font-semibold">{a.label}</span>
             <span className="h-2 w-full overflow-hidden rounded-full bg-track">
               <span className={cn("block h-full w-2/3 rounded-full", SWATCH[a.id])} />
             </span>
             <span className="text-xs text-muted-foreground">{a.hint}</span>
-          </button>
+          </Choice>
         );
       })}
     </div>
@@ -775,28 +672,16 @@ function HeaderLogoChoice() {
   const { headerLogo } = usePrefs();
 
   return (
-    <button
-      type="button"
-      onClick={() => setPrefs({ headerLogo: !headerLogo })}
-      aria-pressed={headerLogo}
-      className={cn(
-        "flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors",
-        headerLogo ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-      )}
-    >
-      <span className="min-w-0">
-        <span className="block text-sm font-medium">Logo v hlavičce</span>
-        <span className="block text-xs text-muted-foreground">
-          Nová ikonka vedle názvu; ikonu appky mění vždy.
-        </span>
-      </span>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={logoImage}
-        alt=""
-        className={cn("size-7 shrink-0 object-contain", !headerLogo && "opacity-40")}
-      />
-    </button>
+    <SwitchRow
+      on={headerLogo}
+      onToggle={() => setPrefs({ headerLogo: !headerLogo })}
+      title="Logo v hlavičce"
+      hint="Nová ikonka vedle názvu; ikonu appky mění vždy."
+      icon={
+        // eslint-disable-next-line @next/next/no-img-element 
+        <img src={logoImage} alt="" className={cn("size-7 object-contain", !headerLogo && "opacity-40")} />
+      }
+    />
   );
 }
 
@@ -804,31 +689,15 @@ function ThemeChoice() {
   /* Ze store, ne z vlastního stavu: téma může přepnout i synchronizace
      z jiného zařízení a volba tu musí sedět. */
   const dark = React.useSyncExternalStore(subscribeTheme, getTheme, getServerTheme) === "dark";
-  const set = (next: boolean) => setTheme(next ? "dark" : "light");
 
   return (
-    <div className="grid grid-cols-2 gap-2">
-      {[
-        { value: true, label: "Tmavé", icon: Moon },
-        { value: false, label: "Světlé", icon: Sun },
-      ].map(({ value, label, icon: Icon }) => (
-        <button
-          key={label}
-          type="button"
-          onClick={() => set(value)}
-          aria-pressed={dark === value}
-          className={cn(
-            "flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition-colors",
-            dark === value
-              ? "border-foreground/40 bg-accent font-medium"
-              : "text-muted-foreground hover:bg-accent/50",
-          )}
-        >
-          <Icon className="size-4" />
-          {label}
-          {dark === value ? <ChevronRight className="ml-auto size-3.5 opacity-40" /> : null}
-        </button>
-      ))}
-    </div>
+    <TabPills active={String(dark)} className="bg-muted">
+      <TabPill active={dark} onClick={() => setTheme("dark")}>
+        <Moon /> Tmavé
+      </TabPill>
+      <TabPill active={!dark} onClick={() => setTheme("light")}>
+        <Sun /> Světlé
+      </TabPill>
+    </TabPills>
   );
 }

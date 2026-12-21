@@ -133,7 +133,7 @@ function ClassicOverview({ onNewProject }: { onNewProject: () => void }) {
     <div className="flex flex-col gap-5">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tiles.map(({ icon: Icon, label, value, hint, accent }) => (
-          <Card key={label} className={cn("p-4", accent && "border-progress/40 bg-progress-muted/30")}>
+          <Card key={label} className={cn("p-4", accent && "bg-progress-muted")}>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <Icon className={cn("size-3.5", accent && "text-progress")} />
               {label}
@@ -284,7 +284,7 @@ function FocusOverview() {
           </div>
 
           {tasks.length > 0 ? (
-            <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/30 p-3">
+            <div className="flex flex-col gap-1.5 rounded-xl bg-muted p-3">
               <p className="text-xs font-medium text-muted-foreground">
                 Co zbývá
               </p>
@@ -481,9 +481,9 @@ function TimelineOverview() {
               <Link href={item.href} className="flex items-center gap-3 px-4 py-2.5 hover:bg-accent/50">
                 <span
                   className={cn(
-                    "grid w-14 shrink-0 place-items-center rounded-lg border py-1 text-center",
-                    overdue && "border-destructive/40 bg-destructive/10",
-                    days === 0 && !item.done && "border-progress/40 bg-progress-muted/30",
+                    "grid w-14 shrink-0 place-items-center rounded-xl bg-muted py-2 text-center",
+                    overdue && "bg-destructive/10",
+                    days === 0 && !item.done && "bg-progress-muted",
                   )}
                 >
                   <span className="tabular text-sm font-semibold leading-none">
@@ -641,7 +641,7 @@ function DeltaBadge({ delta }: { delta: number }) {
       variant="outline"
       className={cn(
         "tabular",
-        delta > 0 ? "border-progress/40 text-progress" : "border-destructive/40 text-destructive",
+        delta > 0 ? "border-transparent bg-progress-muted text-progress-muted-foreground" : "border-transparent bg-destructive/10 text-destructive",
       )}
     >
       {delta > 0 ? "+" : ""}

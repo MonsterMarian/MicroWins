@@ -24,7 +24,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { ActionSheet, type SheetAction } from "@/components/ui/action-sheet";
 import { Burst } from "@/components/ui/burst";
 import { Dialog } from "@/components/ui/dialog";
 import { HoldButton } from "@/components/ui/hold-button";
@@ -417,30 +417,16 @@ function NodeMenu({
   onSettings: (node: TreeNode) => void;
   onDelete: (node: TreeNode) => void;
 }) {
-  const actions = [
-    { label: "Upravit", icon: Pencil, run: onEdit },
-    { label: "Přesunout nebo archivovat", icon: Settings2, run: onSettings },
-    { label: "Smazat", icon: Trash2, run: onDelete, destructive: true },
-  ];
+  const actions: SheetAction[] = node
+    ? [
+        { label: "Upravit", icon: Pencil, run: () => onEdit(node) },
+        { label: "Přesunout nebo archivovat", icon: Settings2, run: () => onSettings(node) },
+        { label: "Smazat", icon: Trash2, run: () => onDelete(node), destructive: true },
+      ]
+    : [];
 
   return (
-    <BottomSheet open={node !== null} onClose={onClose} title={node?.name ?? ""}>
-      <div className="flex flex-col gap-1">
-        {actions.map(({ label, icon: Icon, run, destructive }) => (
-          <Button
-            key={label}
-            variant="ghost"
-            className={cn("h-14 justify-start gap-3 px-3 text-base", destructive && "text-destructive")}
-            onClick={() => {
-              if (node) run(node);
-              onClose();
-            }}
-          >
-            <Icon className="size-5" /> {label}
-          </Button>
-        ))}
-      </div>
-    </BottomSheet>
+    <ActionSheet open={node !== null} onClose={onClose} title={node?.name ?? ""} actions={actions} />
   );
 }
 
@@ -784,7 +770,7 @@ function FolderSettingsDialog({ node, onClose }: { node: TreeNode; onClose: () =
         </Field>
 
         {targets.length === 0 ? (
-          <p className="rounded-lg border bg-muted/40 p-3 text-xs text-muted-foreground">
+          <p className="rounded-xl bg-muted p-4 text-xs text-muted-foreground">
             Jiná složka, kam by šla přesunout, zatím není - vlastní podsložky to logicky
             nemůžou být.
           </p>
@@ -792,7 +778,7 @@ function FolderSettingsDialog({ node, onClose }: { node: TreeNode; onClose: () =
 
         {/* Archivace vedle přesunu: obojí je "kam s tím", jen archiv je pryč
             ze stromu. Mazání zůstává v koši na řádku - to je nevratné. */}
-        <div className="flex flex-col gap-2 rounded-lg border bg-muted/40 p-3">
+        <div className="flex flex-col gap-2 rounded-xl bg-muted p-4">
           <p className="text-xs text-muted-foreground">
             {node.kind === "category"
               ? "Archivace schová složku i s obsahem. Záznamy a microwiny zůstanou ve statistikách - jen se s nimi přestane pracovat."
@@ -852,7 +838,7 @@ function DeleteDialog({
         </>
       }
     >
-      <ul className="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3 text-sm">
+      <ul className="flex flex-col gap-1 rounded-xl bg-muted p-4 text-sm">
         <li>
           {nodes} {plural(nodes, "vnořený uzel", "vnořené uzly", "vnořených uzlů")}
         </li>
@@ -890,7 +876,7 @@ function FolderSelectTree({
   };
 
   return (
-    <div className="flex flex-col rounded-md border border-input bg-background overflow-hidden max-h-[40vh] overflow-y-auto">
+    <div className="flex flex-col rounded-xl bg-muted overflow-hidden max-h-[40vh] overflow-y-auto">
       <button
         type="button"
         onClick={() => onChange("")}

@@ -89,7 +89,7 @@ function CaptureBody({ date, onClose }: { date: ISODate; onClose: () => void }) 
           enterKeyHint="enter"
           aria-label="Nový řádek brain dumpu"
           placeholder="Co se honí hlavou"
-          className="h-12 min-w-0 flex-1 rounded-xl border bg-background px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-12 min-w-0 flex-1 rounded-xl bg-muted px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         <button
           type="submit"
@@ -102,7 +102,7 @@ function CaptureBody({ date, onClose }: { date: ISODate; onClose: () => void }) 
       </form>
 
       {added.length > 0 ? (
-        <ul className="flex flex-col divide-y rounded-xl border text-sm">
+        <ul className="flex flex-col divide-y rounded-xl bg-muted text-sm">
           {added.map((item) => (
             <li key={item.id} className="flex items-center gap-2 px-3 py-2">
               <span className="min-w-0 flex-1 truncate">{item.text}</span>
@@ -117,7 +117,7 @@ function CaptureBody({ date, onClose }: { date: ISODate; onClose: () => void }) 
       <button
         type="button"
         onClick={onClose}
-        className="h-11 rounded-xl border text-sm font-medium hover:bg-accent"
+        className="h-12 rounded-xl bg-muted text-sm font-semibold transition-colors hover:bg-accent"
       >
         Hotovo
       </button>

@@ -2,13 +2,15 @@
 
 import * as React from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
+import { SwitchRow } from "@/components/ui/switch-row";
+import { TabPill, TabPills } from "@/components/ui/tab-pills";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field, Input, Textarea } from "@/components/ui/input";
 import { useStore } from "@/components/providers/store-provider";
 import { displayPercent, subtasksOf, taskPercent, trackerOf } from "@/lib/projects";
 import type { Task, TaskTracker } from "@/lib/types";
-import { cn, NUMBER_MAX, plural } from "@/lib/utils";
+import { NUMBER_MAX, plural } from "@/lib/utils";
 
 /**
  * Úprava buňky mapy atomů: nadpis, co je v nadpisu a popis.
@@ -133,47 +135,24 @@ function EditorForm({
             </p>
           ) : (
             <>
-              <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1" role="radiogroup">
+              <TabPills active={tracker} className="bg-muted">
                 {TRACKERS.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={tracker === t.id}
-                    onClick={() => setTracker(t.id)}
-                    className={cn(
-                      "rounded-md py-1.5 text-xs transition-colors",
-                      tracker === t.id
-                        ? "bg-background font-medium shadow-sm"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
+                  <TabPill key={t.id} active={tracker === t.id} onClick={() => setTracker(t.id)}>
                     {t.label}
-                  </button>
+                  </TabPill>
                 ))}
-              </div>
+              </TabPills>
               <p className="text-xs text-muted-foreground">
                 {TRACKERS.find((t) => t.id === tracker)?.hint}
               </p>
 
               {tracker === "check" ? (
-                <button
-                  type="button"
-                  onClick={() => setDone((v) => !v)}
-                  aria-pressed={done}
-                  className={cn(
-                    "flex items-center justify-between rounded-lg border px-3 py-2 text-sm transition-colors",
-                    done ? "border-progress/60 bg-progress/10" : "hover:bg-accent/50",
-                  )}
-                >
-                  {done ? "Hotovo" : "Ještě ne"}
-                  <span className="tabular text-xs text-muted-foreground">{done ? 100 : 0} %</span>
-                </button>
+                <SwitchRow on={done} onToggle={() => setDone((v) => !v)} title={done ? "Hotovo" : "Ještě ne"} />
               ) : tracker === "count" ? (
                 <div className="flex items-center gap-2">
                   <Button
                     variant="outline"
-                    size="icon-sm"
+                    size="icon"
                     aria-label="Ubrat"
                     onClick={() => setCurrent(Math.max(0, countCurrent - task.step))}
                   >
@@ -190,7 +169,7 @@ function EditorForm({
                   />
                   <Button
                     variant="outline"
-                    size="icon-sm"
+                    size="icon"
                     aria-label="Přidat"
                     onClick={() => setCurrent(Math.min(countTarget, countCurrent + task.step))}
                   >

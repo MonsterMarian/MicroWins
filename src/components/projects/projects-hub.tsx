@@ -122,6 +122,15 @@ export function ProjectsHub() {
     ? requested
     : (tabs[0]?.id ?? "overview");
 
+  /* Na úzkém telefonu se lišta nevejde - otevřená záložka se do ní dotočí. */
+  const strip = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const active = strip.current?.querySelector('[data-active="true"]')?.getBoundingClientRect();
+    if (!strip.current || !active) return;
+    const view = strip.current.getBoundingClientRect();
+    strip.current.scrollBy({ left: active.left + active.width / 2 - view.left - view.width / 2 });
+  }, [tab]);
+
   /* Prázdná výzva k založení projektu platí jen tam, kde jsou projekty vidět.
      Na ToDo ani v time boxu by zakryla obrazovku, se kterou projekty
      nemají nic společného; atomizér si prázdný stav vysvětluje sám. */
@@ -132,7 +141,7 @@ export function ProjectsHub() {
       {/* Záložek je s addony víc, než se vejde na šířku telefonu - lišta se
           proto posouvá do boku a přes okraje obrazovky, ať se v ní neztratí
           půlka poslední. */}
-      <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+      <div ref={strip} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
         <TabPills active={tab}>
           <SortableList
             axis="x"
@@ -141,7 +150,7 @@ export function ProjectsHub() {
               const hidden = tabOrder.filter((id) => !ids.includes(id));
               setPrefs({ tabOrder: [...ids, ...hidden] as HubTab[] });
             }}
-            className="flex"
+            className="flex flex-1"
           >
             {tabs.map((t) => (
               <SortableItem key={t.id} id={t.id} className="flex flex-1 rounded-xl bg-transparent">
@@ -209,12 +218,12 @@ function ProjectsTab({ onNewProject }: { onNewProject: () => void }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid grid-cols-2 gap-2">
         <Select
           value={filter}
           onChange={(e) => setFilter(e.target.value as ProjectFilter)}
           aria-label="Filtr projektů"
-          className="w-auto"
+          className="bg-card"
         >
           {Object.entries(PROJECT_FILTER_LABEL).map(([value, label]) => (
             <option key={value} value={value}>
@@ -226,7 +235,7 @@ function ProjectsTab({ onNewProject }: { onNewProject: () => void }) {
           value={sort}
           onChange={(e) => setSort(e.target.value as ProjectSort)}
           aria-label="Řazení projektů"
-          className="w-auto"
+          className="bg-card"
         >
           {Object.entries(PROJECT_SORT_LABEL).map(([value, label]) => (
             <option key={value} value={value}>

@@ -221,12 +221,12 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
 
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <CalendarDays className="size-4 text-muted-foreground" />
-            <span className="rounded-md border px-2 py-1 text-xs">
+            <span className="rounded-full bg-muted px-3 py-1.5 text-xs">
               {formatDate(project.startDate)}
             </span>
             <span className="text-muted-foreground">-</span>
             {project.deadline ? (
-              <span className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1.5 text-xs">
                 {formatDate(project.deadline)}
                 <button
                   type="button"
@@ -238,7 +238,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
                 </button>
               </span>
             ) : (
-              <label className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs text-muted-foreground">
+              <label className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1.5 text-xs text-muted-foreground">
                 Bez deadlinu
                 <Input
                   type="date"

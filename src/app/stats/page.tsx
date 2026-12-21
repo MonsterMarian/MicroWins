@@ -34,18 +34,16 @@ export default function StatsPage() {
       </header>
 
       <TabPills active={section}>
-        <div className="flex">
-          {(
-            [
-              { id: "wins", label: "Microwiny" },
-              { id: "projects", label: "Projekty" },
-            ] as const
-          ).map((t) => (
-            <TabPill key={t.id} active={section === t.id} onClick={() => setSection(t.id)}>
-              {t.label}
-            </TabPill>
-          ))}
-        </div>
+        {(
+          [
+            { id: "wins", label: "Microwiny" },
+            { id: "projects", label: "Projekty" },
+          ] as const
+        ).map((t) => (
+          <TabPill key={t.id} active={section === t.id} onClick={() => setSection(t.id)}>
+            {t.label}
+          </TabPill>
+        ))}
       </TabPills>
 
       {section === "wins" ? (

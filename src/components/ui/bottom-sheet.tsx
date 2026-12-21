@@ -92,7 +92,7 @@ export function BottomSheet({
           aria-modal="true"
           aria-label={typeof title === "string" ? title : undefined}
           className={cn(
-            "flex max-h-[88dvh] w-full flex-col rounded-t-3xl bg-popover shadow-2xl sm:rounded-3xl",
+            "mw-raised flex max-h-[88dvh] w-full flex-col rounded-t-3xl bg-popover shadow-2xl sm:rounded-3xl",
             className,
           )}
           style={{
@@ -102,7 +102,7 @@ export function BottomSheet({
         >
           <div {...grip} className="shrink-0 cursor-grab touch-none px-4 pb-2 pt-2.5">
             <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-muted-foreground/30" />
-            <h2 className="text-base font-semibold leading-snug tracking-tight">{title}</h2>
+            <h2 className="text-lg font-bold leading-snug tracking-tight">{title}</h2>
             {description ? (
               <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
             ) : null}

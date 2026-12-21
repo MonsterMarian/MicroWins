@@ -17,6 +17,7 @@ import {
   TIMEBLOCK_MAX_TITLE,
 } from "@/lib/timeblocks";
 import type { TimeBlock } from "@/lib/types";
+import { Chip } from "@/components/ui/choice";
 import { cn } from "@/lib/utils";
 
 /**
@@ -176,7 +177,7 @@ function BlockBody({
           }}
           aria-label="Co se v tu dobu bude dít"
           placeholder="Co se v tu dobu bude dít"
-          className="h-12 rounded-xl border bg-background px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-12 rounded-xl bg-muted px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       )}
 
@@ -192,7 +193,7 @@ function BlockBody({
               commitTitle();
               onReschedule(block);
             }}
-            className="tabular flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border text-lg font-medium"
+            className="tabular flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-muted text-xl font-bold transition-colors hover:bg-accent"
           >
             <Clock className="size-4 text-muted-foreground" />
             {formatMinutes(block.start)}–{formatMinutes(blockEnd(block) % (24 * 60))}
@@ -211,29 +212,22 @@ function BlockBody({
         <span className="text-xs font-medium text-muted-foreground">Délka</span>
         <div className="flex flex-wrap gap-1.5">
           {DURATION_CHOICES.map((minutes) => (
-            <button
+            <Chip
               key={minutes}
-              type="button"
-              aria-pressed={minutes === block.duration}
+              active={minutes === block.duration}
               onClick={() => {
                 updateBlock(block.id, { duration: minutes });
                 void tapFeedback();
               }}
-              className={cn(
-                "tabular h-10 rounded-full border px-3.5 text-sm transition-colors",
-                minutes === block.duration
-                  ? "border-progress bg-progress font-semibold text-progress-foreground"
-                  : "hover:bg-accent",
-              )}
             >
               {formatLength(minutes)}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>
 
       <div className="grid grid-cols-3 gap-2">
-        <Action onClick={toggle} className={done ? "" : "border-progress"}>
+        <Action onClick={toggle} className={done ? "" : "bg-primary text-primary-foreground hover:bg-primary/90"}>
           {done ? <Undo2 /> : <Check />}
           {done ? "Vrátit" : "Hotovo"}
         </Action>
@@ -248,7 +242,7 @@ function BlockBody({
       </div>
 
       {elsewhere ? (
-        <Action onClick={removeEverywhere} className="border-destructive/50 text-destructive">
+        <Action onClick={removeEverywhere} className="text-destructive">
           <Trash2 />
           Smazat všude - i z dumpu a hlavních věcí
         </Action>
@@ -275,7 +269,7 @@ function StepButton({
       title={label}
       onClick={onClick}
       disabled={disabled}
-      className="grid size-12 shrink-0 place-items-center rounded-xl border disabled:opacity-40 [&_svg]:size-5"
+      className="grid size-12 shrink-0 place-items-center rounded-xl bg-muted transition-transform active:scale-95 disabled:opacity-40 [&_svg]:size-5"
     >
       {children}
     </button>
@@ -296,7 +290,7 @@ function Action({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex h-14 flex-col items-center justify-center gap-1 rounded-xl border text-xs font-medium transition-colors hover:bg-accent [&_svg]:size-5",
+        "flex h-14 flex-col items-center justify-center gap-1 rounded-xl bg-muted text-xs font-semibold transition-[transform,background-color] hover:bg-accent active:scale-[0.97] [&_svg]:size-5",
         className,
       )}
     >

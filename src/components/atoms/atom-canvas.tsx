@@ -412,31 +412,31 @@ export function AtomCanvas(props: AtomCanvasProps) {
   return (
     <div
       className={cn(
-        "overflow-hidden border bg-card shadow-sm",
-        fullscreen ? "fixed inset-0 z-40 rounded-none border-0" : "relative rounded-xl",
+        "overflow-hidden bg-card",
+        fullscreen ? "fixed inset-0 z-40 rounded-none" : "relative rounded-[1.25rem]",
       )}
     >
       <div className="mw-safe-x absolute left-2 right-2 top-2 z-10 flex items-start justify-between gap-2 pointer-events-none">
         {fullscreen ? (
-          <span className="mt-1 min-w-0 truncate rounded-lg border bg-card/90 px-2 py-1 text-xs font-medium backdrop-blur pointer-events-auto">
+          <span className="mt-1 min-w-0 truncate rounded-xl bg-muted px-3 py-2 text-xs font-semibold pointer-events-auto">
             {root.name}
           </span>
         ) : (
           <span />
         )}
-        <div className="pointer-events-auto flex items-center gap-0.5 rounded-lg border bg-card/90 p-0.5 backdrop-blur">
-          <Button variant="ghost" size="icon-sm" aria-label="Oddálit" onClick={() => zoomBy(1 / 1.25)}>
+        <div className="pointer-events-auto flex items-center rounded-xl bg-muted p-1">
+          <Button variant="ghost" size="icon" aria-label="Oddálit" onClick={() => zoomBy(1 / 1.25)}>
             <Minus />
           </Button>
           <span className="tabular w-9 text-center text-[11px] text-muted-foreground">
             {Math.round(cam.zoom * 100)} %
           </span>
-          <Button variant="ghost" size="icon-sm" aria-label="Přiblížit" onClick={() => zoomBy(1.25)}>
+          <Button variant="ghost" size="icon" aria-label="Přiblížit" onClick={() => zoomBy(1.25)}>
             <Plus />
           </Button>
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon"
             aria-label="Ukázat celý strom"
             title="Ukázat celý strom"
             onClick={() => setCamera(null)}
@@ -445,7 +445,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
           </Button>
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon"
             aria-label="Srovnat do stromu"
             title="Srovnat ručně posunuté buňky zpátky do stromu"
             disabled={!arranged}
@@ -455,7 +455,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
           </Button>
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon"
             aria-label={fullscreen ? "Zmenšit" : "Na celou obrazovku"}
             title={fullscreen ? "Zmenšit" : "Na celou obrazovku"}
             onClick={() => {
@@ -632,7 +632,7 @@ function TaskNode({
         onOpen(task);
       }}
       className={cn(
-        "absolute flex cursor-pointer flex-col gap-1 rounded-xl border bg-card px-2.5 pb-3 pt-2 shadow-sm transition-[border-color,background-color,box-shadow,opacity]",
+        "absolute flex cursor-pointer flex-col gap-1 rounded-2xl border bg-popover px-3 pb-4 pt-2.5 transition-[border-color,background-color,box-shadow,opacity]",
         isRoot && "border-foreground/30",
         done && "border-progress/50",
         held && "z-20 opacity-80 shadow-lg ring-1 ring-foreground/20 pointer-events-none",
@@ -651,13 +651,13 @@ function TaskNode({
             aria-pressed={done}
             aria-label={done ? `Vrátit zpět: ${task.name}` : `Hotovo: ${task.name}`}
             className={cn(
-              "mt-px grid size-4 shrink-0 place-items-center rounded-[4px] border transition-colors",
+              "-ml-0.5 -mt-0.5 grid size-6 shrink-0 place-items-center rounded-[7px] border-2 transition-colors",
               done
                 ? "border-progress bg-progress text-progress-foreground"
                 : "border-muted-foreground/50 hover:border-foreground/60",
             )}
           >
-            {done ? <Check className="size-3" /> : null}
+            {done ? <Check className="size-4" strokeWidth={3} /> : null}
           </button>
         ) : tracker === "count" ? (
           /* Ťuknutí přičte krok; přesné číslo se dá zapsat v úpravě buňky. */
@@ -671,10 +671,10 @@ function TaskNode({
             aria-label={`${task.name}: ${task.current} z ${task.target}, přidat ${task.step}`}
             title="Ťukni a přičte se"
             className={cn(
-              "tabular -my-px shrink-0 rounded-md border px-1.5 text-[11px] leading-[18px] transition-colors",
+              "tabular -mt-0.5 shrink-0 rounded-[7px] bg-muted px-1.5 text-xs leading-6 transition-colors",
               done
-                ? "border-progress bg-progress text-progress-foreground"
-                : "text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+                ? "bg-progress text-progress-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {task.current}/{task.target}
@@ -696,7 +696,7 @@ function TaskNode({
             onClick={() => onToggle(task.id)}
             aria-expanded={open}
             aria-label={open ? `Sbalit ${task.name}` : `Rozbalit ${task.name}`}
-            className="-mr-1 grid size-5 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="-mr-1.5 -mt-1 grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             {open ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
           </button>
@@ -735,7 +735,7 @@ function TaskNode({
           onAdding(task.id);
           if (collapsed.has(task.id)) onToggle(task.id);
         }}
-        className="absolute -bottom-2.5 left-1/2 grid size-5 -translate-x-1/2 place-items-center rounded-full border bg-card text-muted-foreground shadow-sm hover:border-foreground/40 hover:text-foreground"
+        className="absolute -bottom-3.5 left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full border bg-secondary text-foreground hover:bg-accent"
       >
         <Plus className="size-3" />
       </button>
@@ -786,7 +786,7 @@ function AddNode({
       ref={measure}
       data-measure={ADD_ID}
       data-no-gesture=""
-      className="absolute flex flex-col justify-center rounded-xl border border-dashed bg-card/60 p-1.5"
+      className="absolute flex flex-col justify-center rounded-2xl border border-dashed bg-popover p-1.5"
       style={{ left: node.x, top: node.y, width: NODE_WIDTH }}
     >
       {/* Pole roste s textem jako hotová buňka - jednořádkové by delší kus
@@ -808,7 +808,7 @@ function AddNode({
           }
         }}
         aria-label={parent ? `Nový kus pod ${parent.name}` : "Nový kus"}
-        className="w-full break-words rounded-md border border-input bg-background px-2 py-1.5 text-[13px] leading-snug focus-visible:ring-2 focus-visible:ring-ring"
+        className="w-full break-words rounded-[10px] bg-muted px-2 py-1.5 text-[13px] leading-snug focus-visible:ring-2 focus-visible:ring-ring"
       />
     </div>
   );

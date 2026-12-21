@@ -541,7 +541,7 @@ export function TimeboxPanel() {
         <div
           /* Duch visí nad prstem (ten by ho zakryl) a říká, kam věc padne -
              půlhodinu pod prstem není vidět, takže ji musí říct on. */
-          className="pointer-events-none fixed z-50 flex max-w-[70vw] -translate-x-1/2 flex-col rounded-lg border-2 bg-popover px-3 py-1.5 shadow-xl"
+          className="pointer-events-none fixed z-50 flex max-w-[70vw] -translate-x-1/2 flex-col rounded-xl bg-popover ring-2 ring-primary px-3 py-1.5 shadow-xl"
           style={ghostPosition(ghost.x, ghost.y)}
         >
           <span className="truncate text-xs font-medium">
@@ -1281,7 +1281,7 @@ function BrainDump({
       </h3>
       {/* Tečkovaná plocha jako na papírovém listu - psát se dá kamkoliv. */}
       <div
-        className="min-h-0 flex-1 overflow-y-auto rounded-xl border bg-card shadow-sm"
+        className="min-h-0 flex-1 overflow-y-auto rounded-[1.25rem] bg-card"
         style={{
           backgroundImage: "radial-gradient(var(--border) 1px, transparent 1px)",
           backgroundSize: "14px 14px",

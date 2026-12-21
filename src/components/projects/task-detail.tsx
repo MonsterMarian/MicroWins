@@ -18,6 +18,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Chip } from "@/components/ui/choice";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
@@ -154,23 +155,23 @@ export function TaskDetail({ taskId }: { taskId: string }) {
       />
 
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1 rounded-2xl bg-muted p-1">
+        <div className="flex flex-1 items-center rounded-2xl bg-muted p-1">
           <Button
             variant="ghost"
             size="icon"
-            className="size-14 rounded-xl bg-card active:scale-90 [&_svg]:size-6"
+            className="h-14 flex-1 rounded-xl bg-card [&_svg]:size-6"
             aria-label={`Ubrat ${formatNumber(task.step)}`}
             onClick={() => bump(-task.step)}
           >
             <Minus />
           </Button>
-          <span className="tabular min-w-12 px-1 text-center text-xs text-muted-foreground">
-            {formatCompact(task.step)}
+          <span className="tabular min-w-16 px-2 text-center text-sm text-muted-foreground">
+            po {formatCompact(task.step)}
           </span>
           <Button
             variant="ghost"
             size="icon"
-            className="size-14 rounded-xl bg-card active:scale-90 [&_svg]:size-6"
+            className="h-14 flex-1 rounded-xl bg-progress text-progress-foreground hover:bg-progress/90 hover:text-progress-foreground [&_svg]:size-6"
             aria-label={`Přidat ${formatNumber(task.step)}`}
             onClick={() => bump(task.step)}
           >
@@ -355,25 +356,15 @@ export function TaskDetail({ taskId }: { taskId: string }) {
             {children.length > 0 ? (
               <Row icon={Layers} label="Postup z">
                 <div className="flex flex-wrap gap-1">
-                  {SOURCES.map((option) => {
-                    const active = source === option.id;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => updateTask(task.id, { progressFrom: option.id })}
-                        aria-pressed={active}
-                        className={cn(
-                          "rounded-md border px-2.5 py-1 text-xs transition-colors",
-                          active
-                            ? "border-foreground/40 bg-accent font-medium"
-                            : "text-muted-foreground hover:bg-accent/50",
-                        )}
-                      >
-                        {option.label}
-                      </button>
-                    );
-                  })}
+                  {SOURCES.map((option) => (
+                    <Chip
+                      key={option.id}
+                      active={source === option.id}
+                      onClick={() => updateTask(task.id, { progressFrom: option.id })}
+                    >
+                      {option.label}
+                    </Chip>
+                  ))}
                 </div>
               </Row>
             ) : null}

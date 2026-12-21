@@ -112,13 +112,13 @@ function MergeDialog({
               : "Co je jen tady, přibude do účtu. Co už v účtu je, zůstane jednou. Nic se nesmaže."}
         </p>
 
-        <div className="flex flex-col gap-1.5 rounded-lg border p-3">
+        <div className="flex flex-col gap-1.5 rounded-xl bg-muted p-4">
           <Row label="V tomhle zařízení" value={summary(countState(local)) || "nic"} />
           <Row label="V účtu" value={summary(before) || "nic"} />
         </div>
 
         {/* Při převzetí jen účtu se nic nespojuje - náhled spojení by lhal. */}
-        <div className={cn("flex flex-col gap-1.5 rounded-lg border p-3", dropLocal && "hidden")}>
+        <div className={cn("flex flex-col gap-1.5 rounded-xl bg-muted p-4", dropLocal && "hidden")}>
           <p className="text-xs font-medium text-muted-foreground">
             Po spojení v účtu
           </p>
@@ -221,7 +221,7 @@ function ForeignDialog({
       }
     >
       <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1.5 rounded-lg border p-3">
+        <div className="flex flex-col gap-1.5 rounded-xl bg-muted p-4">
           <Row label="V tomhle zařízení" value={summary(countState(local)) || "nic"} />
           <Row label="V účtu" value={summary(countState(account)) || "nic"} />
         </div>

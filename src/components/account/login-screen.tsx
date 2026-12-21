@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Eye, EyeOff, Loader2, LogIn, UserPlus, WifiOff } from "lucide-react";
+import { TabPill, TabPills } from "@/components/ui/tab-pills";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field, Input } from "@/components/ui/input";
@@ -19,7 +20,6 @@ import {
 } from "@/lib/account";
 import { logoImage } from "@/lib/logo-image";
 import { tapFeedback } from "@/lib/native";
-import { cn } from "@/lib/utils";
 
 type Mode = "signin" | "signup";
 
@@ -89,36 +89,26 @@ export function LoginScreen() {
       >
         <div className="flex flex-col items-center gap-2 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element -- statický export, bez optimalizace obrázků */}
-          <img src={logoImage} alt="" className="size-14 object-contain" />
-          <h1 className="text-xl font-semibold tracking-tight">MicroWins</h1>
+          <img src={logoImage} alt="" className="size-20 object-contain" />
+          <h1 className="mw-score text-3xl">MicroWins</h1>
           <p className="text-sm text-muted-foreground">
             Data se ukládají do účtu, takže je máš na každém zařízení. Bez signálu appka jede dál
             a změny odejdou později.
           </p>
         </div>
 
-        <div className="flex gap-1 border-b" role="tablist">
-          {MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              role="tab"
-              onClick={() => switchTo(m.id)}
-              aria-selected={mode === m.id}
-              className={cn(
-                "-mb-px flex-1 border-b-2 px-3 py-2 text-sm transition-colors",
-                mode === m.id
-                  ? "border-foreground font-medium text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {m.label}
-            </button>
-          ))}
+        <div role="tablist">
+          <TabPills active={mode}>
+            {MODES.map((m) => (
+              <TabPill key={m.id} role="tab" active={mode === m.id} onClick={() => switchTo(m.id)}>
+                {m.label}
+              </TabPill>
+            ))}
+          </TabPills>
         </div>
 
         {!online ? (
-          <p className="flex items-center gap-2 rounded-lg border bg-muted/30 p-3 text-sm text-muted-foreground">
+          <p className="flex items-center gap-2 rounded-2xl bg-card p-4 text-sm text-muted-foreground">
             <WifiOff className="size-4 shrink-0" />
             Bez připojení se přihlásit nejde. Po prvním přihlášení už appka pojede i offline.
           </p>
@@ -135,6 +125,7 @@ export function LoginScreen() {
             enterKeyHint="next"
             value={email}
             placeholder="jmeno@example.cz"
+            className="bg-card"
             disabled={off}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -172,7 +163,7 @@ export function LoginScreen() {
                 setPassword(e.target.value);
                 setError(null);
               }}
-              className="pr-10"
+              className="bg-card pr-12"
             />
             <button
               type="button"
@@ -180,7 +171,7 @@ export function LoginScreen() {
               disabled={off}
               aria-label={visible ? "Skrýt heslo" : "Ukázat heslo"}
               aria-pressed={visible}
-              className="absolute right-1 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+              className="absolute right-0.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
             >
               {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
             </button>

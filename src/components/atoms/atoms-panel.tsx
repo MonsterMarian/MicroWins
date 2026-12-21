@@ -18,7 +18,8 @@ import { HoldButton } from "@/components/ui/hold-button";
 import { Field, Input, Select } from "@/components/ui/input";
 import { ProgressBar } from "@/components/ui/progress";
 import { EntityIcon } from "@/components/ui/icon-picker";
-import { SwitchPill } from "@/components/ui/switch-pill";
+import { SwitchRow } from "@/components/ui/switch-row";
+import { Choice } from "@/components/ui/choice";
 import { useStore } from "@/components/providers/store-provider";
 import { tapFeedback } from "@/lib/native";
 import {
@@ -32,7 +33,7 @@ import {
   tasksOfProject,
 } from "@/lib/projects";
 import type { MicroWinsState, Task } from "@/lib/types";
-import { cn, plural } from "@/lib/utils";
+import { plural } from "@/lib/utils";
 import { AtomCanvas } from "./atom-canvas";
 import { AtomEditor } from "./atom-editor";
 
@@ -208,25 +209,16 @@ function NewTaskDialog({
               />
             </Field>
 
-            <button
-              type="button"
-              onClick={() => setListed((v) => !v)}
-              aria-pressed={listed}
-              className={cn(
-                "flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors",
-                listed ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-              )}
-            >
-              <span className="min-w-0">
-                <span className="block text-sm font-medium">Ukázat i v Projektech</span>
-                <span className="block text-xs text-muted-foreground">
-                  {listed
-                    ? "Běžný projekt s procenty, termínem a statistikami."
-                    : "Zůstane jen v atomizéru - do seznamu projektů ani do přehledů se nedostane."}
-                </span>
-              </span>
-              <SwitchPill on={listed} />
-            </button>
+            <SwitchRow
+              on={listed}
+              onToggle={() => setListed((v) => !v)}
+              title="Ukázat i v Projektech"
+              hint={
+                listed
+                  ? "Běžný projekt s procenty, termínem a statistikami."
+                  : "Zůstane jen v atomizéru - do seznamu projektů ani do přehledů se nedostane."
+              }
+            />
           </>
         ) : null}
       </div>
@@ -279,30 +271,26 @@ function TaskStrip({
           const done = atoms.filter((a) => isTaskDone(state, a)).length;
 
           return (
-            <button
+            <Choice
               key={task.id}
-              type="button"
+              active={active}
               onClick={() => onPick(task.id)}
-              aria-pressed={active}
-              className={cn(
-                "flex w-40 shrink-0 flex-col gap-1 rounded-xl border p-2.5 text-left transition-colors",
-                active ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-              )}
+              className="flex w-44 shrink-0 flex-col gap-1.5 bg-card"
             >
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-1.5 pr-4">
                 <EntityIcon icon={task.icon} />
                 <span className="min-w-0 flex-1 truncate text-sm font-medium">{task.name}</span>
               </span>
-              <span className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+              <span className="flex items-center gap-1 truncate text-xs text-muted-foreground">
                 {project?.hidden ? <EyeOff className="size-2.5 shrink-0" /> : null}
                 <span className="truncate">{project?.name}</span>
               </span>
               <ProgressBar value={percent} />
-              <span className="tabular text-[11px] text-muted-foreground">
+              <span className="tabular text-xs text-muted-foreground">
                 {displayPercent(percent)} % · {done} / {atoms.length}{" "}
                 {plural(atoms.length, "atom", "atomy", "atomů")}
               </span>
-            </button>
+            </Choice>
           );
         })}
 
@@ -310,10 +298,10 @@ function TaskStrip({
           type="button"
           onClick={onNew}
           aria-label="Nový úkol k rozsekání"
-          className="flex w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed p-2.5 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
+          className="flex w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed p-3 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
         >
           <Plus className="size-4" />
-          <span className="text-[11px]">Nový úkol</span>
+          <span className="text-xs">Nový úkol</span>
         </button>
       </div>
     </div>

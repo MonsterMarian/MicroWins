@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { IconField } from "@/components/ui/icon-picker";
 import { Field, Input, Select } from "@/components/ui/input";
-import { SwitchPill } from "@/components/ui/switch-pill";
+import { SwitchRow } from "@/components/ui/switch-row";
 import { useStore } from "@/components/providers/store-provider";
 import { hasOwnProgress } from "@/lib/project-actions";
 import { milestonesOfProject, taskById } from "@/lib/projects";
 import type { Task } from "@/lib/types";
-import { cn, formatNumber, formatPlain, parseNumber, parseWhole, UNIT_MAX_LENGTH, WEIGHT_MAX } from "@/lib/utils";
+import { formatNumber, formatPlain, parseNumber, parseWhole, UNIT_MAX_LENGTH, WEIGHT_MAX } from "@/lib/utils";
 
 const QUICK_ICONS = ["lucide:CheckCircle2", "lucide:Target", "lucide:Zap", "💪", "🏃", "🧠", "🎯"];
 
@@ -242,28 +242,18 @@ export function TaskDialog({
         </Field>
 
         {parent && atRisk ? (
-          <button
-            type="button"
-            onClick={() => setKeepProgress((v) => !v)}
-            aria-pressed={keepProgress}
-            className={cn(
-              "flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors",
-              keepProgress ? "border-foreground/40 bg-accent" : "hover:bg-accent/50",
-            )}
-          >
-            <span className="min-w-0">
-              <span className="block text-sm font-medium">
-                Nechat i čísla {formatNumber(parent.current)} / {formatNumber(parent.target)}
-                {parent.unit ? ` ${parent.unit}` : ""}
-              </span>
-              <span className="block text-xs text-muted-foreground">
-                {keepProgress
-                  ? "Úkol bude mít dva pruhy - čísla a podúkoly - a procenta budou jejich průměr."
-                  : "Procenta se začnou počítat jen z podúkolů. Čísla zůstanou schovaná, přepnout to jde v Nastavení úkolu."}
-              </span>
-            </span>
-            <SwitchPill on={keepProgress} />
-          </button>
+          <SwitchRow
+            on={keepProgress}
+            onToggle={() => setKeepProgress((v) => !v)}
+            title={`Nechat i čísla ${formatNumber(parent.current)} / ${formatNumber(parent.target)}${
+              parent.unit ? ` ${parent.unit}` : ""
+            }`}
+            hint={
+              keepProgress
+                ? "Úkol bude mít dva pruhy - čísla a podúkoly - a procenta budou jejich průměr."
+                : "Procenta se začnou počítat jen z podúkolů. Čísla zůstanou schovaná, přepnout to jde v Nastavení úkolu."
+            }
+          />
         ) : null}
 
         {error ? <p className="text-sm text-destructive">{error}</p> : null}

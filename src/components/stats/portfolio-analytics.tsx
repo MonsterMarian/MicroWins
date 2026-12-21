@@ -5,6 +5,7 @@ import Link from "next/link";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DailyBarChart } from "@/components/charts/bar-chart";
+import { TabPill, TabPills } from "@/components/ui/tab-pills";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { useStore } from "@/components/providers/store-provider";
 import {
@@ -81,17 +82,17 @@ export function PortfolioAnalytics() {
                 <Link
                   key={m.project.id}
                   href={`/projects?id=${m.project.id}`}
-                  className="flex flex-col gap-1 rounded-md px-1 py-1 hover:bg-accent/50"
+                  className="flex flex-col gap-1.5 rounded-xl p-1 hover:bg-accent/50"
                 >
                   <div className="flex items-center gap-2">
                     <EntityIcon icon={m.project.icon} size="sm" />
                     <span className="min-w-0 flex-1 truncate text-sm">{m.project.name}</span>
                     <span
                       className={cn(
-                        "tabular inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium",
+                        "tabular inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
                         up
-                          ? "border-progress/40 bg-progress-muted/40 text-progress-muted-foreground"
-                          : "border-destructive/40 text-destructive",
+                          ? "bg-progress-muted text-progress-muted-foreground"
+                          : "bg-destructive/10 text-destructive",
                       )}
                     >
                       {up ? <TrendingUp className="size-3" /> : <TrendingDown className="size-3" />}
@@ -100,7 +101,7 @@ export function PortfolioAnalytics() {
                     </span>
                   </div>
                   <MovementBar from={m.from} to={m.to} />
-                  <p className="tabular text-[11px] text-muted-foreground">
+                  <p className="tabular text-xs text-muted-foreground">
                     {from} % → <span className="font-medium text-foreground">{to} %</span>
                   </p>
                 </Link>
@@ -135,23 +136,14 @@ function PeriodSwitch({
   onChange: (next: MovementPeriod) => void;
 }) {
   return (
-    <div className="flex shrink-0 gap-0.5 rounded-lg bg-muted p-0.5">
-      {MOVEMENT_PERIODS.map((id) => (
-        <button
-          key={id}
-          type="button"
-          aria-pressed={value === id}
-          onClick={() => onChange(id)}
-          className={cn(
-            "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-            value === id
-              ? "bg-background text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {MOVEMENT_PERIOD_LABEL[id]}
-        </button>
-      ))}
+    <div className="shrink-0">
+      <TabPills active={value} className="bg-muted">
+        {MOVEMENT_PERIODS.map((id) => (
+          <TabPill key={id} active={value === id} onClick={() => onChange(id)}>
+            {MOVEMENT_PERIOD_LABEL[id]}
+          </TabPill>
+        ))}
+      </TabPills>
     </div>
   );
 }

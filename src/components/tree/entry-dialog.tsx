@@ -189,7 +189,7 @@ export function EntryDialog({
           />
         </Field>
 
-        <div className="rounded-lg border bg-muted/40 p-3 text-sm">
+        <div className="rounded-xl bg-muted p-4 text-sm">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Rekord</span>
             <span className="tabular font-medium">

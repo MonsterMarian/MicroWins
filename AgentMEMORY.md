@@ -1,5 +1,5 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-21 15:47
+Aktualizováno: 2026-12-21 16:06
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
@@ -21,6 +21,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - 2026-11-04 — `NOTES.md` a `README.md` srovnané se stavem kódu: pryč zrušené zálohy, záložka Plán a týdenní pohled, přidaný kalendář a účty.
 
 ## Rozpracováno
+- Návrh v3 je v `docs/navrh-v3.md` (zeď z cihel přes celou appku, jedna spodní navigace). Čeká na rozhodnutí uživatele o třech otázkách na konci, v kódu nic není.
 - Nový vzhled v2 je draft ve větvi `design-v2`. Uživatel ho 2026-12-21 nechal jako draft - neslučovat do `main` ani neposílat OTA.
 - Data uložená před stropy (čísla nad stropem, váha nad 100) zůstanou, jak jsou; čísla se zobrazí kompaktně.
 - Na telefonu neověřeno: přejetí mezi sekcemi (ověřeno emulovaným dotykem v Chromu), `touch-action` ve WebView.
@@ -36,6 +37,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-21 16:06 — „udělej návrh v .md na v3, odvážnější, podle obrazu z videí a oceněných Android appek“ → `docs/navrh-v3.md` a makety v `docs/navrh-v3/`; kód beze změny, na telefonu se nic nezkoušelo.
 - 2026-12-21 15:47 — „udělej si review jako strict designer“ → nálezy opravené, viz Hotovo; 490 testů, tsc a build OK, v Chromu tmavé i světlé, 360 px a PC. V telefonu NEOVĚŘENO.
 - 2026-12-21 15:39 — „pokračuj v developmentu v2 na té nové branchi“ → sloučen `main`, převedené zbylé obrazovky; 487 testů, tsc a build OK, v Chromu nabídka ToDo, přepínače, záložky, délka bloku, 340 px a PC bez přetečení. V telefonu NEOVĚŘENO.
 - 2026-12-21 15:05 — „do originálu auto increase o krok každý den v 0:01“ → `applyAutoIncrease`, přepínač v detailu úkolu; 484 testů, tsc OK, v Chromu s posunutými hodinami 86 → 91 v 0:01 a po 3 dnech zavřené appky 106, OTA. V telefonu NEOVĚŘENO.

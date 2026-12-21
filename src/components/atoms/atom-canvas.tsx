@@ -422,7 +422,7 @@ export function AtomCanvas(props: AtomCanvasProps) {
     <div
       className={cn(
         "overflow-hidden bg-card",
-        fullscreen ? "fixed inset-0 z-40 rounded-none" : "relative rounded-[1.25rem]",
+        fullscreen ? "fixed inset-0 z-40 rounded-none" : "relative rounded-lg",
       )}
     >
       <div className="mw-safe-x absolute left-2 right-2 top-2 z-10 flex items-start justify-between gap-2 pointer-events-none">

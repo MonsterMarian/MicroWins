@@ -38,12 +38,12 @@ export function TabPills({
   }, [active, children]);
 
   return (
-    <div ref={ref} className={cn("relative flex w-max min-w-full rounded-2xl p-1", inset ? "bg-muted" : "bg-card")}>
+    <div ref={ref} className={cn("relative flex w-max min-w-full rounded-lg p-1", inset ? "bg-muted" : "bg-card")}>
       {pill ? (
         <span
           aria-hidden
           className={cn(
-            "absolute inset-y-1 left-0 rounded-xl transition-[transform,width] duration-300 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none",
+            "absolute inset-y-1 left-0 rounded-md transition-[transform,width] duration-200 ease-out motion-reduce:transition-none",
             inset ? "bg-card dark:bg-segment" : "bg-segment",
           )}
           style={{ width: pill.width, transform: `translateX(${pill.left}px)` }}
@@ -65,7 +65,7 @@ export function TabPill({
       data-active={active}
       {...(props.role === "tab" ? { "aria-selected": active } : { "aria-pressed": active })}
       className={cn(
-        "relative inline-flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold transition-colors duration-200 [&_svg]:size-4",
+        "relative inline-flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md px-2.5 text-sm font-semibold transition-colors duration-200 [&_svg]:size-4",
         active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
         className,
       )}

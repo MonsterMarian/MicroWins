@@ -87,7 +87,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
     }
   }, [task?.id, task?.description, task?.current]);
 
-  if (!hydrated) return <div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />;
+  if (!hydrated) return <div className="h-64 animate-pulse rounded-lg bg-card" />;
 
   if (!task) {
     return (

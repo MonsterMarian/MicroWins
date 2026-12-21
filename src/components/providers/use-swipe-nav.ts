@@ -7,7 +7,7 @@ import { isHoldDragging } from "@/components/ui/use-hold-drag";
 /**
  * Přejíždění mezi sekcemi prstem.
  *
- * Sekce jsou tři vedle sebe (Projekty - Strom - Analýza) a spodní lišta je
+ * Místa stojí vedle sebe ve stejném pořadí jako ve spodní liště, která je
  * dělá dostupné na jedno ťuknutí. Tahle cesta je pro palec: doleva = další
  * sekce, doprava = předchozí. Nikam se necyklí - z krajní sekce se dál nejde,
  * protože "swipe mě vrátil na začátek" je nepříjemné překvapení a člověk

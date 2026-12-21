@@ -7,10 +7,8 @@ import {
   CalendarClock,
   CheckCircle2,
   Flag,
-  FolderKanban,
   Flame,
   Plus,
-  TrendingUp,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +16,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ProgressBar } from "@/components/ui/progress";
 import { EntityIcon } from "@/components/ui/icon-picker";
 import { Ring } from "@/components/charts/ring";
-import { WinWall } from "@/components/stats/win-wall";
+import { Figures, type Figure } from "@/components/ui/figures";
+import { WeekWins } from "@/components/stats/week-wins";
 import { DailyBarChart } from "@/components/charts/bar-chart";
 import { useStore } from "@/components/providers/store-provider";
 import { usePrefs } from "@/components/providers/use-prefs";
@@ -101,28 +100,24 @@ function ClassicOverview({ onNewProject }: { onNewProject: () => void }) {
     [state],
   );
 
-  const tiles = [
+  const tiles: Figure[] = [
     {
-      icon: FolderKanban,
       label: "Aktivní projekty",
       value: String(p.activeProjects),
       hint: `${p.doneProjects} hotových z ${p.projects}`,
     },
     {
-      icon: TrendingUp,
       label: "Průměrný postup",
       value: `${displayPercent(p.avgPercent)} %`,
       hint: p.todayDelta > 0 ? `dnes +${formatTenth(p.todayDelta)} %` : "dnes beze změny",
-      accent: p.todayDelta > 0,
+      tone: p.todayDelta > 0 ? "progress" : undefined,
     },
     {
-      icon: CheckCircle2,
       label: "Hotové úkoly",
       value: `${p.tasksDone} / ${p.tasksTotal}`,
       hint: `${p.dueToday} s termínem dnes`,
     },
     {
-      icon: AlertTriangle,
       label: "Po termínu",
       value: String(p.overdue),
       hint: p.overdue === 0 ? "nic nehoří" : "úkolů ve skluzu",
@@ -131,18 +126,7 @@ function ClassicOverview({ onNewProject }: { onNewProject: () => void }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {tiles.map(({ icon: Icon, label, value, hint, accent }) => (
-          <Card key={label} className={cn("p-4", accent && "bg-progress-muted")}>
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Icon className={cn("size-3.5", accent && "text-progress")} />
-              {label}
-            </div>
-            <p className="tabular mt-1.5 text-xl font-semibold tracking-tight">{value}</p>
-            <p className="mt-0.5 truncate text-xs text-muted-foreground">{hint}</p>
-          </Card>
-        ))}
-      </div>
+      <Figures items={tiles} className="sm:grid-cols-4" />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
@@ -535,8 +519,8 @@ function PulseOverview() {
   return (
     <div className="flex flex-col gap-4">
       <Card>
-        <Link href="/tree" className="block rounded-[1.25rem] transition-colors active:bg-accent/60">
-          <WinWall />
+        <Link href="/tree" className="block rounded-lg transition-colors active:bg-accent/60">
+          <WeekWins />
         </Link>
       </Card>
       <Card>

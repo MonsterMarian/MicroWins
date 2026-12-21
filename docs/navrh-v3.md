@@ -1,179 +1,150 @@
-# MicroWins v3: návrh vzhledu
+# MicroWins v3: profesionální vzhled
 
-Stav: návrh k rozhodnutí, 21. 12. 2026. V kódu zatím není nic. Obrázky jsou maketa s vymyšlenými daty, ne snímky z appky.
+Stav k 21. 12. 2026: **naprogramováno** na větvi `design-v3` (odbočuje z `design-v2`). Je to návrh k vyzkoušení: do `main` se neslučuje a OTA se neposílá, dokud to vlastník appky neřekne. Obrázky níž jsou snímky běžící appky s testovacími daty (`/?seed`), ne maketa.
 
-## V jedné větě
+![Dnes, Projekty a detail úkolu](navrh-v3/1-dnes-projekty-ukol.png)
 
-**Appka je zeď, kterou stavíš.** Každý microwin je cihla, a když ji dnes položíš, celá obrazovka zjantaroví a zůstane tak do půlnoci.
+## Proč druhá verze návrhu
 
-V2 je uklizená, ale opatrná: tmavé karty, tenké pruhy, malá čísla. Cihly v ní jsou proužek v jedné kartě. V3 z nich dělá celou appku a všechno ostatní ztiší.
+První návrh v3 stavěl celou appku na zdi z cihel: padající cihla, jantarová obrazovka po výhře, obří úzké titulky. Vlastník ho odmítl, protože působil dětsky. Chce profesionální appku. Z výzkumu platí dál pravidla z videí i ze snímků oceněných appek. Mění se jen to, odkud appka bere výraz: **z čísel a pořádku, ne z ozdob**.
 
-![Dnes před výhrou, Dnes po výhře, Projekty](navrh-v3/1-dnes-a-projekty.png)
+## Směr v jedné větě
 
-## Čtyři odvážná rozhodnutí
+**Přístroj, ne hračka.** MicroWins je osobní deník výkonu: na každé obrazovce vede jedno číslo, barva vždycky něco znamená a nic nehraje divadlo.
 
-### 1. Obrazovka změní barvu, když vyhraješ
-Do první výhry je horní část tmavě modrá a na zdi chybí čárkovaná cihla. Po výhře se barvy otočí: jantarová plocha, tmavé cihly, dnešní bílá. Stav dne poznáš z druhého konce místnosti a nemusíš nic číst.
+## Pět pravidel
 
-Jantar proto nesmí být nikde jinde než u výhry. Kdyby svítil i na odznacích a ikonách, zaplavení by nic neznamenalo.
+1. **Číslo vede.** Na obrazovce je jedno hlavní číslo (microwiny dnes, procenta projektu, procenta úkolu) v polotučném řezu s pevnou šířkou číslic. Kontext je jedna věta pod ním. Pryč je široký tučný řez „výsledkové tabule“ z v2.
+2. **Jedna navigace.** Spodní lišta s pěti popsanými místy a nahoře název místa. Pryč jsou horní záložky i logo v hlavičce.
+3. **Barva = význam.** Jantar je jen microwin a rekord. Postup má barvu postupu (volí se v Nastavení), po termínu je červená. Všechno ostatní je neutrální.
+4. **Klid a přesnost.** Karty mají 12 px, tlačítka a štítky 6 až 10 px. Údaje stojí v jedné ploše dělené vlasovými čarami, ne v řadě stejných dlaždic. Pod ikonou projektu ani úkolu už není dlaždice.
+5. **Pohyb jen jako odpověď.** Animuje se jen to, co udělal člověk. Trvá to 150 až 300 ms s plynulým doběhem (ease-out), bez pružného přehoupnutí. Stisk tlačítka ho zmenší na 0,97. Ohňostroj teček po odškrtnutí, lesk přes pruh a padající cihla zmizely. Nastavení „omezit pohyb“ v systému se respektuje.
 
-### 2. Tvar říká, jestli je hotovo
-**Kulaté je otevřené, hranaté je položené.** Kroužek úkolu se po odškrtnutí změní na cihlu, zaoblený řádek projektu na stovce zhranatí, blok v time boxu taky. Jedno pravidlo v celé appce a funguje i pro toho, kdo nerozezná barvy.
+## Navigace
 
-### 3. Postup je plocha, ne proužek
-Řádek projektu se sám plní zleva. Detail úkolu se plní odspodu jako nádrž a číslo přes hladinu mění barvu. Zmizí tenké pruhy i dvojí zobrazení téhož.
-
-Číslo se navíc s postupem **rozšiřuje**: 37 % je úzké, 100 % široké. Archivo tu osu má a v appce už je.
-
-### 4. Jedna navigace místo tří
-V2 má na Time boxu tři vrstvy: horní záložky, vnitřní záložky a spodní lištu. V3 má jen spodní lištu u palce:
-
-| Místo | Co v něm je | Odkud se to bere |
+| Místo | Co v něm je | Odkud se to vzalo |
 |---|---|---|
-| **Dnes** | zeď, série, ToDo | Přehled a ToDo |
-| **Projekty** | seznam, detail, úkoly | Projekty; Atomy se otevírají tlačítkem „Rozsekat“ v úkolu |
-| **Time box** | den po hodinách, tři hlavní věci, brain dump | Time box |
-| **Zeď** | všechny výhry, složky, statistiky | Strom a Analýza |
-| **+** | na Dnes a Zdi zapíše win, v Projektech založí projekt | plovoucí tlačítka |
+| **Dnes** | přehled (zvolená podoba z Nastavení) a ToDo | záložky Přehled a ToDo |
+| **Projekty** | seznam projektů; přepínač Seznam / Atomy | záložky Projekty a Atomy |
+| **Time box** | list dne | záložka Time box |
+| **Strom** | dnešní microwiny, strom, milníky | beze změny |
+| **Analýza** | microwiny a projekty | beze změny, bez vlastního nadpisu |
 
-Funkce se jen přestěhují. Výjimka je přeskládávání záložek a vypnutí Přehledu, viz otázky na konci.
+Zůstala tato dřívější rozhodnutí:
 
-## Hlavní okamžik: položení cihly
+- **Pořadí jde přeskládat.** Podržením místa ve spodní liště a tažením. Ukládá se do stejného `prefs.tabOrder` jako dřív, takže staré nastavení platí.
+- **Appka se otevírá na prvním místě zleva.**
+- **Addony se dál vypínají.** Vypnutý Time box zmizí z lišty. V Dnes se schová vypnutý Přehled nebo ToDo a s oběma vypnutými zmizí celé místo. Atomy zmizí z přepínače v Projektech. Odkaz na vypnutou záložku otevře první zapnutou záložku téhož místa, a když žádná není, první místo.
+- **Přejetí prstem** vede mezi všemi pěti místy, v detailu projektu ani úkolu neplatí.
 
-![Čtyři kroky položení cihly](navrh-v3/4-polozeni-cihly.png)
-
-Tohle je jediné místo, kde appka smí být hlasitá. Celé to trvá do vteřiny a dá se to přerušit.
-
-Hlasitost má tři stupně, aby se z radosti nestalo zdržování:
-
-| Co se stalo | Jak často | Odezva |
-|---|---|---|
-| Odškrtnuté ToDo, krok v úkolu | mnohokrát denně | 150 ms, lehké cvaknutí, kroužek se změní na cihlu |
-| Hotový projekt nebo milník | občas | řádek zhranatí a přejede po něm mátová, středně silné ťuknutí |
-| **Microwin** | nejvýš jednou na věc a den | podržení, pád, dopad, zaplavení |
+Logika míst je v `src/lib/nav.ts` a má test (`nav.test.ts`).
 
 ## Obrazovky
 
-![Detail úkolu, Time box, Zeď](navrh-v3/2-ukol-timebox-zed.png)
+![Time box, Strom a Analýza](navrh-v3/2-timebox-strom-analyza.png)
 
-- **Dnes.** Nahoře série jako věta, ne číslo s popiskem. Pod ní zeď (na Dnes jen vrchních osm řad), dole ToDo bez karet.
-- **Projekty.** Jeden řádek je jeden projekt. Skluz je slovem, po termínu červeně. Emoji projektu zůstane před názvem, jen bez dlaždice; v maketě chybí.
-- **Detail úkolu.** Číslo přes celou šířku. Místo posuvníku kolečko s ryskami, každý krok cvakne pod prstem. Hlavní tlačítko je velké „+5 testů“, ne ikona plus. Popis, váha a termín jsou pod „Nastavení“.
-- **Time box.** Výška bloku je jeho délka. Co běží, je bílé, co je hotové, je hranaté a mátové. Tři hlavní věci a brain dump jsou nad hodinami; v maketě nejsou vidět.
-- **Zeď.** Na cihlách je napsané, za co jsou. Ťuknutí otevře detail a záznamy. Nahoře filtr podle složek a přepnutí na Statistiky. Příští milník je čárkovaná cihla s číslem.
-- **Prázdné stavy.** Vždycky ukazují místo pro cihlu a rovnou nabízejí akci. Prázdné ToDo večer je dobrá zpráva: „Všechno hotové.“
+- **Dnes.** Číslo dnešních microwinů a týden v tenkých sloupcích nahradil sedmisloupcovou zeď cihel. Nad sloupcem je počet, jantar svítí jen u dnů s microwinem. Pod tím „Dnes se pohnulo“ a ToDo.
+- **Projekty.** Ikona bez dlaždice, název, tenký pruh postupu, skluz slovem a procenta vpravo.
+- **Detail úkolu.** Velké procento v běžné šířce, tenký pruh, jezdec v barvě textu místo barevného obdélníku.
+- **Analýza.** Šest stejných dlaždic je teď jedna plocha s údaji (`Figures`). Aktuální série je jantarová, jen když je dnešek zapsaný. Dny v pásu měsíce jsou neutrální a den s microwinem má jantarové číslo a linku.
+- **Strom a Time box** mají nové základní prvky. Rozvržení se neměnilo.
 
-![První den a světlý režim](navrh-v3/3-prvni-den-a-svetly.png)
-
-Horní plocha na Dnes je ve světlém i tmavém režimu stejná. Jantar na světlém podkladu má kontrast jen 1,4 a zeď by se na slunci ztratila.
+![Světlý režim](navrh-v3/3-svetly-rezim.png)
 
 ## Přesné hodnoty
 
-### Barvy
-| Název | Tmavý | Světlý | Kde |
-|---|---|---|---|
-| Pozadí | `#0A1424` | `#F1F5FA` | celá obrazovka |
-| Plocha | `#14223A` | `#DCE5F0` | řádky, plocha na Dnes (ta je vždy tmavá) |
-| Ovládání | `#22344F` | `#CBD7E5` | lišta, vedlejší tlačítka |
-| Jantar | `#FFB22E` | stejný | **jen výhra** |
-| Máta | `#4FE3B0` | stejná | hotovo, plnění v detailu |
-| Máta v řádku | `#17624F` | `#9FE9CF` | plnění projektu pod textem |
-| Po termínu | `#FFCACA` | `#A11826` | jen text |
+- **Barvy** zůstaly z v2 (`src/app/globals.css`): inkoustová modř, jantar `--win`, postup `--progress`. Mění se, kde se smí použít, ne odstíny.
+- **Písmo** je jen Archivo. Hlavní čísla mají třídu `.mw-score`: tloušťka 620, běžná šířka, `letter-spacing: -0.035em`, číslice pevné šířky. Název místa v hlavičce má 24 px a polotučný řez, text aspoň 14 až 16 px.
+- **Tvary.** Karta 12 px (`rounded-lg`), tlačítko 10 px, štítek 6 px, segmenty 10 px, plovoucí tlačítko 16 px (Material 3).
+- **Pohyb.** Tlačítka 150 ms, pruhy 300 ms, indikátor záložky 200 ms, vše ease-out. Animace `mw-brick`, `mw-burst` a `mw-shine` jsou smazané, `mw-pop` nadskočí jen o 4 %.
 
-Spočítaný kontrast: text na jantaru 10,2, text na mátě 11,4, text na výplni řádku 6,7 tmavý a 13,2 světlý, „po termínu“ na výplni 5,0 a 5,6. Nejtěsnější je popisek v liště ve světlém režimu, 4,5.
+## Co z v2 zmizelo a proč
 
-### Písmo
-Jen Archivo, žádné nové. Tři velikosti na obrazovku, navíc 14 px v liště.
+| Pryč | Proč |
+|---|---|
+| Cihly (`WinWall`) a jejich dopad | působily jako hra; nahradil je týdenní graf `WeekWins` |
+| Tečky rozletující se po odškrtnutí (`Burst`) | ozdoba u častého úkonu (video DgQVS1SR235: časté věci neanimovat) |
+| Lesk přes pruh postupu, pružné přehoupnutí | ozdoba; profesionální appky pruh jen dotáhnou |
+| Široký tučný řez čísel | „výsledková tabule“ působila sportovně až dětsky |
+| Dlaždice pod emoji projektu a úkolu | dlaždice v každém řádku je znak generovaného vzhledu |
+| Horní záložky, logo v hlavičce, nadpis „Analýza“ | tři vrstvy navigace a dvojí nadpis |
 
-| Role | Velikost | Řez |
+## Odkud brát podklady
+
+Tahle sekce je pro toho, kdo bude v3 dodělávat nebo dělat v4.
+
+### Videa o designu appek
+- **Kde jsou:** ve složce `instagram-liked-downloader`, která leží v `REPOS` vedle tohoto repa. Videa nejsou v tomto repu a nesmí do něj, protože je veřejné a jde o cizí obsah. Totéž platí pro snímky z videí a screenshoty cizích appek.
+- **Seznam:** soubor `metadata/index.json`, klíčem je kód videa (např. `DfPruJSxggG`). Videa o designu mají v `labels` štítek `design-aplikací` (242 videí). `transcript` je přepis řeči z Whisperu (má ho 222 videí), `file_path` vede na mp4 ve `downloads/` a `uploader` je autor. Odkaz na originál je `https://www.instagram.com/reel/<kód>/`.
+- **Procházení:** `Spustit-Web-Galerii.bat` na ploše otevře galerii s filtrem podle štítku a hledáním v přepisech.
+- **Dívej se na obraz, ne jen do přepisu.** Polovina obsahu je jen na obrazovce: autor řekne „this“ a ukáže efekt. Snímky z videa vytáhne funkce `extract_frames` z `ai_notes.py` (1 snímek za sekundu, bez skoro stejných, nejvýš 40). Spouští se z té složky:
+  ```powershell
+  .\venv\Scripts\python.exe -c "from pathlib import Path; from ai_notes import extract_frames; from scraper_downloader import load_index; d=Path(r'C:\temp\snimky'); d.mkdir(parents=True, exist_ok=True); print(extract_frames(load_index()['DfPruJSxggG']['file_path'], d))"
+  ```
+- **Co je k ničemu:** zhruba polovina videí jsou mluvící hlavy, duplicity nebo efekty jen pro web (kurzor, parallax). Tahle videa nesou pravidla, ze kterých v3 stojí:
+
+| Kód | Co ukazuje | Kde je to ve v3 |
 |---|---|---|
-| Titulek | 92 px na Dnes a Zdi, 64 px jinde | 800, šířka 62 % |
-| Číslo | 40 px v řádku, 178 px v detailu | 850 až 900, šířka 62 až 125 % podle postupu |
-| Text | 18 až 20 px, vedlejší 16 px | 400 až 750 |
+| Dgxyr17OA55 | 10 lišt: popisky, místa na dosah palce, velký nadpis nahoře | jedna spodní lišta s popisky, název místa v hlavičce |
+| Dg-zoSQPEqY | 18 pravidel: tři velikosti písma, jedno hlavní tlačítko, text 16 px, největší je nejdůležitější číslo | „číslo vede“ |
+| DhFhyPdJP4n | barvy: pozadí místo rámečků, sytost jako rozpočet, stejný význam = stejná barva | jantar jen pro výhru, plochy bez rámečků |
+| DgF9OjDxYKD, DhJQ9RtoqhE | znaky generovaného vzhledu: všechno v kartě, tečky mezi slovy, řady stejných dlaždic | `Figures`, žádné dlaždice pod ikonami |
+| DgQVS1SR235, DfXKRDQRBS_ | časování: stisk 0,97, 150 až 250 ms, časté věci neanimovat | pravidlo 5 |
+| DgsEoveSQFd, Dgz3A-WSu2P | mikrointerakce: stisk, posun indikátoru záložky, dopočítání čísla | indikátor v liště, `AnimatedPercent` |
+| Dg5UGwhymZ4 | ve tmě je blíž to, co je světlejší | karty a panely o stupeň světlejší |
+| Dg8Knx5yqZP | prázdný stav má rovnou nabídnout akci | „Zatím žádný projekt“ s tlačítkem |
+| DfPruJSxggG | výběr hodnoty kolečkem s ryskami a cvaknutím | **zatím ne**, viz Co dál |
+| DdcCLyhsbZH | „bezpečný design neselže, ale nevynikne“ | výraz nese práce s čísly a daty, ne ozdoby |
 
-### Tvar a rozestupy
-- Otevřené 26 px, hotové 4 px, lišta a tlačítka plně kulaté.
-- Mezery jen 4, 8, 12, 20 a 32 px. Dotyková plocha aspoň 48 px, řádky 56 a 88 px.
-- Karty končí. Sekce odděluje barva plochy a mezera, ne rámeček.
+- **Pozor na `ai_notes.py`.** Posílá každé video Claudovi a čerpá tím předplatné vlastníka. Bez jeho svolení ho nespouštěj.
 
-### Pohyb
-- Stisk zmenší tlačítko na 0,97 za 100 ms. Příchod zpomaluje, 180 až 260 ms.
-- Změna tvaru jde pružinou s malým přeběhem. Hodnoty se měří na telefonu, ne od stolu.
-- Animuje se jen `transform`, `opacity` a `clip-path`. Šířka písma se mění až po puštění, jinak by se řádek přepočítával.
-- Vypnuté animace v systému: barva se prolne, nic nepadá.
-
-## Co ukazují videa v obraze
-
-Z 242 videí jsem vytáhl snímky (4 z každého, z dvaceti nejužitečnějších 7 až 14) a porovnal je s přepisy. Velká část je mluvící hlava, ale tyhle ukazují víc, než říkají:
-
-| Video | Co je vidět | Co si z toho v3 bere |
-|---|---|---|
-| [Osm lišt](https://www.instagram.com/reel/DgdP-S1uS3Y/) | Lišta ze světa appky: vláček jede po trati, žába skáče po leknínech | Celá appka stojí na jednom předmětu, na cihle |
-| [Výběr věku](https://www.instagram.com/reel/DfPruJSxggG/) | Z fialového posuvníku je obří číslo nad ryskami, číslice se při pohybu rozmažou | Kolečko v detailu úkolu |
-| [Jedenáct tlačítek](https://www.instagram.com/reel/Dgxyj1sOEZ2/) | Podržení se plní pod palcem, šedé tlačítko říká, co chybí | Položení cihly |
-| [Srdíčko](https://www.instagram.com/reel/DfXUrcwhPq_/) | Barva jen v zapnutém stavu, číslo se přetočí, vyletí jiskry | Tři stupně odezvy |
-| [Plakáty s akcentem](https://www.instagram.com/reel/DfsTwyAxO_N/) | Skoro celá plocha jedna barva, obří písmo, třetí barva na jediné věci | Dnes po výhře: jantar, tmavá, jedna bílá cihla |
-| [Styly appek](https://www.instagram.com/reel/Dg-zXyqhKUN/) | Pohyblivé písmo: úzká tlustá slova přes celý displej | Titulky 92 px |
-| [18 rad pro appku](https://www.instagram.com/reel/Dg-zoSQPEqY/) | Tatáž appka se čistí krok po kroku, nakonec zbude jedna plocha a jedno číslo | Pryč s kartami a odznaky |
-| [Veverka](https://www.instagram.com/reel/DgbdGymIfzP/) | Místo grafů a karet jeden skutečný předmět přes celou plochu | Zeď místo dlaždic se statistikou |
-| [Přihlášení jako okénko letadla](https://www.instagram.com/reel/DfcssAvBG7L/) | Formulář se po přihlášení změní v palubní lístek | Tlačítko se promění v cihlu |
-| [Prázdné obrazovky](https://www.instagram.com/reel/Dg8Knx5yqZP/) | Tlačítko uvnitř prázdna, oslava nuly | Prázdné stavy |
-| [Barevná pravidla](https://www.instagram.com/reel/DhFhyPdJP4n/) | Pozadí místo rámečků, sytost jako rozpočet | Rozpočet utratíme naráz, u výhry |
-
-### Kde si videa odporují
-- **Akcent jen do deseti procent, nebo celá plocha?** Obojí. Většinu času je jantar v malém, zaplaví to až výhra.
-- **Víc animací, nebo míň?** Podle četnosti. Časté věci skoro bez animace, vzácná výhra naplno.
-- **Efekty (tekuté sklo, prach, holografické karty)?** Ne. Předvádějí techniku a s cihlou nesouvisí.
-
-### Co podle nich prozrazuje generovaný vzhled a v2 to ještě má
-Všechno v kartách, tečky mezi údaji („6 bloků · 4 h 45 min“), malý popisek nad každou sekcí, stejné zaoblení všude a mřížka šesti stejných dlaždic v Analýze. V3 to všechno ruší.
-
-## Co dělají oceněné appky
-
-Prošel jsem jejich snímky na Google Play a texty porot.
+### Oceněné appky
+Prošly se snímky z Google Play a texty porot. Za vzor byly vybrány appky, které působí profesionálně:
 
 | Appka | Ocenění | Co z ní |
 |---|---|---|
-| [Focus Friend](https://play.google.com/store/apps/details?id=com.underthing.focus.friend) | [Google Play, nejlepší appka 2025](https://blog.google/products/google-play/best-apps-games-2025/) | Jeden předmět přes celou obrazovku a pokoj, který se prací zaplňuje. Čas je jen řádek pod ním. |
-| [Riley](https://play.google.com/store/apps/details?id=com.nusretuzman.riley) | [Google Play 2026, Best Under the Radar](https://blog.google/products-and-platforms/platforms/google-play/best-of-play-awards-2026/) | Každý den je koule a profil je jejich hromada. Nejbližší příbuzný naší zdi. |
-| [Notability](https://play.google.com/store/apps/details?id=com.gingerlabs.notability) | Google Play, nejlepší appka 2026 | Výsledek kvízu: obří „90 %“, krátká věta a tři řádky. Žádná karta. |
-| [Strava](https://play.google.com/store/apps/details?id=com.strava) | Google Play 2026, nejlepší na víc zařízeních | Tmavá appka, oranžová patří hlavně tvé trase a výkonu. |
-| [Duolingo](https://play.google.com/store/apps/details?id=com.duolingo) | [Apple Design Award 2023](https://developer.apple.com/design/awards/2023/) | Série má vlastní obrazovku s obřím číslem. Dlaždice s hranou vypadají, že jdou zmáčknout. |
-| [Headspace](https://play.google.com/store/apps/details?id=com.getsomeheadspace.android) | Apple Design Award 2023 | Plné plochy barvy a jednoduché tvary, poznáš ji bez loga. |
-| [(Not Boring) Habits](https://developer.apple.com/news/?id=9ab1g4r3) | Apple Design Award 2022, jen iPhone | Odškrtnutí se musí podržet a odezva se vrství jako ve hře. Odtud je položení cihly. |
+| [Strava](https://play.google.com/store/apps/details?id=com.strava) | Google Play 2026, nejlepší na víc zařízeních | jedna signální barva na tmavém podkladu, data jako hlavní obsah |
+| [Sofascore](https://play.google.com/store/apps/details?id=com.sofascore.results) | Google Play 2026, Best for Sports Fans | hustá data, čísla v barevných štítcích, tabulky bez ozdob |
+| [Pocket Casts](https://play.google.com/store/apps/details?id=au.com.shiftyjelly.pocketcasts) | Google Play 2026, Best for Watches | čisté seznamy s vlasovými čarami, segmentový přepínač, jedna barva |
+| [Qobuz](https://play.google.com/store/apps/details?id=com.qobuz.music) | Google Play 2026, Best for Entertainment | velký nadpis místa, sekce s nadpisem, tmavá a klidná |
+| [Notability](https://play.google.com/store/apps/details?id=com.gingerlabs.notability) | Google Play 2026, nejlepší appka | výsledek jako jedno velké číslo a krátká věta |
+| [Luminar](https://play.google.com/store/apps/details?id=com.skylum.luminar) | Google Play 2025, nejlepší na víc zařízeních | hodnoty se ladí kolečkem s ryskami, přístrojový dojem |
+| [Structured](https://play.google.com/store/apps/details?id=io.unorderly.structured) | bez ocenění na Google Play | vzor pro time box: výška bloku = délka |
 
-Structured a Finch jsem prošel taky. Ocenění jsem u nich nenašel, ale svislá osa se zaoblenými bloky ze Structured je dobrý vzor pro time box.
+Vědomě se **nepřebíralo**: maskoti a hravé světy (Focus Friend, Riley, Duolingo, Finch). Ceny dostaly právem, ale vlastník chce opak.
 
-**Google k tomu má čísla.** [Výzkum k Material 3 Expressive](https://design.google/library/expressive-material-design-google-research) (46 studií, přes 18 000 lidí) zjistil, že ve výrazném designu lidé našli hlavní prvky až čtyřikrát rychleji. Zároveň varuje před třemi věcmi, které v3 dodržuje:
-- bez popisků u ikon použitelnost klesla, proto má lišta slova;
-- rozházený seznam vypadal moderně, ale hůř se používal, proto projekty zůstávají obyčejný svislý seznam;
-- část lidí chce klid, proto je hlasitá jen výhra.
+Výzkum Googlu k [Material 3 Expressive](https://design.google/library/expressive-material-design-google-research) (46 studií, přes 18 000 lidí) platí dál. Výrazné prvky lidé najdou rychleji. Lišta bez popisků a rozházené seznamy ale použitelnost zhoršily. Proto má lišta slova a seznamy jsou obyčejné.
 
-## Co se může pokazit
+### V tomto repu
+- `NOTES.md`: rozhodnutí, která platí (proč je co jak). Před změnou chování si přečti tabulku v kapitole 3.
+- `src/app/globals.css`: barvy, `.mw-score`, animace.
+- `src/components/ui/`: základní prvky (`Card`, `Button`, `Badge`, `TabPills`, `Fab`, `Figures`). Vzhled se mění tady, ne v obrazovkách.
+- `src/lib/nav.ts`: místa ve spodní liště.
 
-| Riziko | Řešení |
-|---|---|
-| Dlouhé názvy a čísla do 12 číslic v obřím písmu | Nad 4 znaky se číslo zúží, nad 6 se zkrátí („1,2 mil.“). Název má dva řádky. |
-| Stovky cihel | Na Dnes jen horní řady, Zeď vykresluje jen viditelné |
-| Zpětný zápis zruší dnešní výhru | Obrazovka se tiše vrátí do modré, bez animace a výčitek |
-| Přerušená série | Zeď zůstává celá. Titulek přejde na počet cihel, ne na „0 dní“. |
-| Slabší telefon | Zaplavení je jeden `clip-path`; když nestíhá, prolne se barva |
-| Čtečka obrazovky | Zeď je jeden popisek („49 microwinů, dnes jeden“), na Zdi seznam |
+### Jak to zkontrolovat
+- `npm run dev` a adresa `/?seed` nahraje testovací data (jen při vývoji, `lib/dev-seed.ts`).
+- Fotit se má na 390 × 844 v tmavém i světlém režimu a na 1280 px. Hlídej, aby stránka nepřetekla do strany.
+- Gesta zkoušej skutečným dotykem (CDP `Input.dispatchTouchEvent`). Syntetické PointerEventy přejetí neukážou.
+- `npx tsc --noEmit`, `npm test`, `npx next build`. Build ne, dokud ve stejné složce běží dev server.
 
-## Postup
+## Rozhodnutí z prvního návrhu
 
-Každý krok jde vyzkoušet zvlášť. Data, `lib/` a synchronizace zůstávají, mění se jen vzhled a rozložení. Větev `design-v3` z `design-v2`, bez slučování do `main` a bez OTA.
+1. **Jedna navigace:** ano. Přeskládání zůstalo, jen se dělá v liště.
+2. **Podržení u microwinu:** ne. Patřilo k obřadu s cihlou a do profesionálního směru nesedí. Microwin se dál zapisuje jedním ťuknutím.
+3. **Zvuk:** ne.
 
-1. **Dnes a položení cihly.** Nejdřív na telefonu. Když to nebude bavit, zbytek nemá cenu.
-2. **Navigace.** Čtyři místa, zrušení horních záložek, přestěhování ToDo a Atomů.
-3. **Projekty a detail úkolu.** Plnění, kolečko, široká čísla.
-4. **Zeď.** Strom, Analýza a milníky na jednom místě.
-5. **Time box, dialogy, nastavení, přihlášení.**
+## Co dál (nedodělané)
 
-Hotovo je krok, který projde testy, 360 px, světlý režim, velké systémové písmo a vypnuté animace, a hlavně zkouškou v ruce.
+- **Kolečko s ryskami místo jezdce v detailu úkolu**, s cvaknutím na každý krok. Vzor je Luminar a video DfPruJSxggG.
+- Ikona v hlavičce detailu úkolu a projektu ještě má dlaždici.
+- Strom ukazuje stejný týdenní graf jako Dnes v podobě „Tep“. Rozhodnout, kde má být.
+- Nastavení, mapa atomů a mřížka time boxu dostaly jen nové základní prvky, samostatné review neměly.
+- **Nic se nezkoušelo na skutečném telefonu.** Podržení položky ve spodní liště je ověřené jen emulovaným dotykem.
 
-## Rozhodni prosím
+## Zdroje
 
-1. **Navigace.** Čtyři pevná místa znamenají konec přeskládávání záložek. Vypnout půjde dál Time box, Atomy i ToDo, ale ne Přehled, protože Dnes je domovská obrazovka. Doporučuji ano.
-2. **Podržení u výhry.** Půl vteřiny navíc u každého microwinu. Doporučuji ano, ToDo zůstane na ťuknutí.
-3. **Zvuk při dopadu.** Doporučuji zatím ne, jen vibrace. Zvuk se dá přidat, až bude sedět zbytek.
+- [Google Play Best of 2026](https://blog.google/products-and-platforms/platforms/google-play/best-of-play-awards-2026/)
+- [Google Play Best of 2025](https://blog.google/products/google-play/best-apps-games-2025/)
+- [Výzkum Material 3 Expressive](https://design.google/library/expressive-material-design-google-research)
+- [Apple Design Awards 2023](https://developer.apple.com/design/awards/2023/)
+- Videa: `https://www.instagram.com/reel/<kód>/` podle tabulky výše

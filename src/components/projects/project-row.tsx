@@ -33,15 +33,10 @@ export function ProjectRow({ project }: { project: Project }) {
       href={`/projects?id=${project.id}`}
       className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/60 active:bg-accent"
     >
-      <span
-        className={cn(
-          "relative grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-lg transition-colors",
-          done && "bg-progress-muted/60",
-        )}
-      >
+      <span className="relative grid size-8 shrink-0 place-items-center text-xl">
         <EntityIcon icon={project.icon} size="lg" />
         {done ? (
-          <span className="absolute -bottom-0.5 -right-0.5 grid size-4 place-items-center rounded-full bg-progress text-progress-foreground ring-2 ring-card">
+          <span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full bg-progress text-progress-foreground ring-2 ring-card">
             <CheckCircle2 className="size-3" />
           </span>
         ) : null}

@@ -25,7 +25,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ActionSheet, type SheetAction } from "@/components/ui/action-sheet";
-import { Burst } from "@/components/ui/burst";
 import { Dialog } from "@/components/ui/dialog";
 import { HoldButton } from "@/components/ui/hold-button";
 import { EntityIcon } from "@/components/ui/icon-picker";
@@ -582,7 +581,7 @@ function WinRow({
             onClick={onCheck}
           >
             {check.doneToday ? <Check className="mw-pop size-5" strokeWidth={3} /> : <Square />}
-            <Burst done={check.doneToday} />
+            
           </Button>
         ) : null}
       </div>

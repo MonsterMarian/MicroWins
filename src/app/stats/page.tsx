@@ -18,16 +18,14 @@ export default function StatsPage() {
   if (!hydrated) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-28 animate-pulse rounded-[1.25rem] bg-card" />
-        <div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />
+        <div className="h-28 animate-pulse rounded-lg bg-card" />
+        <div className="h-64 animate-pulse rounded-lg bg-card" />
       </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold tracking-tight">Analýza</h1>
-
       <TabPills active={section}>
         {(
           [

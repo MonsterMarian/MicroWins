@@ -36,7 +36,7 @@ export function ProjectAnalytics({ projectId }: { projectId: string }) {
     [state, projectId, today],
   );
 
-  if (!hydrated) return <div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />;
+  if (!hydrated) return <div className="h-64 animate-pulse rounded-lg bg-card" />;
 
   if (!project || !stats) {
     return (

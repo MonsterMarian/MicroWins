@@ -43,7 +43,7 @@ export function MonthStrip() {
     <section className="flex flex-col gap-2">
       {/* Souhrn měsíce (aktivní dny, microwiny) tady byl dvakrát - stejná čísla
           drží karty nad pruhem. Zůstal holý název měsíce jako popiska. */}
-      <h2 className="text-xs font-medium text-muted-foreground">{monthName(today)}</h2>
+      <h2 className="text-sm font-medium text-muted-foreground">{monthName(today)}</h2>
 
       <div ref={scroller} className="scroll-quiet flex gap-1 overflow-x-auto pb-1">
         {days.map((d) => (
@@ -51,19 +51,27 @@ export function MonthStrip() {
             key={d.date}
             ref={d.date === today ? todayTile : undefined}
             className={cn(
-              "flex min-w-9 flex-1 flex-col items-center gap-0.5 rounded-xl px-1.5 py-2",
-              d.count > 0 ? "bg-win-muted text-win-muted-foreground" : "bg-card",
+              "flex min-w-9 flex-1 flex-col items-center gap-1 rounded-md bg-card px-1.5 pb-1.5 pt-2",
               // Dny, které teprve přijdou, drží místo, ale netváří se jako propásnuté.
               d.future && "bg-transparent opacity-50",
-              d.date === today && "ring-2 ring-inset ring-primary",
+              d.date === today && "ring-1 ring-inset ring-foreground/50",
             )}
-            title={`${formatDate(d.date)} · ${d.count}`}
+            title={`${formatDate(d.date)}: ${d.count}`}
           >
             <span className="text-[10px] text-muted-foreground">{dayShort(d.date)}</span>
-            <span className="tabular text-sm font-medium">{d.count || "·"}</span>
+            <span
+              className={cn(
+                "tabular text-sm",
+                d.count > 0 ? "font-semibold text-win" : "text-muted-foreground",
+              )}
+            >
+              {d.count || "–"}
+            </span>
             <span className="tabular text-[10px] leading-none text-muted-foreground/70">
               {dayOfMonth(d.date)}.
             </span>
+            {/* Jantarová linka nese význam i bez barvy čísla - den s microwinem. */}
+            <span className={cn("h-[3px] w-4 rounded-full", d.count > 0 ? "bg-win" : "bg-transparent")} />
           </div>
         ))}
       </div>

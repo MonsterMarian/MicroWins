@@ -24,7 +24,7 @@ export function Fab({
         "sm:bottom-6 sm:right-6",
         "h-14 px-5 text-base font-semibold",
         "bg-primary text-primary-foreground shadow-lg shadow-black/25",
-        "transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-95 hover:brightness-90",
+        "transition-transform duration-200 ease-out active:scale-[0.97] hover:brightness-95",
         "[&_svg]:size-5 [&_svg]:shrink-0",
         className,
       )}

@@ -14,9 +14,8 @@ const FILL: Record<ProgressTone, string> = {
 };
 
 /**
- * Pruh postupu. Šířka nepřeskakuje - dojíždí s lehkým přehoupnutím, jako by
- * hodnota měla setrvačnost. Když povyroste, přeběhne přes vyplněnou část
- * světlo; dojezd do stovky navíc jednou zazáří.
+ * Pruh postupu. Šířka nepřeskakuje, dojíždí; dojezd do stovky jednou
+ * zazáří. Nic víc - pruh je údaj, ne ozdoba.
  */
 export function ProgressBar({
   value,
@@ -30,7 +29,7 @@ export function ProgressBar({
   className?: string;
   tone?: ProgressTone;
   size?: "sm" | "md" | "lg" | "xl";
-  /** Vypne lesk i záblesk - pro místa, kde by jich naráz běželo deset. */
+  /** Vypne záblesk - pro místa, kde by jich naráz běželo deset. */
   quiet?: boolean;
 }) {
   const pct = Math.min(100, Math.max(0, value));
@@ -47,7 +46,6 @@ export function ProgressBar({
       aria-valuemax={100}
       className={cn(
         "relative w-full overflow-hidden rounded-full bg-track",
-        "shadow-[inset_0_1px_2px_rgb(0_0_0/0.16)]",
         /* Tenké schválně: pruh je vedlejší údaj vedle procenta, tlusté pruhy
            v seznamu přebíjely názvy. Šířka zůstává, mění se jen výška. */
         size === "sm" ? "h-1" : size === "lg" ? "h-2" : size === "xl" ? "h-2.5" : "h-1.5",
@@ -56,18 +54,13 @@ export function ProgressBar({
     >
       <div
         className={cn(
-          "relative h-full rounded-full",
-          !reduced && "transition-[width] duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]",
+          "h-full rounded-full",
+          !reduced && "transition-[width] duration-300 ease-out",
           FILL[tone],
           grew && full && "mw-flash",
         )}
         style={{ width: `${pct}%` }}
-      >
-        {grew ? (
-          /* `key` pouští animaci znovu i při dvou přírůstcích těsně za sebou. */
-          <span key={change.nonce} className="mw-shine pointer-events-none absolute inset-0" />
-        ) : null}
-      </div>
+      />
     </div>
   );
 }
@@ -166,21 +159,17 @@ export function Slider({
 
   return (
     <div className={cn("relative flex h-8 w-full items-center", className)}>
-      <div className="absolute inset-x-0 h-2 overflow-hidden rounded-full bg-track shadow-[inset_0_1px_2px_rgb(0_0_0/0.16)]">
+      <div className="absolute inset-x-0 h-2 overflow-hidden rounded-full bg-track">
         <div
           className={cn(
-            "relative h-full rounded-full bg-progress",
+            "h-full rounded-full bg-progress",
             /* Kratší dojezd než u pruhu: za jezdcem se prst musí táhnout hned,
                pružné přehoupnutí by při tažení působilo jako zpoždění. */
             !reduced && "transition-[width] duration-300 ease-out",
             grew && pct >= 100 && "mw-flash",
           )}
           style={{ width: `${pct}%` }}
-        >
-          {grew ? (
-            <span key={change.nonce} className="mw-shine pointer-events-none absolute inset-0" />
-          ) : null}
-        </div>
+        />
       </div>
       <input
         type="range"

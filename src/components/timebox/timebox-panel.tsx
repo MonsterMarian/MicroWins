@@ -1280,7 +1280,7 @@ function BrainDump({
         Brain dump
       </h3>
       <div
-        className="min-h-0 flex-1 overflow-y-auto rounded-[1.25rem] bg-card"
+        className="min-h-0 flex-1 overflow-y-auto rounded-lg bg-card"
       >
         <div className="divide-y">
           {rows.map((row, index) => (

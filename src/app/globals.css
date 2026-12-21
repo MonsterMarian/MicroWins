@@ -273,12 +273,12 @@
    */
   .slider-input::-webkit-slider-thumb {
     appearance: none;
-    width: 8px;
-    height: 20px;
-    border-radius: 4px;
-    background: var(--progress);
+    width: 6px;
+    height: 24px;
+    border-radius: 3px;
+    background: var(--foreground);
     border: 2px solid var(--card);
-    box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
     cursor: grab;
     transition: transform 0.12s ease-out;
   }
@@ -289,12 +289,12 @@
   }
 
   .slider-input::-moz-range-thumb {
-    width: 8px;
-    height: 20px;
-    border-radius: 4px;
-    background: var(--progress);
+    width: 6px;
+    height: 24px;
+    border-radius: 3px;
+    background: var(--foreground);
     border: 2px solid var(--card);
-    box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
     cursor: grab;
   }
 
@@ -328,51 +328,15 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Hlavní čísla a jméno appky: široký řez jako na výsledkové tabuli. */
+  /*
+   * Hlavní čísla: běžná šířka, polotučně, těsně. Široký tučný řez
+   * „výsledkové tabule" z v2 působil jako hra, ne jako přístroj.
+   */
   .mw-score {
-    font-stretch: 125%;
-    font-weight: 800;
+    font-weight: 620;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-  }
-
-  /* Cihla dopadne, zmáčkne se a srovná - jen ta, která právě přibyla. */
-  @keyframes mw-brick {
-    0% {
-      opacity: 0;
-      transform: translateY(-36px);
-    }
-    55% {
-      opacity: 1;
-      transform: none;
-    }
-    72% {
-      transform: scale(1.14, 0.62);
-    }
-    to {
-      transform: none;
-    }
-  }
-
-  .mw-brick {
-    transform-origin: bottom;
-    animation: mw-brick 0.5s cubic-bezier(0.3, 0, 0.4, 1) both;
-  }
-
-  /* Osm teček, které se po odškrtnutí rozletí a zmizí. */
-  @keyframes mw-burst {
-    from {
-      opacity: 1;
-      transform: rotate(var(--angle)) translateY(-8px);
-    }
-    to {
-      opacity: 0;
-      transform: rotate(var(--angle)) translateY(-22px) scale(0.3);
-    }
-  }
-
-  .mw-burst {
-    animation: mw-burst 0.45s ease-out both;
+    letter-spacing: -0.035em;
+    line-height: 1;
   }
 
   @keyframes mw-in {
@@ -391,40 +355,15 @@
   }
 
   /*
-   * Odezva na přírůstek. Pruh sám o sobě jen tiše povyroste, což se v běhu
-   * palce ztratí - proto přes něj přeběhne světlo, číslo lehce nadskočí
-   * a nad ním vyplave bublina s tím, o kolik se to hnulo.
+   * Odezva na přírůstek: číslo jemně nadskočí a nad ním vyplave bublina
+   * s tím, o kolik se to hnulo. Bez přehoupnutí a bez lesku.
    */
-  @keyframes mw-shine {
-    from {
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    35% {
-      opacity: 1;
-    }
-    to {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-  }
-
-  .mw-shine {
-    animation: mw-shine 0.75s ease-out both;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      color-mix(in oklab, white 65%, transparent) 50%,
-      transparent 100%
-    );
-  }
-
   @keyframes mw-pop {
     0% {
       transform: scale(1);
     }
     40% {
-      transform: scale(1.09);
+      transform: scale(1.04);
     }
     to {
       transform: scale(1);
@@ -432,7 +371,7 @@
   }
 
   .mw-pop {
-    animation: mw-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation: mw-pop 0.24s ease-out both;
   }
 
   @keyframes mw-rise {
@@ -536,19 +475,15 @@
 
   @media (prefers-reduced-motion: reduce) {
     .animate-in-up,
-    .mw-shine,
     .mw-pop,
     .mw-rise,
     .mw-flash,
     .mw-fab-in,
-    .mw-brick,
     .mw-toast-swap {
       animation: none;
     }
 
-    /* Bublina i lesk jsou čistě ozdobné - bez pohybu nemají co dělat na obraze. */
-    .mw-shine,
-    .mw-burst,
+    /* Bublina je jen ozvěna čísla - bez pohybu nemá co dělat na obraze. */
     .mw-rise {
       display: none;
     }

@@ -10,8 +10,9 @@ import { Fab } from "@/components/ui/fab";
 import { SortableItem, SortableList } from "@/components/ui/sortable";
 import { TabPill, TabPills } from "@/components/ui/tab-pills";
 import { useStore } from "@/components/providers/store-provider";
-import { usePrefs, setPrefs } from "@/components/providers/use-prefs";
-import { ADDON_TAB, HUB_TABS, type HubTab } from "@/lib/prefs";
+import { usePrefs } from "@/components/providers/use-prefs";
+import { HUB_TABS, type HubTab } from "@/lib/prefs";
+import { hubPlaces, placeOf } from "@/lib/nav";
 import { Overview } from "./overviews";
 import { AtomsPanel } from "@/components/atoms/atoms-panel";
 import { TimeboxPanel } from "@/components/timebox/timebox-panel";
@@ -28,13 +29,9 @@ import {
 } from "@/lib/projects";
 
 /*
- * Záložky nad projekty. „Úkoly" a „Dnes" ukazovaly stejná data potřetí
- * a počtvrté - úkoly jsou v projektu, dnešek v přehledu - a zmizely.
- *
- * Seznam i výchozí pořadí bydlí v `lib/prefs.ts`: uživatel si je přeskládá
- * přímo tady tažením a ToDo i Time box se dají vypnout jako addony. První
- * záložka zleva je zároveň ta, na které se appka otevírá - proto se pořadí
- * vyplatí brát vážně.
+ * Hub na `/` kreslí tři místa spodní lišty: Dnes (přehled a ToDo), Projekty
+ * (seznam a Atomy) a Time box. Které místo a záložka je otevřená, říká
+ * `?tab=`; rozdělení záložek do míst a jejich pořadí drží `lib/nav.ts`.
  */
 type Tab = HubTab;
 
@@ -43,9 +40,6 @@ const HUB_SCROLL_KEY = "microwins:hub-scroll";
 function isTab(value: string | null): value is Tab {
   return HUB_TABS.some((t) => t.id === value);
 }
-
-/** Záložky, které se obejdou bez jediného projektu. */
-const STANDALONE_TABS: Tab[] = ["todo", "timebox", "atoms"];
 
 export function ProjectsHub() {
   const { state } = useStore();
@@ -85,114 +79,81 @@ export function ProjectsHub() {
 
   /*
    * Záložka žije v adrese, ne ve stavu komponenty. Jinak by se návrat z detailu
-   * projektu vždycky vrátil na Přehled - historie prohlížeče o rozkliknuté
-   * záložce nic neví. `replace` proto, aby přepínání záložek nezahltilo
-   * historii a tlačítko Zpět vedlo rovnou z rozdělané práce ven.
+   * projektu vždycky vrátil na první místo - historie prohlížeče o rozkliknuté
+   * záložce nic neví. `replace` proto, aby přepínání nezahltilo historii
+   * a tlačítko Zpět vedlo rovnou z rozdělané práce ven.
    */
   const setTab = (next: Tab) => router.replace(`/?tab=${next}`, { scroll: false });
 
   const todoOn = addons.todo;
-
-  /* Vypnutý addon svoji záložku nemá. Pořadí drží nastavení, viditelnost addony
-     - proto filtr až tady, ne v uloženém pořadí: zapnutím addonu se záložka
-     vrátí přesně tam, kde byla. */
-  const tabs = React.useMemo(
-    () =>
-      tabOrder
-        .filter((id) => {
-          const addon = (Object.keys(ADDON_TAB) as (keyof typeof ADDON_TAB)[]).find(
-            (key) => ADDON_TAB[key] === id,
-          );
-          return addon === undefined || addons[addon];
-        })
-        .map((id) => ({ id, label: HUB_TABS.find((t) => t.id === id)?.label ?? id })),
-    [tabOrder, addons],
-  );
+  const places = React.useMemo(() => hubPlaces(tabOrder, addons), [tabOrder, addons]);
 
   /*
-   * Bez `?tab=` v adrese (studený start appky, klik na logo, spodní lišta) se
-   * otevře **první záložka zleva**, tedy ta, kterou si uživatel přetáhl na
-   * začátek. Dřív o tom rozhodoval obsah (něco k odškrtnutí = ToDo), jenže
-   * appka pak startovala pokaždé jinde a pořadí záložek nic neznamenalo.
+   * Bez `?tab=` v adrese (studený start appky, klik na logo) se otevře
+   * **první místo zleva** ve spodní liště, tedy to, které si uživatel přetáhl
+   * na začátek. Adresa může ukazovat i na záložku, kterou vypnul addon - pak
+   * se spadne na první zapnutou záložku téhož místa, nebo na první místo.
    */
-  const requested = isTab(params.get("tab")) ? (params.get("tab") as Tab) : (tabs[0]?.id ?? "overview");
-  /* Adresa může ukazovat na záložku, která už není vidět (vypnutý addon,
-     odkaz z dřívějška). Místo prázdné obrazovky se spadne na první viditelnou. */
-  const tab: Tab = tabs.some((t) => t.id === requested)
-    ? requested
-    : (tabs[0]?.id ?? "overview");
+  const requested = isTab(params.get("tab")) ? (params.get("tab") as Tab) : null;
+  const entry =
+    (requested && places.find((e) => e.place === placeOf(requested))) || places[0];
+  const tab: Tab = requested && entry.tabs.includes(requested) ? requested : entry.tabs[0];
 
-  /* Na úzkém telefonu se lišta nevejde - otevřená záložka se do ní dotočí. */
-  const strip = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
-    const active = strip.current?.querySelector('[data-active="true"]')?.getBoundingClientRect();
-    if (!strip.current || !active) return;
-    const view = strip.current.getBoundingClientRect();
-    strip.current.scrollBy({ left: active.left + active.width / 2 - view.left - view.width / 2 });
-  }, [tab]);
+  const newProject = () => setDialogOpen(true);
+  const noProjects = state.projects.length === 0;
 
-  /* Prázdná výzva k založení projektu platí jen tam, kde jsou projekty vidět.
-     Na ToDo ani v time boxu by zakryla obrazovku, se kterou projekty
-     nemají nic společného; atomizér si prázdný stav vysvětluje sám. */
-  const noProjects = state.projects.length === 0 && !STANDALONE_TABS.includes(tab);
+  const emptyProjects = (
+    <Card>
+      <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
+        <p className="text-base font-semibold">Zatím žádný projekt</p>
+        <p className="max-w-sm text-sm text-muted-foreground">
+          Projekt drží procenta, deadline a úkoly. Postup se zaznamenává den po dni, takže
+          vznikne graf i deník změn.{todoOn ? " Na jednorázové věci je ToDo v Dnes." : ""}
+        </p>
+        <Button onClick={newProject}>
+          <Plus /> Nový projekt
+        </Button>
+      </CardContent>
+    </Card>
+  );
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Záložek je s addony víc, než se vejde na šířku telefonu - lišta se
-          proto posouvá do boku a přes okraje obrazovky, ať se v ní neztratí
-          půlka poslední. */}
-      <div ref={strip} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
-        <TabPills active={tab}>
-          <SortableList
-            axis="x"
-            ids={tabs.map((t) => t.id)}
-            onReorder={(ids) => {
-              const hidden = tabOrder.filter((id) => !ids.includes(id));
-              setPrefs({ tabOrder: [...ids, ...hidden] as HubTab[] });
-            }}
-            className="flex flex-1"
-          >
-            {tabs.map((t) => (
-              <SortableItem key={t.id} id={t.id} className="flex flex-1 rounded-xl bg-transparent">
-                <TabPill active={tab === t.id} onClick={() => setTab(t.id)}>
-                  {t.label}
-                </TabPill>
-              </SortableItem>
-            ))}
-          </SortableList>
-        </TabPills>
-      </div>
-
-      {noProjects ? (
-        <Card>
-          <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-            <p className="text-sm font-medium">Zatím žádný projekt</p>
-            <p className="max-w-sm text-sm text-muted-foreground">
-              Projekt drží procenta, deadline a úkoly. Postup se zaznamenává den po dni, takže
-              vznikne graf i deník změn.{todoOn ? " Na jednorázové věci je vedle ToDo." : ""}
-            </p>
-            <div className="flex flex-wrap justify-center gap-2">
-              <Button size="sm" onClick={() => setDialogOpen(true)}>
-                <Plus /> Nový projekt
-              </Button>
-              {todoOn ? (
-                <Button size="sm" variant="outline" onClick={() => setTab("todo")}>
-                  Otevřít ToDo
-                </Button>
-              ) : null}
-            </div>
-          </CardContent>
-        </Card>
-      ) : tab === "todo" ? (
-        <TodoPanel />
-      ) : tab === "timebox" ? (
+      {entry.place === "today" ? (
+        /* ToDo a přehled jsou jedno místo; pořadí sekcí drží uložené pořadí záložek. */
+        entry.tabs.map((t) =>
+          t === "todo" ? (
+            <section key={t} aria-label="ToDo" className="flex flex-col gap-3">
+              <TodoPanel />
+            </section>
+          ) : (
+            <section key={t} aria-label="Přehled">
+              {noProjects ? emptyProjects : <Overview onNewProject={newProject} />}
+            </section>
+          ),
+        )
+      ) : entry.place === "timebox" ? (
         <TimeboxPanel />
-      ) : tab === "atoms" ? (
-        <AtomsPanel />
-      ) : tab === "overview" ? (
-        <Overview onNewProject={() => setDialogOpen(true)} />
       ) : (
-        <ProjectsTab onNewProject={() => setDialogOpen(true)} />
+        <>
+          {/* Atomy jsou druhý pohled na tytéž projekty, ne další místo v liště. */}
+          {entry.tabs.length > 1 ? (
+            <TabPills active={tab}>
+              {entry.tabs.map((t) => (
+                <TabPill key={t} active={tab === t} onClick={() => setTab(t)}>
+                  {t === "projects" ? "Seznam" : "Atomy"}
+                </TabPill>
+              ))}
+            </TabPills>
+          ) : null}
+          {tab === "atoms" ? (
+            <AtomsPanel />
+          ) : noProjects ? (
+            emptyProjects
+          ) : (
+            <ProjectsTab onNewProject={newProject} />
+          )}
+        </>
       )}
 
       <ProjectDialog open={dialogOpen} onOpenChange={setDialogOpen} />

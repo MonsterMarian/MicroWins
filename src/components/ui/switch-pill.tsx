@@ -14,7 +14,7 @@ export function SwitchPill({ on }: { on: boolean }) {
     >
       <span
         className={cn(
-          "absolute top-1 size-4 rounded-full bg-card transition-[left] duration-300 ease-[cubic-bezier(0.34,1.7,0.64,1)]",
+          "absolute top-1 size-4 rounded-full bg-card transition-[left] duration-300 ease-out",
           on ? "left-6" : "left-1",
         )}
       />

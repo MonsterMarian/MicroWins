@@ -11,7 +11,7 @@ function TaskPageInner() {
 
 export default function TaskPage() {
   return (
-    <React.Suspense fallback={<div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />}>
+    <React.Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-card" />}>
       <TaskPageInner />
     </React.Suspense>
   );

@@ -7,7 +7,7 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { Disclosure } from "@/components/ui/disclosure";
 import { ProgressBar } from "@/components/ui/progress";
 import { useStore } from "@/components/providers/store-provider";
-import { WinWall } from "@/components/stats/win-wall";
+import { WeekWins } from "@/components/stats/week-wins";
 import { formatDate } from "@/lib/date";
 import { dayRows, winDetail } from "@/lib/stats";
 import {
@@ -27,14 +27,14 @@ export function TodayPanel() {
 
   return (
     <Card className="overflow-hidden">
-      <WinWall />
+      <WeekWins />
 
       {todayRow ? (
-        <ul className="flex flex-col gap-1 px-5 pb-4">
+        <ul className="flex flex-col px-5 pb-2">
           {todayRow.items.map((item) => (
             <li
               key={item.microwin.id}
-              className="flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-[0.625rem] bg-win-muted px-3 py-2.5"
+              className="flex flex-wrap items-center gap-x-2 gap-y-0.5 border-t py-3"
             >
               <Trophy className="size-4 shrink-0 text-win" />
               {/* Přehled dne: dlouhý win ukáže dva řádky, celý je ve stromu. */}

@@ -57,15 +57,10 @@ export function TaskRow({
       href={`/tasks?id=${task.id}`}
       className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/50 active:bg-accent"
     >
-      <span
-        className={cn(
-          "relative grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-base transition-colors",
-          done && "bg-progress-muted/60",
-        )}
-      >
+      <span className="relative grid size-8 shrink-0 place-items-center text-xl">
         <EntityIcon icon={task.icon} size="lg" />
         {done ? (
-          <span className="absolute -bottom-0.5 -right-0.5 grid size-4 place-items-center rounded-full bg-progress text-progress-foreground ring-2 ring-card">
+          <span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full bg-progress text-progress-foreground ring-2 ring-card">
             <Check className="size-2.5" />
           </span>
         ) : null}

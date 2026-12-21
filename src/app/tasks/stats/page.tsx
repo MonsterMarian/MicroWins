@@ -11,7 +11,7 @@ function TaskStatsInner() {
 
 export default function TaskStatsPage() {
   return (
-    <React.Suspense fallback={<div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />}>
+    <React.Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-card" />}>
       <TaskStatsInner />
     </React.Suspense>
   );

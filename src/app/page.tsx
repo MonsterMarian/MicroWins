@@ -7,9 +7,9 @@ import { ProjectsHub } from "@/components/projects/projects-hub";
 function Skeleton() {
   return (
     <div className="flex flex-col gap-4">
-      <div className="h-16 animate-pulse rounded-[1.25rem] bg-card" />
-      <div className="h-28 animate-pulse rounded-[1.25rem] bg-card" />
-      <div className="h-64 animate-pulse rounded-[1.25rem] bg-card" />
+      <div className="h-16 animate-pulse rounded-lg bg-card" />
+      <div className="h-28 animate-pulse rounded-lg bg-card" />
+      <div className="h-64 animate-pulse rounded-lg bg-card" />
     </div>
   );
 }

@@ -2,20 +2,21 @@
 
 import * as React from "react";
 import { useStore } from "@/components/providers/store-provider";
-import { ProjectsHub } from "@/components/projects/projects-hub";
+import { useViews } from "@/designs/design-root";
 
 function Skeleton() {
   return (
     <div className="flex flex-col gap-4">
-      <div className="h-16 animate-pulse rounded-lg bg-card" />
-      <div className="h-28 animate-pulse rounded-lg bg-card" />
-      <div className="h-64 animate-pulse rounded-lg bg-card" />
+      <div className="h-16 animate-pulse rounded-lg bg-muted/40" />
+      <div className="h-28 animate-pulse rounded-lg bg-muted/40" />
+      <div className="h-64 animate-pulse rounded-lg bg-muted/40" />
     </div>
   );
 }
 
 export default function HomePage() {
   const { hydrated } = useStore();
+  const { ProjectsHub } = useViews();
 
   if (!hydrated) return <Skeleton />;
 

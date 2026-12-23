@@ -2,17 +2,21 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
-import { TaskAnalytics } from "@/components/projects/task-analytics";
+import { useViews } from "@/designs/design-root";
 
-function TaskStatsInner() {
-  const id = useSearchParams().get("id") ?? "";
-  return <TaskAnalytics taskId={id} />;
+/**
+ * Detail jede přes `?id=`, ne přes dynamickou routu. Statický export (a tím
+ * i APK) neumí předgenerovat cesty pro id, která vzniknou až v telefonu.
+ */
+function Inner() {
+  const { TaskAnalytics } = useViews();
+  return <TaskAnalytics taskId={useSearchParams().get("id") ?? ""} />;
 }
 
-export default function TaskStatsPage() {
+export default function Page() {
   return (
-    <React.Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-card" />}>
-      <TaskStatsInner />
+    <React.Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-muted/40" />}>
+      <Inner />
     </React.Suspense>
   );
 }

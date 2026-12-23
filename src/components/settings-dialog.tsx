@@ -52,6 +52,7 @@ import {
 import { Section } from "./settings/section";
 import { DueRulesSection } from "./settings/due-rules-section";
 import { CalendarSection } from "./settings/calendar-section";
+import { DesignChoice } from "@/components/settings/design-choice";
 import { formatDuration } from "@/lib/todos";
 import { logoImage } from "@/lib/logo-image";
 import { getServerTheme, getTheme, setTheme, subscribeTheme } from "@/lib/theme";
@@ -102,6 +103,10 @@ export function SettingsDialog({
           </div>
         ) : activeTab === "appearance" ? (
           <div className="flex flex-col gap-8 animate-in-up">
+            <Section title="Verze vzhledu" hint="Platí jen v tomhle zařízení, data jsou pořád stejná.">
+              <DesignChoice />
+            </Section>
+
             <Section title="Vzhled">
               <ThemeChoice />
               <SwitchGroup>

@@ -88,6 +88,86 @@
 }
 
 /*
+ * Původní vzhled (lib/design.ts). `:where` nepřidává váhu, takže přepisy níž
+ * ([data-accent]) platí ve všech vzhledech stejně.
+ */
+:root:where([data-design="v1"]) {
+  color-scheme: normal;
+  --radius: 0.625rem;
+
+  --background: oklch(0.995 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.21 0.006 285.885);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.705 0.015 286.067);
+
+  /* Jediný barevný akcent v appce: jantar = microwin/rekord. */
+  --win: oklch(0.72 0.16 62);
+  --win-foreground: oklch(0.99 0 0);
+  --win-muted: oklch(0.96 0.035 75);
+  --win-muted-foreground: oklch(0.46 0.11 55);
+
+  /*
+   * Postup má vlastní barvu: zelenou. Odstín 145° je od jantaru winů (62°)
+   * dost daleko, aby se obě barvy na obrazovce nepletly, a leží tam, kde má
+   * gamut zelené špičku - proto snese vysokou sytost, aniž by se v sRGB
+   * usekla. Komu dvě barvy vadí, přepne v Nastavení na bílou (`data-accent`).
+   */
+  --progress: #00ff00;
+  --progress-foreground: oklch(0.141 0.005 285.823);
+  --progress-muted: color-mix(in oklab, #00ff00 20%, transparent);
+  --progress-muted-foreground: #008800;
+  --track: oklch(0.9 0.004 286.32);
+}
+
+.dark:where([data-design="v1"]) {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.19 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.19 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.92 0.004 286.32);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.552 0.016 285.938);
+
+  --win: oklch(0.78 0.15 68);
+  --win-foreground: oklch(0.17 0.02 60);
+  --win-muted: oklch(0.32 0.06 66);
+  --win-muted-foreground: oklch(0.88 0.09 75);
+
+  --progress: #00ff00;
+  --progress-foreground: oklch(0.141 0.005 285.823);
+  --progress-muted: color-mix(in oklab, #00ff00 20%, transparent);
+  --progress-muted-foreground: #00ff00;
+  --track: oklch(1 0 0 / 14%);
+}
+
+/*
  * Bílý postup. Bere si stejnou dvojici jako tlačítka (`--primary`), takže bílé
  * „Nový úkol" a pruh postupu mluví stejným jazykem a barevný akcent zbyde
  * v appce jediný - jantar u microwinů.
@@ -300,6 +380,10 @@
     font-weight: 620;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.035em;
+  }
+
+  /* v2 bere výšku řádku z velikosti textu; `:where` drží stejnou váhu jako výš. */
+  :where(html:not([data-design="v2"])) .mw-score {
     line-height: 1;
   }
 
@@ -478,5 +562,150 @@
 
   .scroll-quiet:hover::-webkit-scrollbar-thumb {
     background: color-mix(in oklab, var(--foreground) 32%, transparent);
+  }
+}
+
+/* Co mají navíc starší vzhledy v1 a v2. Vybere-li se jeden, zmizí i s jejich složkou v src/designs. */
+@layer components {
+  /*
+   * Posuvník hodnoty úkolu - vlastní jezdec, stopa kreslí obal. Jezdec je
+   * schválně vyšší než stopa a se stínem: prstem se za něj musí dát chytit
+   * a musí být vidět, kde přesně hodnota stojí.
+   */
+  .slider-input::-webkit-slider-thumb {
+    appearance: none;
+    width: 8px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--progress);
+    border: 2px solid var(--card);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+    cursor: grab;
+    transition: transform 0.12s ease-out;
+  }
+
+  .slider-input:active::-webkit-slider-thumb {
+    transform: scale(1.15);
+    cursor: grabbing;
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 8px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--progress);
+    border: 2px solid var(--card);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+    cursor: grab;
+  }
+
+  .slider-input::-moz-range-track {
+    background: transparent;
+  }
+
+  [data-design="v1"] .mw-swatch-green {
+    background: #00ff00;
+  }
+}
+
+@layer base {
+  [data-design="v1"] body {
+    font-family:
+      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+      sans-serif;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@layer utilities {
+  [data-design="v2"] .mw-score {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  /* Cihla dopadne, zmáčkne se a srovná - jen ta, která právě přibyla. */
+  @keyframes mw-brick {
+    0% {
+      opacity: 0;
+      transform: translateY(-36px);
+    }
+    55% {
+      opacity: 1;
+      transform: none;
+    }
+    72% {
+      transform: scale(1.14, 0.62);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  .mw-brick {
+    transform-origin: bottom;
+    animation: mw-brick 0.5s cubic-bezier(0.3, 0, 0.4, 1) both;
+  }
+
+  /* Osm teček, které se po odškrtnutí rozletí a zmizí. */
+  @keyframes mw-burst {
+    from {
+      opacity: 1;
+      transform: rotate(var(--angle)) translateY(-8px);
+    }
+    to {
+      opacity: 0;
+      transform: rotate(var(--angle)) translateY(-22px) scale(0.3);
+    }
+  }
+
+  .mw-burst {
+    animation: mw-burst 0.45s ease-out both;
+  }
+
+  @keyframes mw-shine {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  .mw-shine {
+    animation: mw-shine 0.75s ease-out both;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, white 65%, transparent) 50%,
+      transparent 100%
+    );
+  }
+
+  @keyframes mw-pop-spring {
+    40% {
+      transform: scale(1.09);
+    }
+  }
+
+  :is([data-design="v1"], [data-design="v2"]) .mw-pop {
+    animation: mw-pop-spring 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mw-brick,
+    :is([data-design="v1"], [data-design="v2"]) .mw-pop {
+      animation: none;
+    }
+
+    .mw-shine,
+    .mw-burst {
+      display: none;
+    }
   }
 }

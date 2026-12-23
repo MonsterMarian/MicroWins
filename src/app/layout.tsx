@@ -2,11 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import { RESCUE_SCRIPT } from "@/lib/live-update";
-import { AppShell } from "@/components/app-shell";
-import { SyncDialogs } from "@/components/account/adopt-dialog";
-import { AuthGate } from "@/components/account/login-screen";
 import { StoreProvider } from "@/components/providers/store-provider";
-import { ToastProvider } from "@/components/providers/toast-provider";
+import { DesignRoot } from "@/designs/design-root";
+import { DESIGN_SCRIPT } from "@/lib/design";
 
 /* Písmo se stáhne při buildu a jede z balíku, appka v telefonu na síť nečeká. */
 const archivo = Archivo({
@@ -43,18 +41,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="cs" className={archivo.variable} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: DESIGN_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: RESCUE_SCRIPT }} />
       </head>
       <body className="min-h-screen antialiased">
         <StoreProvider>
-          <ToastProvider>
-            {/* Bez účtu se dál nejde - data žijí v databázi. */}
-            <AuthGate>
-              <AppShell>{children}</AppShell>
-              <SyncDialogs />
-            </AuthGate>
-          </ToastProvider>
+          <DesignRoot>{children}</DesignRoot>
         </StoreProvider>
       </body>
     </html>

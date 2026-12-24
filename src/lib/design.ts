@@ -12,7 +12,7 @@ export const DESIGNS = [
   { id: "v1", label: "Původní", hint: "Jak appku znáš" },
   { id: "v2", label: "Nový v2", hint: "Barvy loga, cihly" },
   { id: "v3", label: "Nový v3", hint: "Střídmý, jedna lišta" },
-  { id: "v4", label: "Nový v4", hint: "v3, odvážné barvy" },
+  { id: "v4", label: "Nový v4", hint: "Černá a volt, velká čísla" },
 ] as const;
 
 export type DesignId = (typeof DESIGNS)[number]["id"];

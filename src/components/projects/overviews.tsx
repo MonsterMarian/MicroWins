@@ -518,7 +518,7 @@ function PulseOverview() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Card>
+      <Card className="mw-hero">
         <Link href="/tree" className="block rounded-lg transition-colors active:bg-accent/60">
           <WeekWins />
         </Link>

@@ -28,7 +28,7 @@ export function TodayPanel() {
 
   /* Týden ve sloupcích patří do Dnes; tady stačí, co dnes padlo. */
   return (
-    <Card className="overflow-hidden">
+    <Card className="mw-hero overflow-hidden">
       <div className="flex items-baseline gap-3 p-5 pb-3">
         <span
           className={cn("mw-score text-4xl", count > 0 ? "text-win" : "text-muted-foreground")}

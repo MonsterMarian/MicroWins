@@ -168,75 +168,80 @@
 }
 
 /*
- * v4 = obrazovky v3, jiné barvy (docs/navrh-v4.md). Neutrály nejsou břidlicová
- * modř Tailwindu, ale uhel s nádechem značky (odstín 50, sytost 0,004-0,012).
- * Značka je signální oranžová: hlavní tlačítka, microwiny a vybraná místa.
- * Postup má limetku, odstínem i světlostí daleko od oranžové, takže se
- * význam nesplete. Kontrast ověřený podle WCAG (text 4,5:1, prvky 3:1).
+ * v4 „Volt“ = obrazovky v3 v odvážné kůži (docs/navrh-v4.md). Základ je čistě
+ * černobílý, bez nádechu do modré ani hnědé. Jediná barva je volt a chodí ve
+ * velkých plochách: hrdinská karta, hlavní tlačítko, místo v liště, série.
+ * Pravidla kůže (hrdinská karta, inverzní výběr, písmo) jsou na konci souboru.
  */
 :root:where([data-design="v4"]) {
-  --background: oklch(0.968 0.004 60);
-  --foreground: oklch(0.2 0.012 50);
+  --radius: 1rem;
+  --volt: oklch(0.93 0.22 122);
+  --ink: oklch(0.15 0 0);
+
+  --background: oklch(0.95 0 0);
+  --foreground: var(--ink);
   --card: oklch(1 0 0);
   --popover: oklch(1 0 0);
-  --primary: oklch(0.66 0.2 46);
-  --primary-foreground: oklch(0.19 0.04 45);
-  --secondary: oklch(0.94 0.006 60);
-  --muted: oklch(0.955 0.005 60);
-  --muted-foreground: oklch(0.48 0.014 55);
-  --accent: oklch(0.935 0.008 60);
-  --destructive: oklch(0.55 0.22 22);
-  --border: oklch(0.9 0.006 60);
-  --input: oklch(0.86 0.008 60);
-  --ring: oklch(0.66 0.2 46);
+  --primary: var(--volt);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.93 0 0);
+  --muted: oklch(0.945 0 0);
+  --muted-foreground: oklch(0.46 0 0);
+  --accent: oklch(0.92 0 0);
+  --destructive: oklch(0.56 0.23 27);
+  --border: oklch(0.88 0 0);
+  --input: oklch(0.84 0 0);
+  --ring: var(--ink);
 
-  --win: oklch(0.64 0.2 45);
-  --win-foreground: oklch(0.19 0.04 45);
-  --win-muted: oklch(0.95 0.04 60);
-  --win-muted-foreground: oklch(0.47 0.14 45);
+  /* Na bílé je volt neviditelný jako text i čára - tam mluví černá, volt jen jako plocha. */
+  --win: var(--ink);
+  --win-foreground: var(--volt);
+  --win-muted: var(--volt);
+  --win-muted-foreground: var(--ink);
 
-  --mint: oklch(0.53 0.16 138);
-  --mint-foreground: oklch(0.985 0.01 138);
-  --mint-text: oklch(0.43 0.13 138);
-  --track: oklch(0.92 0.006 60);
-  /* Vybraná záložka zůstává neutrální: oranžová patří akcím, ztmavená by zhnědla. */
-  --segment: oklch(0.905 0.01 60);
+  --mint: var(--ink);
+  --mint-foreground: var(--volt);
+  --mint-text: var(--ink);
+  --track: oklch(0.9 0 0);
+  --segment: oklch(0.88 0 0);
 }
 
 .dark:where([data-design="v4"]) {
-  --background: oklch(0.155 0.006 50);
-  --foreground: oklch(0.97 0.004 70);
-  --card: oklch(0.205 0.007 50);
-  --popover: oklch(0.245 0.008 50);
-  --primary: oklch(0.74 0.18 52);
-  --primary-foreground: oklch(0.2 0.04 45);
-  --secondary: oklch(0.265 0.008 50);
-  --muted: oklch(0.245 0.008 50);
-  --muted-foreground: oklch(0.73 0.012 60);
-  --accent: oklch(0.28 0.009 50);
-  --destructive: oklch(0.68 0.2 20);
-  --destructive-foreground: oklch(0.18 0.04 20);
-  --border: oklch(0.9 0.02 60 / 10%);
-  --input: oklch(0.9 0.02 60 / 16%);
-  --ring: oklch(0.74 0.18 52);
+  --background: oklch(0.1 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.18 0 0);
+  --popover: oklch(0.22 0 0);
+  --primary: var(--volt);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.25 0 0);
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.26 0 0);
+  --destructive: oklch(0.68 0.22 25);
+  --destructive-foreground: var(--ink);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--volt);
 
-  --win: oklch(0.74 0.18 52);
-  --win-foreground: oklch(0.2 0.04 45);
-  --win-muted: oklch(0.31 0.07 50);
-  --win-muted-foreground: oklch(0.88 0.1 60);
+  --win: var(--volt);
+  --win-foreground: var(--ink);
+  --win-muted: var(--volt);
+  --win-muted-foreground: var(--ink);
 
-  --mint: oklch(0.88 0.2 128);
-  --mint-foreground: oklch(0.2 0.05 130);
-  --mint-text: var(--mint);
-  --track: oklch(0.3 0.008 60);
-  --segment: oklch(0.36 0.012 50);
+  --mint: var(--volt);
+  --mint-foreground: var(--ink);
+  --mint-text: var(--volt);
+  --track: oklch(0.28 0 0);
+  --segment: oklch(0.34 0 0);
+  /* Volt přimíchaný do tmavé dá olivu - štítky změn mají šedý podklad a voltový text. */
+  --progress-muted: oklch(0.26 0 0);
 }
 
 .dark:where([data-design="v4"]) .mw-raised {
-  --secondary: oklch(0.31 0.009 50);
-  --muted: oklch(0.29 0.009 50);
-  --accent: oklch(0.33 0.01 50);
-  --track: oklch(0.36 0.01 60);
+  --secondary: oklch(0.29 0 0);
+  --muted: oklch(0.27 0 0);
+  --accent: oklch(0.3 0 0);
+  --track: oklch(0.34 0 0);
 }
 
 /*
@@ -787,4 +792,114 @@
       display: none;
     }
   }
+}
+
+/*
+ * --- v4 „Volt“: kůže nad obrazovkami v3 -----------------------------------
+ * Mimo vrstvy schválně: přebije utility Tailwindu bez !important. Háčky
+ * (mw-hero, mw-pill, mw-nav-pill, mw-tabbar) v ostatních vzhledech nic nedělají.
+ */
+
+/* Hrdinská karta: hlavní číslo obrazovky stojí na plné ploše voltu, uvnitř černá. */
+html[data-design="v4"] .mw-hero {
+  --card: var(--volt);
+  --card-foreground: var(--ink);
+  --foreground: var(--ink);
+  --muted-foreground: color-mix(in oklab, var(--ink) 72%, var(--volt));
+  --muted: color-mix(in oklab, var(--ink) 9%, transparent);
+  --secondary: color-mix(in oklab, var(--ink) 9%, transparent);
+  --accent: color-mix(in oklab, var(--ink) 13%, transparent);
+  --border: color-mix(in oklab, var(--ink) 16%, transparent);
+  --input: color-mix(in oklab, var(--ink) 26%, transparent);
+  --track: color-mix(in oklab, var(--ink) 15%, transparent);
+  --win: var(--ink);
+  --win-foreground: var(--volt);
+  --win-muted: var(--ink);
+  --win-muted-foreground: var(--volt);
+  --progress: var(--ink);
+  --progress-foreground: var(--volt);
+  --progress-muted: color-mix(in oklab, var(--ink) 12%, transparent);
+  --progress-muted-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--volt);
+  --destructive: oklch(0.45 0.2 27);
+  --ring: var(--ink);
+}
+
+/* Minulé dny týdne jen ztmavený volt, dnešek plně černý. */
+html[data-design="v4"] .mw-hero .bg-win\/50 {
+  background-color: color-mix(in oklab, var(--ink) 22%, transparent);
+}
+
+html[data-design="v4"] .mw-hero .mw-score.text-4xl {
+  font-size: 3.5rem;
+}
+
+html[data-design="v4"] .mw-hero .mw-score.text-5xl {
+  font-size: 4.5rem;
+}
+
+html[data-design="v4"] .mw-hero .mw-score.text-6xl {
+  font-size: 5.5rem;
+}
+
+/* Čísla těžká a zúžená jako na sportovní tabuli; Archivo má osu šířky v balíku. */
+html[data-design="v4"] .mw-score {
+  font-weight: 800;
+  font-stretch: 78%;
+  letter-spacing: -0.02em;
+}
+
+html[data-design="v4"] .mw-safe-top h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  font-stretch: 85%;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+/* Výběr je inverzní: bílá na černé, černá na bílé. */
+html[data-design="v4"] .mw-pill {
+  background: var(--foreground);
+}
+
+html[data-design="v4"] [data-active="true"] {
+  color: var(--background);
+}
+
+/* Vybraná volba má obrys v barvě textu; voltový obrys by na bílé zmizel. */
+html[data-design="v4"] .ring-primary {
+  --tw-ring-color: var(--foreground);
+}
+
+html[data-design="v4"]:not(.dark) .border-primary {
+  border-color: var(--foreground);
+}
+
+/* Odznak série je voltová plocha - ikona v něm nesmí mít stejnou barvu. */
+html[data-design="v4"] .bg-win-muted .text-win {
+  color: var(--win-muted-foreground);
+}
+
+/* Místo ve spodní liště nese volt, ikona na něm černá. O 4 px nižší než ve v3,
+   aby popisek pod ní nesahal do plochy. */
+html[data-design="v4"] .mw-nav-pill {
+  height: 1.75rem;
+  background: var(--volt);
+}
+
+html[data-design="v4"] .mw-tabbar a[aria-current="page"] svg {
+  color: var(--ink);
+}
+
+html[data-design="v4"] .mw-safe-top nav a[aria-current="page"] {
+  background: var(--volt);
+  color: var(--ink);
+}
+
+/* Vypnuté hlavní tlačítko by z voltu udělalo olivu - ve v4 zešedne. */
+html[data-design="v4"] button.bg-primary:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  opacity: 1;
 }

@@ -1,5 +1,5 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-24 15:38
+Aktualizováno: 2026-12-24 16:00
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
@@ -9,7 +9,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - Repo https://github.com/MonsterMarian/MicroWins, větev `main`, píše do ní i někdo jiný: před pushem pull.
 
 ## Hotovo
-- 2026-12-24 — Vzhled v4 = obrazovky v3 s odvážnými barvami (uhlové neutrály, signální oranžová pro akce a microwiny, limetka pro postup). Jen CSS proměnné a `v4: v3` ve `VIEWS`; proč byla v3 „AI slop“ a paleta s kontrasty v `docs/navrh-v4.md`. Přepínač vzhledů má 2 × 2 dlaždice.
+- 2026-12-24 — Vzhled v4 „Volt“ = obrazovky v3 v odvážné kůži: černobílý základ bez nádechu, volt ve velkých plochách (hrdinská karta `mw-hero`, tlačítka, místo v liště), inverzní výběr, těžká zúžená čísla. První v4 (uhel + oranžová + limetka, jen výměna barev) uživatel odmítl jako „mega shit“ a je smazaná; poučení v `docs/navrh-v4.md`. Přepínač vzhledů má 2 × 2 dlaždice.
 - 2026-12-24 — v3, druhé kolo (jen v3, v1/v2 po pixelech beze změny na 44 obrazovkách): datum pod „Dnes“, detail projektu má v liště Statistiky/Upravit/„⋯“ (Milníky, archiv, mazání v `ActionSheet`) a Zbývá/Tempo/Uplynulo v `Figures`, plovoucí tlačítko nezakrývá konec stránky, větší zásah zaškrtávátka v time boxu, hotový úkol bez ikony má fajfku uprostřed. Popis v `docs/navrh-v3.md`.
 - 2026-12-23 — Vzhledy v1/v2/v3 sloučené do `main` a přepínatelné v Nastavení → Vzhled → Verze vzhledu (výchozí původní, volba jen v zařízení). Struktura viz `NOTES.md`, řádek „Tři vzhledy v jedné appce“. Ověřeno po pixelech proti původním větvím: 11 obrazovek × tmavé/světlé × 3 vzhledy, 0 rozdílů.
 - 2026-12-21 — v3 dodělaná (`design-v3`): kolečko s ryskami místo jezdce v detailu úkolu (`ui/ruler.tsx`, krok `niceStep`, cvaknutí na rysku), ikony bez dlaždic i v hlavičkách, týdenní graf jen v Dnes (Strom má jen dnešní microwiny), dialogy a panely 20 px, skupiny 12 px.
@@ -41,6 +41,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-24 16:00 — „v4 vypadá mega shit, smaž a udělej něco bold“ → nová v4 „Volt“ (viz Hotovo); 505 testů, tsc a build OK, v1–v3 po pixelech beze změny (66 obrazovek), OTA. Na telefonu NEOVĚŘENO.
 - 2026-12-24 15:38 — „udělej v4 = v3 s odvážnějšími barvami, zjisti proč je to AI slop“ → viz Hotovo; 505 testů, tsc a build OK, v1–v3 po pixelech beze změny (66 obrazovek), kontrast WCAG spočítaný, OTA. Na telefonu NEOVĚŘENO.
 - 2026-12-24 15:00 — „pokračuj ve v3, ať líp vypadá a líp se ovládá, co nejpraktičtější“ → viz Hotovo; 504 testů, tsc a build OK, dotykem ověřené „⋯“ s dialogy a zásah zaškrtávátka, OTA. Na telefonu NEOVĚŘENO (nebyl připojený).
 - 2026-12-23 21:57 — „mergni design větve a dej do nastavení přepínač, ať se na to podívám na telefonu“ → viz Hotovo; 504 testů, tsc a build OK, OTA. Na telefonu NEOVĚŘENO (nebyl připojený).

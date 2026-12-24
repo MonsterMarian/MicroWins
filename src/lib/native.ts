@@ -69,7 +69,7 @@ export async function syncStatusBar(dark: boolean): Promise<void> {
     await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light });
     // Pozadí lišty podle vzhledu (viz globals.css); v2 a v3 mají stejné.
     const [night, day] =
-      { v1: ["#09090B", "#FDFDFD"], v4: ["#0E0B0A", "#F6F4F2"] }[document.documentElement.dataset.design ?? ""] ??
+      { v1: ["#09090B", "#FDFDFD"], v4: ["#030303", "#EEEEEE"] }[document.documentElement.dataset.design ?? ""] ??
       ["#08111D", "#EBF1F5"];
     await StatusBar.setBackgroundColor({ color: dark ? night : day });
   } catch {

@@ -291,7 +291,7 @@ function BottomNav() {
   return (
     <nav
       aria-label="Hlavní navigace"
-      className="mw-safe-bottom mw-safe-x fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 backdrop-blur sm:hidden"
+      className="mw-tabbar mw-safe-bottom mw-safe-x fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 backdrop-blur sm:hidden"
     >
       <div className="relative mx-auto flex w-full max-w-4xl">
         {index >= 0 ? (
@@ -300,7 +300,7 @@ function BottomNav() {
             className="absolute inset-y-0 left-0 flex justify-center pt-3 transition-transform duration-200 ease-out motion-reduce:transition-none"
             style={{ width: `${100 / items.length}%`, transform: `translateX(${index * 100}%)` }}
           >
-            <span className="h-8 w-14 rounded-full bg-segment" />
+            <span className="mw-nav-pill h-8 w-14 rounded-full bg-segment" />
           </span>
         ) : null}
         <SortableList

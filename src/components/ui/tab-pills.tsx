@@ -43,7 +43,7 @@ export function TabPills({
         <span
           aria-hidden
           className={cn(
-            "absolute inset-y-1 left-0 rounded-md transition-[transform,width] duration-200 ease-out motion-reduce:transition-none",
+            "mw-pill absolute inset-y-1 left-0 rounded-md transition-[transform,width] duration-200 ease-out motion-reduce:transition-none",
             inset ? "bg-card dark:bg-segment" : "bg-segment",
           )}
           style={{ width: pill.width, transform: `translateX(${pill.left}px)` }}

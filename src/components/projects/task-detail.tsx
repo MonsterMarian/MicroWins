@@ -237,7 +237,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
         </Button>
       </header>
 
-      <Card>
+      <Card className="mw-hero">
         <CardContent className="flex flex-col gap-4 p-5">
           {binary ? (
             /* Cíl 1 bez podúkolů: není co posouvat, buď je hotovo, nebo není. */

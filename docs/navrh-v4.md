@@ -1,52 +1,52 @@
-# MicroWins v4: v3 s odvážnými barvami
+# MicroWins v4 „Volt“: odvážná kůže nad v3
 
-v4 má stejné obrazovky jako v3 (`designs/design-root.tsx`: `v4: v3`). Liší se jen barevné proměnné v `src/app/globals.css` (bloky `[data-design="v4"]`) a barva stavové lišty v `lib/native.ts`. Zapíná se v Nastavení → Vzhled → Verze vzhledu → Nový v4.
+v4 má stejné obrazovky jako v3 (`designs/design-root.tsx`: `v4: v3`). Liší se kůží v `src/app/globals.css`: proměnné v blocích `[data-design="v4"]` a pravidla na konci souboru. Zapíná se v Nastavení → Vzhled → Verze vzhledu → Nový v4.
 
-## Proč barvy v3 působily jako „AI slop“
+První pokus o v4 (2026-12-24) jen vyměnil barvy v3 za uhel, oranžovou a limetku. Uživatel ho odmítl („vypadá to mega shit“) a byl smazán. Poučení: **výměna palety při stejném rozvržení není odvážná**. Oranžová s limetkou na hnědavém uhlu působila špinavě a každá barva zůstala v malém proužku jako dřív.
 
-Generátory UI skládají to nejčastější, co viděly, a to jsou výchozí barvy Tailwindu a shadcn/ui. v3 je měla skoro beze změny:
+## Proč byla v3 „AI slop“
 
-- **Pozadí a karty** byly tmavá břidlicová modř, odstín 255 (Tailwind `slate-900/800`). Zmiňované zdroje uvádějí modrou kolem odstínu 250 přímo jako „reflexní“ volbu, které se vyhnout.
-- **Postup** byla smaragdová máta (odstín 165, `emerald-400`), **microwin** jantar (`amber-400`) a **chyba** červená (`red-500`). Celá paleta je tedy výchozí sada „slate + emerald + amber + red“, kterou má skoro každá vygenerovaná nástěnka.
-- **Hlavní tlačítko** bylo bílé na tmavé a inkoustové na světlé. To je výchozí `primary` shadcn/ui. Tlačítko „Nový projekt“ tak nemělo žádnou barvu značky.
-- **Dva stejně hlasité akcenty**: máta i jantar měly podobnou sytost i světlost a přetahovaly se o pozornost. Značka neměla jednu barvu, kterou by si ji člověk zapamatoval.
+Generátory UI skládají to nejčastější, tedy výchozí barvy Tailwindu a shadcn/ui. v3 měla skoro beze změny:
+- pozadí ve tmavé břidlicové modré (odstín 255),
+- smaragdovou mátu pro postup a jantar pro microwiny,
+- bílá tlačítka.
 
-## Co dělají profesionální appky
+Barvy chodily jen v tenkých pruzích a štítcích, takže obrazovka působila šedě a bez značky.
 
-- **Jedna barva značky, použitá s jistotou.** Strava má oranžovou, Spotify zelenou a Things modrou se žlutou. Barva značky patří akcím a tomu hlavnímu, zbytek je neutrální. Akcent má zhruba 10 % plochy (pravidlo 60-30-10).
-- **Neutrály s nádechem značky, ne čistá šedá ani výchozí břidlice.** Sytost kolem 0,005 až 0,015 v OKLCH a odstín směrem k barvě značky.
-- **Tmavý režim není černá ani námořnická modř.** Pozadí je tmavě šedé se světlostí zhruba 12 až 18 %. Plochy se zvedají po krocích světlosti.
-- **Barva nese význam a dvě barvy se nepletou.** Liší se odstínem i světlostí, ne jen odstínem.
-- **Kontrast podle WCAG**: text 4,5:1, velký text a prvky ovládání 3:1.
-- **Pozor na druhou past.** Když se zakáže fialová, generátory sklouznou ke krémovému pozadí s tlumenou terakotou. v4 proto nemá krém ani tlumené barvy: neutrály jsou skoro bez barvy a oranžová je plně sytá.
+## Co je ve v4 jinak
 
-## Paleta v4
+1. **Černobílý základ bez nádechu.** Neutrály mají nulovou sytost, takže nehnědnou ani nemodrají. Tmavý režim je skoro černý (#030303, karty #121212), světlý je šedý papír (#EEEEEE) s bílými kartami.
+2. **Jedna elektrická barva, volt** `oklch(0.93 0.22 122)` (#D0FD20), **ve velkých plochách**:
+   - **Hrdinská karta**: hlavní karta obrazovky je celá voltová a uvnitř je černá. Je to číslo microwinů v Dnes, dnešek ve Stromu a horní karta detailu projektu i úkolu. Háček `mw-hero` jen přepíše proměnné, takže všechno uvnitř (pruh, kolečko, tlačítka, `Figures`) zčerná samo.
+   - plovoucí tlačítko a hlavní tlačítka,
+   - místo ve spodní liště (voltová pilulka s černou ikonou),
+   - odznak série a toasty.
+3. **Výběr je inverzní.** Vybraná záložka je bílá na černé, nebo černá na bílé (`mw-pill`). Vybraná volba má obrys v barvě textu (`ring-primary`).
+4. **Čísla jsou těžká a zúžená.** `.mw-score` má tloušťku 800 a šířku 78 % (Archivo má osu šířky v balíku). Na hrdinské kartě jsou čísla o třetinu větší. Název místa v hlavičce má 32 px, tloušťku 800 a šířku 85 %.
+5. **Větší zaoblení**: `--radius` je 16 px místo 12 px.
 
-| Úloha | Tmavý režim | Světlý režim |
-|---|---|---|
-| Pozadí | uhel `oklch(0.155 0.006 50)` #0E0B0A | `oklch(0.968 0.004 60)` #F6F4F2 |
-| Karta | `oklch(0.205 0.007 50)` #1A1614 | bílá |
-| Značka = hlavní tlačítko a microwin | signální oranžová `oklch(0.74 0.18 52)` #FF8421, text na ní tmavý | `oklch(0.66 0.2 46)` #EF5E00, text tmavý |
-| Postup | limetka `oklch(0.88 0.2 128)` #B1EF4A | zelená `oklch(0.53 0.16 138)` #348008 |
-| Chyba, po termínu | `oklch(0.68 0.2 20)` #FB5663 | `oklch(0.55 0.22 22)` #D40530 |
-| Vybraná záložka | neutrální `oklch(0.36 0.012 50)` | `oklch(0.905 0.01 60)` |
+## Pravidla barvy
 
-- **Oranžová patří akcím a microwinům** (plovoucí tlačítko, Přidat, Vytvořit, počet microwinů, série). Vybraná záložka zůstala neutrální, protože ztmavená oranžová vypadala hnědě a přebíjela tlačítka.
-- **Limetka a oranžová jsou od sebe daleko** odstínem (128 a 52) i světlostí, takže postup a microwin se nepletou. Červená má odstín 20, ne 40, aby se nepletla s oranžovou.
-- **Volba „Barva postupu“ v Nastavení** (bílá, oranžová) platí i ve v4.
-- **Kontrast** byl ověřený výpočtem pro všechny dvojice: text na pozadí i kartě, šedý text, text na tlačítku, postup na kolejnici, štítky změn a červená. Nejtěsnější je oranžové tlačítko na světlém pozadí (3,05:1, hranice je 3).
+- **Ve tmě** je volt i text: postup, „+4,2 % dnes“, série v Analýze.
+- **Na světlé** je volt jen plocha. Jako text nebo čára by na bílé zmizel (kontrast 1,1 : 1), takže postup, čísla i dlaždice kalendáře jsou černé.
+- **Nikde žádná oliva.** Volt přimíchaný do černé dává olivu. Štítky změn proto mají šedý podklad s voltovým textem. Vypnuté hlavní tlačítko zešedne místo poloprůhledného voltu. Minulé dny v týdenním grafu jsou ztmavený volt s 22 % černé.
+- **Červená** (po termínu) je `oklch(0.68 0.22 25)` ve tmě a `oklch(0.56 0.23 27)` na světlé. Na voltu je tmavší `oklch(0.45 0.2 27)`.
+- **Kontrast** je spočítaný: černá na voltu 16,7 : 1, text na kartách 17 až 19 : 1, šedý text 7 : 1 a víc, červená 5,2 až 5,7 : 1.
+
+## Háčky v komponentách v3
+
+`mw-hero` (Card v `overviews.tsx`, `today-panel.tsx`, `project-detail.tsx`, `task-detail.tsx`), `mw-pill` (`ui/tab-pills.tsx`), `mw-nav-pill` a `mw-tabbar` (`app-shell.tsx`). V ostatních vzhledech nedělají nic. v1 až v3 jsou po pixelech stejné (66 obrazovek).
 
 ## Co dál
 
-- Na telefonu se v4 nezkoušela (nebyl připojený).
-- Minulé dny v týdenním grafu Dnes mají oranžovou s 50% krytím. Na uhlovém pozadí působí hnědě. Oprava by byla změna komponenty, ne barvy, a tu má v4 společnou s v3.
-- Vyřazení v4 = smazat řádek v `DESIGNS`, `v4: v3` ve `VIEWS`, bloky `[data-design="v4"]` v `globals.css` a položku `v4` v `syncStatusBar`.
+- Na telefonu se v4 nezkoušela.
+- Obsazené půlhodiny v time boxu mají ve tmě 10 % voltu, což dává tmavou olivu. Zatím nechané.
+- Vyřazení v4: smazat řádek v `DESIGNS`, `v4: v3` ve `VIEWS`, bloky `[data-design="v4"]` a kůži na konci `globals.css` a položku `v4` v `syncStatusBar`. Háčky mohou zůstat.
 
 ## Zdroje
 
-- [Why every AI-built website looks the same (Tailwind indigo-500)](https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p)
+- [Why every AI-built website looks the same](https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p)
 - [AI design isn't ugly, it's fluent (UX Collective)](https://uxdesign.cc/ai-design-isnt-ugly-it-s-fluent-and-thats-the-problem-131b2f4eb78c)
 - [LLM UI smells: audit checklist](https://yage.ai/share/llm-ui-smells-two-step-audit-en-20261212.md)
 - [Color & Contrast (impeccable)](https://cdn.jsdelivr.net/npm/@nqlib/nqui@0.6.3/docs/nqui-skills/impeccable/reference/color-and-contrast.md)
 - [Refero: color](https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/color.md)
-- [The magic of dark mode color tinting (UX Movement)](https://uxmovement.substack.com/p/the-magic-of-dark-mode-color-tinting)

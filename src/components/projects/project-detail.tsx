@@ -156,7 +156,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         </div>
       </header>
 
-      <Card>
+      <Card className="mw-hero">
         <CardContent className="flex flex-col gap-4 p-5">
           <div className="relative flex items-end justify-between gap-3">
             <DeltaBubble value={stats.percent} format={formatTenth} className="left-10" />

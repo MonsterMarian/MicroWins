@@ -67,9 +67,10 @@ export async function syncStatusBar(dark: boolean): Promise<void> {
   if (!isNative()) return;
   try {
     await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light });
-    // Původní vzhled má jiné pozadí než v2 a v3 (viz globals.css).
+    // Pozadí lišty podle vzhledu (viz globals.css); v2 a v3 mají stejné.
     const [night, day] =
-      document.documentElement.dataset.design === "v1" ? ["#09090B", "#FDFDFD"] : ["#08111D", "#EBF1F5"];
+      { v1: ["#09090B", "#FDFDFD"], v4: ["#0E0B0A", "#F6F4F2"] }[document.documentElement.dataset.design ?? ""] ??
+      ["#08111D", "#EBF1F5"];
     await StatusBar.setBackgroundColor({ color: dark ? night : day });
   } catch {
     // starší Android bez podpory barvy lišty

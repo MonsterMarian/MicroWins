@@ -1,14 +1,15 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-24 15:00
+Aktualizováno: 2026-12-24 15:38
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
 
 ## Stav a jak spustit
-- `npx vitest run` (504 testů), `npm run dev`; APK a OTA viz `ANDROID.md`.
+- `npx vitest run` (505 testů), `npm run dev`; APK a OTA viz `ANDROID.md`.
 - Repo https://github.com/MonsterMarian/MicroWins, větev `main`, píše do ní i někdo jiný: před pushem pull.
 
 ## Hotovo
+- 2026-12-24 — Vzhled v4 = obrazovky v3 s odvážnými barvami (uhlové neutrály, signální oranžová pro akce a microwiny, limetka pro postup). Jen CSS proměnné a `v4: v3` ve `VIEWS`; proč byla v3 „AI slop“ a paleta s kontrasty v `docs/navrh-v4.md`. Přepínač vzhledů má 2 × 2 dlaždice.
 - 2026-12-24 — v3, druhé kolo (jen v3, v1/v2 po pixelech beze změny na 44 obrazovkách): datum pod „Dnes“, detail projektu má v liště Statistiky/Upravit/„⋯“ (Milníky, archiv, mazání v `ActionSheet`) a Zbývá/Tempo/Uplynulo v `Figures`, plovoucí tlačítko nezakrývá konec stránky, větší zásah zaškrtávátka v time boxu, hotový úkol bez ikony má fajfku uprostřed. Popis v `docs/navrh-v3.md`.
 - 2026-12-23 — Vzhledy v1/v2/v3 sloučené do `main` a přepínatelné v Nastavení → Vzhled → Verze vzhledu (výchozí původní, volba jen v zařízení). Struktura viz `NOTES.md`, řádek „Tři vzhledy v jedné appce“. Ověřeno po pixelech proti původním větvím: 11 obrazovek × tmavé/světlé × 3 vzhledy, 0 rozdílů.
 - 2026-12-21 — v3 dodělaná (`design-v3`): kolečko s ryskami místo jezdce v detailu úkolu (`ui/ruler.tsx`, krok `niceStep`, cvaknutí na rysku), ikony bez dlaždic i v hlavičkách, týdenní graf jen v Dnes (Strom má jen dnešní microwiny), dialogy a panely 20 px, skupiny 12 px.
@@ -25,7 +26,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - 2026-11-04 — `NOTES.md` a `README.md` srovnané se stavem kódu: pryč zrušené zálohy, záložka Plán a týdenní pohled, přidaný kalendář a účty.
 
 ## Rozpracováno
-- Uživatel zkouší vzhledy na telefonu. Až vybere, zbylé dva smazat (postup v `NOTES.md`); do té doby každou změnu obrazovky udělat ve všech třech.
+- Uživatel zkouší vzhledy na telefonu. Až vybere, ostatní smazat (postup v `NOTES.md`, pro v4 v `docs/navrh-v4.md`); do té doby každou změnu obrazovky udělat ve v1, v2 a v3 (v4 sdílí obrazovky v3).
 - Data uložená před stropy (čísla nad stropem, váha nad 100) zůstanou, jak jsou; čísla se zobrazí kompaktně.
 - Na telefonu neověřeno: přejetí mezi sekcemi (ověřeno emulovaným dotykem v Chromu), `touch-action` ve WebView.
 
@@ -40,6 +41,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-24 15:38 — „udělej v4 = v3 s odvážnějšími barvami, zjisti proč je to AI slop“ → viz Hotovo; 505 testů, tsc a build OK, v1–v3 po pixelech beze změny (66 obrazovek), kontrast WCAG spočítaný, OTA. Na telefonu NEOVĚŘENO.
 - 2026-12-24 15:00 — „pokračuj ve v3, ať líp vypadá a líp se ovládá, co nejpraktičtější“ → viz Hotovo; 504 testů, tsc a build OK, dotykem ověřené „⋯“ s dialogy a zásah zaškrtávátka, OTA. Na telefonu NEOVĚŘENO (nebyl připojený).
 - 2026-12-23 21:57 — „mergni design větve a dej do nastavení přepínač, ať se na to podívám na telefonu“ → viz Hotovo; 504 testů, tsc a build OK, OTA. Na telefonu NEOVĚŘENO (nebyl připojený).
 - 2026-12-21 16:39 — „udělej tu v3“ → dodělané body z Co dál v `docs/navrh-v3.md`; tsc 0, 496 testů, build OK, kolečko ověřené tahem, cuknutím i klávesnicí; na telefonu nezkoušeno.

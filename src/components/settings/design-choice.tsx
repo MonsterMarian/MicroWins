@@ -9,7 +9,7 @@ export function DesignChoice() {
   const current = React.useSyncExternalStore(subscribeDesign, getDesign, () => null);
 
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-2 gap-2">
       {DESIGNS.map(({ id, label, hint }) => (
         <button
           key={id}

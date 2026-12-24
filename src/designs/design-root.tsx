@@ -10,7 +10,8 @@ import { views as v2 } from "./v2/views";
  * Napevno, ne přes `import()`: donačítaný kus JS na telefonu umí tiše viset
  * (viz `lib/live-update.ts`). Data, účet a nastavení mají vzhledy společné.
  */
-const VIEWS: Record<DesignId, typeof v3> = { v1, v2, v3 };
+/* v4 má obrazovky v3, liší se jen barvami v globals.css. */
+const VIEWS: Record<DesignId, typeof v3> = { v1, v2, v3, v4: v3 };
 
 const ViewsContext = React.createContext<typeof v3 | null>(null);
 

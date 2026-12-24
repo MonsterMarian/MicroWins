@@ -168,6 +168,78 @@
 }
 
 /*
+ * v4 = obrazovky v3, jiné barvy (docs/navrh-v4.md). Neutrály nejsou břidlicová
+ * modř Tailwindu, ale uhel s nádechem značky (odstín 50, sytost 0,004-0,012).
+ * Značka je signální oranžová: hlavní tlačítka, microwiny a vybraná místa.
+ * Postup má limetku, odstínem i světlostí daleko od oranžové, takže se
+ * význam nesplete. Kontrast ověřený podle WCAG (text 4,5:1, prvky 3:1).
+ */
+:root:where([data-design="v4"]) {
+  --background: oklch(0.968 0.004 60);
+  --foreground: oklch(0.2 0.012 50);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --primary: oklch(0.66 0.2 46);
+  --primary-foreground: oklch(0.19 0.04 45);
+  --secondary: oklch(0.94 0.006 60);
+  --muted: oklch(0.955 0.005 60);
+  --muted-foreground: oklch(0.48 0.014 55);
+  --accent: oklch(0.935 0.008 60);
+  --destructive: oklch(0.55 0.22 22);
+  --border: oklch(0.9 0.006 60);
+  --input: oklch(0.86 0.008 60);
+  --ring: oklch(0.66 0.2 46);
+
+  --win: oklch(0.64 0.2 45);
+  --win-foreground: oklch(0.19 0.04 45);
+  --win-muted: oklch(0.95 0.04 60);
+  --win-muted-foreground: oklch(0.47 0.14 45);
+
+  --mint: oklch(0.53 0.16 138);
+  --mint-foreground: oklch(0.985 0.01 138);
+  --mint-text: oklch(0.43 0.13 138);
+  --track: oklch(0.92 0.006 60);
+  /* Vybraná záložka zůstává neutrální: oranžová patří akcím, ztmavená by zhnědla. */
+  --segment: oklch(0.905 0.01 60);
+}
+
+.dark:where([data-design="v4"]) {
+  --background: oklch(0.155 0.006 50);
+  --foreground: oklch(0.97 0.004 70);
+  --card: oklch(0.205 0.007 50);
+  --popover: oklch(0.245 0.008 50);
+  --primary: oklch(0.74 0.18 52);
+  --primary-foreground: oklch(0.2 0.04 45);
+  --secondary: oklch(0.265 0.008 50);
+  --muted: oklch(0.245 0.008 50);
+  --muted-foreground: oklch(0.73 0.012 60);
+  --accent: oklch(0.28 0.009 50);
+  --destructive: oklch(0.68 0.2 20);
+  --destructive-foreground: oklch(0.18 0.04 20);
+  --border: oklch(0.9 0.02 60 / 10%);
+  --input: oklch(0.9 0.02 60 / 16%);
+  --ring: oklch(0.74 0.18 52);
+
+  --win: oklch(0.74 0.18 52);
+  --win-foreground: oklch(0.2 0.04 45);
+  --win-muted: oklch(0.31 0.07 50);
+  --win-muted-foreground: oklch(0.88 0.1 60);
+
+  --mint: oklch(0.88 0.2 128);
+  --mint-foreground: oklch(0.2 0.05 130);
+  --mint-text: var(--mint);
+  --track: oklch(0.3 0.008 60);
+  --segment: oklch(0.36 0.012 50);
+}
+
+.dark:where([data-design="v4"]) .mw-raised {
+  --secondary: oklch(0.31 0.009 50);
+  --muted: oklch(0.29 0.009 50);
+  --accent: oklch(0.33 0.01 50);
+  --track: oklch(0.36 0.01 60);
+}
+
+/*
  * Bílý postup. Bere si stejnou dvojici jako tlačítka (`--primary`), takže bílé
  * „Nový úkol" a pruh postupu mluví stejným jazykem a barevný akcent zbyde
  * v appce jediný - jantar u microwinů.
@@ -319,7 +391,7 @@
 
   /* Plovoucí tlačítko nad lištou (5 rem + 3,5 rem výška) nesmí zakrýt konec stránky. */
   @media (max-width: 639px) {
-    html[data-design="v3"] body:has(.mw-fab-in) .mw-pad-nav {
+    html:is([data-design="v3"], [data-design="v4"]) body:has(.mw-fab-in) .mw-pad-nav {
       padding-bottom: calc(9.5rem + var(--mw-safe-bottom));
     }
   }

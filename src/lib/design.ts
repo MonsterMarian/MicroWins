@@ -1,7 +1,7 @@
 import { syncStatusBar } from "./native";
 
 /**
- * Vzhled celé appky. Všechny tři jsou v jednom balíku, mění se za běhu a data
+ * Vzhled celé appky. Všechny jsou v jednom balíku, mění se za běhu a data
  * mají společná.
  *
  * Volba zůstává jen v tomhle zařízení (nejde do `prefs`): na telefonu se dá
@@ -12,6 +12,7 @@ export const DESIGNS = [
   { id: "v1", label: "Původní", hint: "Jak appku znáš" },
   { id: "v2", label: "Nový v2", hint: "Barvy loga, cihly" },
   { id: "v3", label: "Nový v3", hint: "Střídmý, jedna lišta" },
+  { id: "v4", label: "Nový v4", hint: "v3, odvážné barvy" },
 ] as const;
 
 export type DesignId = (typeof DESIGNS)[number]["id"];

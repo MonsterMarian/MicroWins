@@ -44,11 +44,15 @@ Logika míst je v `src/lib/nav.ts` a má test (`nav.test.ts`).
 ![Time box, Strom a Analýza](navrh-v3/2-timebox-strom-analyza.png)
 
 - **Dnes.** Číslo dnešních microwinů a týden v tenkých sloupcích nahradil sedmisloupcovou zeď cihel. Nad sloupcem je počet, jantar svítí jen u dnů s microwinem. Pod tím „Dnes se pohnulo“ a ToDo.
+- **Dnes** má pod názvem místa dnešní datum („středa 23. prosince“).
 - **Projekty.** Ikona bez dlaždice, název, tenký pruh postupu, skluz slovem a procenta vpravo.
+- **Detail projektu.** V liště jsou jen Statistiky, Upravit a „⋯“. Milníky, archiv a mazání jsou v nabídce (`ActionSheet`), aby koš nestál vedle tužky. Zbývá, Tempo a Uplynulo stojí vedle sebe v `Figures` (tři sloupce, prošvih červeně přes `tone: "late"`), ne jako seznam „popisek: hodnota“.
+- **Úkol bez ikony** má po dokončení fajfku uprostřed svého místa, ne v rohu prázdného čtverce.
 - **Detail úkolu.** Velké procento v běžné šířce, pod ním pruh postupu a kolečko s ryskami (`ui/ruler.tsx`). Kolečkem se točí tahem do strany, každý krok cvakne. Jedna ryska je krok úkolu, u velkého cíle hezké větší číslo (`niceStep`), aby se celý rozsah dal protočit. Šipky na klávesnici jedou po jedné rysce.
 - **Analýza.** Šest stejných dlaždic je teď jedna plocha s údaji (`Figures`). Aktuální série je jantarová, jen když je dnešek zapsaný. Dny v pásu měsíce jsou neutrální a den s microwinem má jantarové číslo a linku.
 - **Strom** má nahoře jen dnešní microwiny. Týden ve sloupcích je jen v Dnes, ať se graf neopakuje.
-- **Time box, Nastavení a mapa atomů** mají nové základní prvky a stejné zaoblení. Rozvržení se neměnilo.
+- **Time box, Nastavení a mapa atomů** mají nové základní prvky a stejné zaoblení. Rozvržení se neměnilo. Zaškrtávátko bloku v time boxu je dál 14 px, ale zásah má asi 24 × 26 px: doleva a dolů, doprava jen 4 px, aby ťuknutí na začátek textu dál otevíralo zápis.
+- **Plovoucí tlačítko** nezakrývá konec stránky: stránka s ním má na telefonu dole 9,5 rem (`body:has(.mw-fab-in)` v `globals.css`).
 
 ![Světlý režim](navrh-v3/3-svetly-rezim.png)
 
@@ -138,7 +142,7 @@ Výzkum Googlu k [Material 3 Expressive](https://design.google/library/expressiv
 
 Hotové z prvního seznamu: kolečko s ryskami, ikony bez dlaždic v hlavičkách, jeden týdenní graf (jen v Dnes), jednotné zaoblení v Nastavení, atomech a time boxu.
 
-- **Nic se nezkoušelo na skutečném telefonu.** Podržení položky ve spodní liště i tah kolečkem jsou ověřené jen emulovaným dotykem. Cvaknutí (`Haptics.selectionChanged`) je potřeba ohmatat na zařízení.
+- **Nic se nezkoušelo na skutečném telefonu** (ani druhé kolo z 24. 12.: datum v Dnes, „⋯“ v projektu, zásah zaškrtávátka, `:has()` ve WebView). Podržení položky ve spodní liště i tah kolečkem jsou ověřené jen emulovaným dotykem. Cvaknutí (`Haptics.selectionChanged`) je potřeba ohmatat na zařízení.
 
 ## Zdroje
 

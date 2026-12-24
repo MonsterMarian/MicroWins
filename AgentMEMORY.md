@@ -1,5 +1,5 @@
 # AgentMEMORY — MicroWins
-Aktualizováno: 2026-12-23 21:57
+Aktualizováno: 2026-12-24 15:00
 
 ## Cíl repa
 Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, atomy. Data v účtu Supabase, kopie v zařízení.
@@ -9,6 +9,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - Repo https://github.com/MonsterMarian/MicroWins, větev `main`, píše do ní i někdo jiný: před pushem pull.
 
 ## Hotovo
+- 2026-12-24 — v3, druhé kolo (jen v3, v1/v2 po pixelech beze změny na 44 obrazovkách): datum pod „Dnes“, detail projektu má v liště Statistiky/Upravit/„⋯“ (Milníky, archiv, mazání v `ActionSheet`) a Zbývá/Tempo/Uplynulo v `Figures`, plovoucí tlačítko nezakrývá konec stránky, větší zásah zaškrtávátka v time boxu, hotový úkol bez ikony má fajfku uprostřed. Popis v `docs/navrh-v3.md`.
 - 2026-12-23 — Vzhledy v1/v2/v3 sloučené do `main` a přepínatelné v Nastavení → Vzhled → Verze vzhledu (výchozí původní, volba jen v zařízení). Struktura viz `NOTES.md`, řádek „Tři vzhledy v jedné appce“. Ověřeno po pixelech proti původním větvím: 11 obrazovek × tmavé/světlé × 3 vzhledy, 0 rozdílů.
 - 2026-12-21 — v3 dodělaná (`design-v3`): kolečko s ryskami místo jezdce v detailu úkolu (`ui/ruler.tsx`, krok `niceStep`, cvaknutí na rysku), ikony bez dlaždic i v hlavičkách, týdenní graf jen v Dnes (Strom má jen dnešní microwiny), dialogy a panely 20 px, skupiny 12 px.
 - 2026-12-21 — Vzhled v3 ve větvi `design-v3`, profesionální místo hravého (cihly zamítnuté jako dětské): jedna spodní lišta Dnes / Projekty / Time box / Strom / Analýza (`lib/nav.ts`, přeskládá se podržením), název místa v hlavičce, `WeekWins` místo `WinWall`, `Figures` místo řady dlaždic, čísla v běžné šířce, menší zaoblení, bez teček, lesku a přehoupnutí. Návrh a odkud brát podklady (videa, oceněné appky): `docs/navrh-v3.md`.
@@ -39,6 +40,7 @@ Android a webová appka na cíle a den: projekty, strom winů, ToDo, time box, a
 - V `NOTES.md` jsem neověřoval každý řádek tabulky rozhodnutí, jen místa se zrušenými funkcemi. Komentář v `timeblocks.ts` „žádné napojení na kalendář“ je zastaralý.
 
 ## Log (posledních ~30)
+- 2026-12-24 15:00 — „pokračuj ve v3, ať líp vypadá a líp se ovládá, co nejpraktičtější“ → viz Hotovo; 504 testů, tsc a build OK, dotykem ověřené „⋯“ s dialogy a zásah zaškrtávátka, OTA. Na telefonu NEOVĚŘENO (nebyl připojený).
 - 2026-12-23 21:57 — „mergni design větve a dej do nastavení přepínač, ať se na to podívám na telefonu“ → viz Hotovo; 504 testů, tsc a build OK, OTA. Na telefonu NEOVĚŘENO (nebyl připojený).
 - 2026-12-21 16:39 — „udělej tu v3“ → dodělané body z Co dál v `docs/navrh-v3.md`; tsc 0, 496 testů, build OK, kolečko ověřené tahem, cuknutím i klávesnicí; na telefonu nezkoušeno.
 - 2026-12-21 16:31 — „dodělej plán, cihly jsou dětské, chci profesionální appku, pak to naprogramuj; napiš, odkud brát podklady“ → přepsaný `docs/navrh-v3.md`, v3 naprogramovaná ve `design-v3`; tsc 0, 494 testů, build OK, Playwright kontroly navigace OK; na telefonu nezkoušeno.

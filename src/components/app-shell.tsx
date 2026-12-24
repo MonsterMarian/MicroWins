@@ -27,6 +27,7 @@ import { markBootSucceeded, startAutoUpdate } from "@/lib/live-update";
 import { hideSplash, isNative, registerBackButton, syncStatusBar } from "@/lib/native";
 import { closeTopLayer } from "@/components/ui/back-stack";
 import { useCalendarWriter } from "@/components/timebox/use-calendar-writer";
+import { dayName, dayOfMonth, monthGenitive } from "@/lib/date";
 import { streaks } from "@/lib/stats";
 import { cn, plural } from "@/lib/utils";
 import { logoImage } from "@/lib/logo-image";
@@ -212,6 +213,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
  */
 function HeaderTitle() {
   const { headerLogo } = usePrefs();
+  const { today } = useStore();
   const pathname = normalizePath(usePathname());
   const { items, active } = useNavItems();
   const atRoot = ROOT_PATHS.includes(pathname);
@@ -234,9 +236,17 @@ function HeaderTitle() {
         <img src={logoImage} alt="MicroWins" className="size-8 shrink-0 object-contain" />
       ) : null}
       {atRoot ? (
-        <h1 className="truncate text-2xl font-semibold tracking-tight sm:hidden">
-          {current?.label ?? "MicroWins"}
-        </h1>
+        <div className="min-w-0 sm:hidden">
+          <h1 className="truncate text-2xl font-semibold tracking-tight">
+            {current?.label ?? "MicroWins"}
+          </h1>
+          {/* Denní appka: který den to je, se nemá hledat jinde. */}
+          {active === "today" ? (
+            <p className="-mt-0.5 text-xs text-muted-foreground">
+              {dayName(today)} {dayOfMonth(today)}. {monthGenitive(today)}
+            </p>
+          ) : null}
+        </div>
       ) : (
         <span className="truncate text-base font-semibold text-muted-foreground sm:hidden">
           {current?.label ?? "MicroWins"}

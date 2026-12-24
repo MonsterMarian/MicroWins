@@ -522,7 +522,9 @@ function BlockLine({
         onClick={onToggle}
         aria-pressed={done}
         aria-label={done ? `Vrátit zpět: ${label}` : `Hotovo: ${label}`}
-        className="mt-0.5 grid shrink-0 place-items-center"
+        /* 14px čtvereček je na prst málo. Zásah se roztáhne doleva a dolů, kde nic
+           není, doprava jen kousek - jinak by ťuknutí na začátek textu odškrtlo. */
+        className="relative mt-0.5 grid shrink-0 place-items-center after:absolute after:-bottom-2 after:-left-1.5 after:-right-1 after:-top-1 after:content-['']"
       >
         <span
           className={cn(

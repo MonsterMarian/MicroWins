@@ -59,9 +59,15 @@ export function TaskRow({
     >
       <span className="relative grid size-8 shrink-0 place-items-center text-xl">
         <EntityIcon icon={task.icon} size="lg" />
+        {/* Bez ikony by odznak visel v rohu prázdného místa - pak stojí uprostřed sám. */}
         {done ? (
-          <span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full bg-progress text-progress-foreground ring-2 ring-card">
-            <Check className="size-2.5" />
+          <span
+            className={cn(
+              "grid place-items-center rounded-full bg-progress text-progress-foreground",
+              task.icon ? "absolute -bottom-1 -right-1 size-4 ring-2 ring-card" : "size-6",
+            )}
+          >
+            <Check className={task.icon ? "size-2.5" : "size-3.5"} />
           </span>
         ) : null}
       </span>

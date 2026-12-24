@@ -317,6 +317,13 @@
     }
   }
 
+  /* Plovoucí tlačítko nad lištou (5 rem + 3,5 rem výška) nesmí zakrýt konec stránky. */
+  @media (max-width: 639px) {
+    html[data-design="v3"] body:has(.mw-fab-in) .mw-pad-nav {
+      padding-bottom: calc(9.5rem + var(--mw-safe-bottom));
+    }
+  }
+
   /*
    * Prstem se míří hůř než myší. Malá ikonová tlačítka si proto na dotykových
    * zařízeních roztáhnou zásah na 44 px, aniž by se pohnulo rozvržení.

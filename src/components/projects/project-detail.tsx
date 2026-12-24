@@ -9,19 +9,19 @@ import {
   ArrowDownUp,
   CalendarDays,
   ChartLine,
-  CheckSquare,
-  Clock,
   Flag,
+  MoreHorizontal,
   Pencil,
   Plus,
-  Target,
   Trash2,
 } from "lucide-react";
+import { ActionSheet } from "@/components/ui/action-sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { Fab } from "@/components/ui/fab";
+import { Figures } from "@/components/ui/figures";
 import { HoldButton } from "@/components/ui/hold-button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { AnimatedPercent, DeltaBubble, ProgressBar } from "@/components/ui/progress";
@@ -66,6 +66,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
   const [milestonesOpen, setMilestonesOpen] = React.useState(false);
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const [confirmArchive, setConfirmArchive] = React.useState(false);
+  const [menuOpen, setMenuOpen] = React.useState(false);
   const [sort, setSort] = React.useState<TaskSort>("custom");
   const [description, setDescription] = React.useState("");
 
@@ -110,8 +111,9 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Pět akcí by název v jednom řádku zmáčklo na pár písmen - proto má
-          název vlastní řádek pod lištou a zalomí se nejvýš do dvou řádků. */}
+      {/* Název má vlastní řádek pod lištou a zalomí se nejvýš do dvou řádků.
+          V liště zůstává jen to, co se dělá často; archiv a mazání jsou
+          v nabídce, aby koš nestál vedle tužky na jeden mizerný dotyk. */}
       <header className="flex flex-col gap-2">
         <div className="flex items-center gap-1">
           <Button
@@ -131,35 +133,17 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
           >
             <ChartLine />
           </Link>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Milníky"
-            title="Milníky"
-            onClick={() => setMilestonesOpen(true)}
-          >
-            <Flag />
-          </Button>
           <Button variant="ghost" size="icon" aria-label="Upravit" onClick={() => setEditOpen(true)}>
             <Pencil />
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            aria-label={project.archivedAt ? "Vrátit z archivu" : "Archivovat"}
-            title={project.archivedAt ? "Vrátit z archivu" : "Archivovat"}
-            onClick={() => setConfirmArchive(true)}
+            aria-label="Další akce"
+            title="Další akce"
+            onClick={() => setMenuOpen(true)}
           >
-            <Archive />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Smazat"
-            className="hover:text-destructive"
-            onClick={() => setConfirmDelete(true)}
-          >
-            <Trash2 />
+            <MoreHorizontal />
           </Button>
         </div>
         <div className="flex items-center gap-3 px-1">
@@ -253,37 +237,27 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
             )}
           </div>
 
-          <dl className="flex flex-col gap-1.5 text-sm">
-            <div className="flex items-center gap-2">
-              <Clock className="size-4 text-muted-foreground" />
-              <dt className="text-muted-foreground">Zbývá dní:</dt>
-              <dd className={cn("tabular font-medium", stats.overdue && "text-destructive")}>
-                {stats.percent >= 100 || stats.daysLeft === null
-                  ? "-"
-                  : stats.daysLeft >= 0
-                    ? stats.daysLeft
-                    : `${-stats.daysLeft} po termínu`}
-              </dd>
-            </div>
-            <div className="flex items-center gap-2">
-              <Target className="size-4 text-muted-foreground" />
-              <dt className="text-muted-foreground">Tempo:</dt>
-              <dd className="tabular font-medium">
-                {stats.targetPerDay === null
-                  ? "-"
-                  : `${formatTenth(stats.targetPerDay)} % / den`}
-              </dd>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckSquare className="size-4 text-muted-foreground" />
-              <dt className="text-muted-foreground">Uplynulo:</dt>
-              <dd className="tabular font-medium">
-                {stats.percent >= 100
-                  ? "-"
-                  : `${stats.daysElapsed} ${plural(stats.daysElapsed, "den", "dny", "dní")}`}
-              </dd>
-            </div>
-          </dl>
+          {/* Tři čísla vedle sebe jako na přístroji, ne seznam "popisek: hodnota". */}
+          <Figures
+            className="grid-cols-3 [&>div]:gap-1 [&>div]:p-3"
+            items={[
+              stats.percent >= 100 || stats.daysLeft === null
+                ? { label: "Zbývá", value: "–" }
+                : stats.daysLeft >= 0
+                  ? { label: "Zbývá", value: String(stats.daysLeft), hint: plural(stats.daysLeft, "den", "dny", "dní") }
+                  : { label: "Zbývá", value: String(-stats.daysLeft), hint: "dní po termínu", tone: "late" },
+              stats.targetPerDay === null
+                ? { label: "Tempo", value: "–" }
+                : { label: "Tempo", value: `${formatTenth(stats.targetPerDay)} %`, hint: "za den" },
+              stats.percent >= 100
+                ? { label: "Uplynulo", value: "–" }
+                : {
+                    label: "Uplynulo",
+                    value: String(stats.daysElapsed),
+                    hint: plural(stats.daysElapsed, "den", "dny", "dní"),
+                  },
+            ]}
+          />
 
           <Textarea
             value={description}
@@ -353,6 +327,20 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         <Plus /> Nový úkol
       </Fab>
 
+      <ActionSheet
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        title={project.name}
+        actions={[
+          { label: "Milníky", icon: Flag, run: () => setMilestonesOpen(true) },
+          {
+            label: project.archivedAt ? "Vrátit z archivu" : "Archivovat",
+            icon: Archive,
+            run: () => setConfirmArchive(true),
+          },
+          { label: "Smazat", icon: Trash2, run: () => setConfirmDelete(true), destructive: true },
+        ]}
+      />
       <ProjectDialog open={editOpen} onOpenChange={setEditOpen} project={project} />
       <TaskDialog open={taskOpen} onOpenChange={setTaskOpen} projectId={project.id} />
       <MilestonesDialog

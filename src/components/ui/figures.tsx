@@ -4,8 +4,8 @@ export interface Figure {
   label: string;
   value: string;
   hint?: string;
-  /** Barvu dostane jen údaj, který znamená výhru nebo dnešní postup. */
-  tone?: "win" | "progress";
+  /** Barvu dostane jen údaj, který znamená výhru, dnešní postup, nebo prošvih. */
+  tone?: "win" | "progress" | "late";
 }
 
 /**
@@ -23,6 +23,7 @@ export function Figures({ items, className }: { items: Figure[]; className?: str
               "mw-score text-2xl",
               f.tone === "win" && "text-win",
               f.tone === "progress" && "text-progress-muted-foreground",
+              f.tone === "late" && "text-destructive",
             )}
           >
             {f.value}
